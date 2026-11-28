@@ -145,5 +145,6 @@
   "Rspack vs esbuild",
   "Bleve vs Lucene",
   "TiDB vs OceanBase",
-  "Actix-web vs Axum"
+  "Actix-web vs Axum",
+  "Marqo vs Weaviate"
 ]

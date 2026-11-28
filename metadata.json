@@ -1,8 +1,8 @@
 {
-  "title": "Actix-web vs Axum: Which One Actually Scales? ⚡",
-  "fb_caption": "Actix-web vs Axum: Which Architecture Actually Scales in Production? ⚡\n\n- Throughput: Actix-web generally leads in raw throughput due to its mature Tokio runtime and actor model.\n- Latency: Axum often shows lower latency in specific benchmarks due to its lighter-weight design and integration with Tower.\n- Consistency: Both offer high consistency, but Actix-web's actor model can simplify managing shared state.\n- Failure Modes: Axum's reliance on standard Rust error handling and Tower middleware offers predictable failure management.\n- Operational Overhead: Axum is often considered easier to integrate into existing Rust projects due to its API style.\n\nRecommendation: For extreme throughput and battle-tested performance, Actix-web. For ease of integration and modern Rust features, Axum.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "Actix-web vs Axum: Which Rust web framework truly scales in production? Let's debate the performance, latency, and operational differences. Dive deeper at https://kreggscode.com #rustlang #webdev",
-  "yt_description": "Actix-web vs Axum: Which Architecture Actually Scales in Production? ⚡ This video breaks down the key differences in throughput, latency, failure modes, and operational overhead to help you choose the right Rust web framework for your next production deployment.\n\nAre you building a high-performance backend? Understanding these nuances is critical for scalable systems.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\n#Shorts #Rust #WebFramework #ActixWeb #Axum #SystemDesign #BackendDevelopment #Programming",
+  "title": "Marqo vs Weaviate: Which One Actually Scales? ⚡",
+  "fb_caption": "Marqo vs Weaviate: Which Architecture Actually Scales in Production? ⚡\n\nHere's a breakdown for production readiness:\n\n*   **Throughput:** Weaviate generally offers higher raw ingest and query throughput due to its distributed nature and optimized indexing. Marqo's approach can be simpler but may hit limits sooner.\n*   **Latency:** Both aim for low latency. Weaviate's distributed architecture can offer more predictable latency under heavy load. Marqo's performance is highly dependent on deployment configuration.\n*   **Consistency:** Weaviate provides tunable consistency, allowing for stronger guarantees when needed. Marqo's consistency model is typically simpler and might be eventually consistent by default.\n*   **Failure Modes:** Weaviate's distributed design offers better fault tolerance and resilience against node failures. Marqo's single-node or simpler cluster setups can be more vulnerable to single points of failure.\n*   **Operational Overhead:** Marqo is often cited for ease of setup and lower initial overhead. Weaviate, while more complex, offers greater flexibility and scalability, demanding more operational expertise.\n\n**Recommendation:** For production environments prioritizing scalability, fault tolerance, and tunable consistency under heavy load, **Weaviate** is generally the more robust choice. Marqo is excellent for simpler use cases or when ease of deployment is paramount.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "Marqo vs Weaviate: Which vector database architecture truly scales in production? ⚡ A deep dive into throughput, latency, consistency, and failure modes. Who wins for high-traffic AI search? 🤔 Discuss below! 👇\n\nLearn more & see visualizers at https://kreggscode.com",
+  "yt_description": "Marqo vs Weaviate: Which vector database architecture actually scales in production? ⚡ Dive deep into the technical differences, performance benchmarks, and operational considerations for choosing between Marqo and Weaviate for your AI search and vector database needs.\n\nDiscover which solution offers superior throughput, lower latency, better consistency, robust failure modes, and manageable operational overhead for real-world production systems.\n\n#Shorts #VectorDatabase #AISearch #SystemDesign #Marqo #Weaviate #KreggsCode\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -10,13 +10,17 @@
     "coding",
     "technology",
     "artificial intelligence",
-    "backend architecture"
+    "backend architecture",
+    "vector database",
+    "Marqo",
+    "Weaviate",
+    "AI search"
   ],
   "hashtags": [
     "#kreggscode",
     "#systemdesign",
     "#softwareengineering",
-    "#coding",
+    "#vectorsearch",
     "#backend"
   ]
 }
