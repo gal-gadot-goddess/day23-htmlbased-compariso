@@ -147,5 +147,6 @@
   "TiDB vs OceanBase",
   "Actix-web vs Axum",
   "Marqo vs Weaviate",
-  "Ruff vs Black"
+  "Ruff vs Black",
+  "Biome vs Prettier"
 ]
