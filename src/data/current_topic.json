@@ -1,92 +1,92 @@
 {
-  "topLabel": "CODE FORMATTERS & LINTERS",
+  "topLabel": "SECURITY & AUTHENTICATION",
   "mainTitle": {
-    "left": "Biome",
-    "right": "Prettier",
+    "left": "mTLS",
+    "right": "WireGuard",
     "vs": "vs"
   },
-  "leftSub": "All-in-one developer tool",
-  "rightSub": "Opinionated code formatter",
-  "leftColor": "#14b8a6",
-  "rightColor": "#d946ef",
+  "leftSub": "Mutual TLS Authentication",
+  "rightSub": "Modern VPN Tunneling",
+  "leftColor": "#84cc16",
+  "rightColor": "#8b5cf6",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. CORE FUNCTIONALITY",
-      "leftTitle": "Integrated toolset",
-      "rightTitle": "Formatter focus",
-      "leftDesc": "Biome combines formatting, linting, and analysis into a single, fast binary written in Rust, aiming for a unified developer experience and performance.",
-      "rightDesc": "Prettier is solely an opinionated code formatter, focusing on consistent code style across many languages without offering linting rules.",
-      "leftIcon": "Box",
-      "rightIcon": "Code",
-      "leftVisualText": "Unified",
-      "rightVisualText": "Format"
-    },
-    {
-      "title": "2. PERFORMANCE",
-      "leftTitle": "Rust-based speed",
-      "rightTitle": "Node.js ecosystem",
-      "leftDesc": "Biome's Rust implementation offers significant performance gains, enabling faster checks and formatting, especially in large codebases, reducing CI/CD times.",
-      "rightDesc": "Prettier, built on Node.js, is generally fast but can be slower than Rust-based tools on massive projects due to JavaScript's execution model.",
-      "leftIcon": "FastForward",
-      "rightIcon": "Server",
-      "leftVisualText": "Blazing Fast",
-      "rightVisualText": "Standard"
-    },
-    {
-      "title": "3. LINTING CAPABILITIES",
-      "leftTitle": "Built-in linting",
-      "rightTitle": "No built-in linting",
-      "leftDesc": "Biome includes a comprehensive set of linting rules, catching common errors and enforcing code quality standards directly, reducing the need for separate linters.",
-      "rightDesc": "Prettier does not provide linting functionality; it strictly handles code formatting, requiring integration with tools like ESLint for code quality checks.",
-      "leftIcon": "Shield",
-      "rightIcon": "Zap",
-      "leftVisualText": "Integrated",
-      "rightVisualText": "External"
-    },
-    {
-      "title": "4. CONFIGURATION",
-      "leftTitle": "Unified config file",
-      "rightTitle": "Multiple config files",
-      "leftDesc": "Biome uses a single `biome.json` file for all its configurations (formatter, linter, etc.), simplifying project setup and maintenance.",
-      "rightDesc": "Prettier often relies on `prettierrc` and may need additional configuration files for other tools like ESLint, leading to more complex setups.",
-      "leftIcon": "FileText",
-      "rightIcon": "Files",
-      "leftVisualText": "Single",
-      "rightVisualText": "Multiple"
-    },
-    {
-      "title": "5. LANGUAGE SUPPORT",
-      "leftTitle": "Broader scope",
-      "rightTitle": "Focused languages",
-      "leftDesc": "Biome supports JavaScript, TypeScript, JSON, Markdown, and HTML, with plans for more, aiming to be a versatile tool for web development.",
-      "rightDesc": "Prettier excels in formatting JavaScript, TypeScript, CSS, JSON, HTML, Vue, and others, but its primary strength is in code structure.",
-      "leftIcon": "Globe",
-      "rightIcon": "Code",
-      "leftVisualText": "Web Dev",
-      "rightVisualText": "Frontend"
-    },
-    {
-      "title": "6. ECOSYSTEM INTEGRATION",
-      "leftTitle": "Emerging ecosystem",
-      "rightTitle": "Mature ecosystem",
-      "leftDesc": "Biome is newer and actively building its ecosystem and community integrations, offering a modern alternative to established tools.",
-      "rightDesc": "Prettier has a vast and mature ecosystem with extensive community support, plugins, and integrations for almost every frontend framework and tool.",
-      "leftIcon": "Cpu",
+      "title": "1. PRIMARY USE",
+      "leftTitle": "Client/Server Auth",
+      "rightTitle": "Network Tunneling",
+      "leftDesc": "mTLS authenticates both client and server using X.509 certificates for secure API calls and service-to-service communication, ensuring identity verification.",
+      "rightDesc": "WireGuard establishes encrypted tunnels between peers for secure VPN connections, focusing on network-level security and high-performance data transfer.",
+      "leftIcon": "ShieldLock",
       "rightIcon": "Network",
-      "leftVisualText": "Growing",
-      "rightVisualText": "Established"
+      "leftVisualText": "Secure APIs",
+      "rightVisualText": "Encrypted VPN"
     },
     {
-      "title": "7. OPINIONATEDNESS",
-      "leftTitle": "Configurable opinions",
-      "rightTitle": "Strict opinions",
-      "leftDesc": "Biome allows more flexibility in configuring its formatting and linting rules, catering to different team preferences while still providing defaults.",
-      "rightDesc": "Prettier is highly opinionated, enforcing a single style with minimal configuration options, aiming to eliminate style debates entirely.",
-      "leftIcon": "Sliders",
+      "title": "2. PROTOCOL BASE",
+      "leftTitle": "TLS Handshake",
+      "rightTitle": "UDP Datagrams",
+      "leftDesc": "mTLS is an extension of the TLS protocol, relying on its cryptographic handshake to verify identities and establish secure communication channels.",
+      "rightDesc": "WireGuard operates over UDP, using a simplified, modern cryptographic suite for faster connection setup and packet transmission.",
+      "leftIcon": "GitBranch",
+      "rightIcon": "Radio",
+      "leftVisualText": "TLS Extension",
+      "rightVisualText": "UDP Based"
+    },
+    {
+      "title": "3. IDENTITY MANAGEMENT",
+      "leftTitle": "X.509 Certificates",
+      "rightTitle": "Public Key Pairs",
+      "leftDesc": "mTLS uses a Public Key Infrastructure (PKI) with X.509 certificates, requiring robust certificate management, issuance, and revocation processes.",
+      "rightDesc": "WireGuard uses simple public/private key pairs for authentication, simplifying key management compared to complex certificate authorities.",
+      "leftIcon": "Key",
       "rightIcon": "Lock",
-      "leftVisualText": "Flexible",
-      "rightVisualText": "Strict"
+      "leftVisualText": "Certificates",
+      "rightVisualText": "Public Keys"
+    },
+    {
+      "title": "4. COMPLEXITY",
+      "leftTitle": "High Complexity",
+      "rightTitle": "Low Complexity",
+      "leftDesc": "mTLS involves intricate certificate chains, trust stores, and handshake steps, often leading to configuration challenges and operational overhead.",
+      "rightDesc": "WireGuard is designed for simplicity with a reduced codebase and straightforward configuration, making it easier to deploy and manage.",
+      "leftIcon": "HardDrive",
+      "rightIcon": "Box",
+      "leftVisualText": "Intricate",
+      "rightVisualText": "Simple"
+    },
+    {
+      "title": "5. PERFORMANCE",
+      "leftTitle": "Slower Handshake",
+      "rightTitle": "Faster Handshake",
+      "leftDesc": "The mTLS handshake involves multiple round trips and complex cryptographic operations, which can introduce latency, especially in high-traffic scenarios.",
+      "rightDesc": "WireGuard's streamlined handshake and modern cryptography offer significantly lower latency and higher throughput, optimized for performance.",
+      "leftIcon": "FastForward",
+      "rightIcon": "Flame",
+      "leftVisualText": "Higher Latency",
+      "rightVisualText": "Lower Latency"
+    },
+    {
+      "title": "6. CRYPTOGRAPHY",
+      "leftTitle": "TLS Standard",
+      "rightTitle": "Modern Suite",
+      "leftDesc": "mTLS utilizes established TLS cipher suites, offering broad compatibility but potentially relying on algorithms that might be less performant or newer.",
+      "rightDesc": "WireGuard employs a curated set of modern, high-speed cryptographic primitives like ChaCha20-Poly1305 and Curve25519 for enhanced security and speed.",
+      "leftIcon": "Cpu",
+      "rightIcon": "Zap",
+      "leftVisualText": "Established",
+      "rightVisualText": "Modern"
+    },
+    {
+      "title": "7. STATE MANAGEMENT",
+      "leftTitle": "Connection State",
+      "rightTitle": "Session State",
+      "leftDesc": "mTLS primarily focuses on establishing a secure session for each connection, with state often managed at the TLS layer for that specific transport.",
+      "rightDesc": "WireGuard maintains persistent tunnel state between peers, allowing for quick rekeying and efficient handling of continuous data streams.",
+      "leftIcon": "Workflow",
+      "rightIcon": "GitBranch",
+      "leftVisualText": "Per Connection",
+      "rightVisualText": "Persistent Tunnel"
     }
   ]
 }
