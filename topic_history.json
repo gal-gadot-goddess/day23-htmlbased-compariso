@@ -149,5 +149,6 @@
   "Marqo vs Weaviate",
   "Ruff vs Black",
   "Biome vs Prettier",
-  "mTLS vs WireGuard"
+  "mTLS vs WireGuard",
+  "Go Fiber vs Gin"
 ]
