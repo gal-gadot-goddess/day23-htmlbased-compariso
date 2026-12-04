@@ -150,5 +150,6 @@
   "Ruff vs Black",
   "Biome vs Prettier",
   "mTLS vs WireGuard",
-  "Go Fiber vs Gin"
+  "Go Fiber vs Gin",
+  "Apache Doris vs Apache Pinot"
 ]
