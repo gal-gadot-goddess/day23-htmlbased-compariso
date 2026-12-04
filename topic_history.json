@@ -151,5 +151,6 @@
   "Biome vs Prettier",
   "mTLS vs WireGuard",
   "Go Fiber vs Gin",
-  "Apache Doris vs Apache Pinot"
+  "Apache Doris vs Apache Pinot",
+  "Pulumi vs Terraform"
 ]
