@@ -1,92 +1,92 @@
 {
-  "topLabel": "INFRASTRUCTURE AS CODE & CLOUD",
+  "topLabel": "LOCAL-FIRST & CLIENT SYNC",
   "mainTitle": {
-    "left": "Pulumi",
-    "right": "Terraform",
+    "left": "PowerSync",
+    "right": "ElectricSQL",
     "vs": "vs"
   },
-  "leftSub": "Programming-first IaC",
-  "rightSub": "Declarative HCL IaC",
-  "leftColor": "#4f46e5",
-  "rightColor": "#fbbf24",
+  "leftSub": "offline replication",
+  "rightSub": "CRDT-like syncing",
+  "leftColor": "#0ea5e9",
+  "rightColor": "#f59e0b",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. CONFIG MODEL",
-      "leftTitle": "General-purpose programs",
-      "rightTitle": "Declarative HCL",
-      "leftDesc": "Pulumi uses real programming languages to define infrastructure, so control flow, abstraction, and type systems run at runtime in your Pulumi program before any deployment request is sent.",
-      "rightDesc": "Terraform uses declarative HCL to describe desired state, then a planning phase derives a dependency graph and computes an execution plan to reach the target configuration.",
-      "leftIcon": "Code",
-      "rightIcon": "Workflow",
-      "leftVisualText": "Code",
-      "rightVisualText": "Config"
+      "title": "1. DATA MODEL",
+      "leftTitle": "Per-user sync log",
+      "rightTitle": "Reactive relational state",
+      "leftDesc": "PowerSync is centered on a client-side data store that records operations into an ordered sync stream. It can scope replication by workspace/user, then reconciles with the server using tracked versioning, not a global state dump.",
+      "rightDesc": "ElectricSQL keeps a local SQL database that stays queryable while syncing. It intercepts writes and applies remote changes as updates to the local relational tables, preserving SQL semantics and enabling reactive query results during replication.",
+      "leftIcon": "Workflow",
+      "rightIcon": "Database",
+      "leftVisualText": "Operation log",
+      "rightVisualText": "SQL state"
     },
     {
-      "title": "2. CHANGE DETECTION",
-      "leftTitle": "Diff via state engine",
-      "rightTitle": "Diff via providers",
-      "leftDesc": "Pulumi records resource properties into its state backend; during an update, it computes desired-vs-current diffs and invokes provider RPCs for specific property-level changes.",
-      "rightDesc": "Terraform refreshes remote state through provider reads, then compares against config to determine required actions; resource graphs and lifecycle rules influence planning and ordering.",
-      "leftIcon": "Activity",
+      "title": "2. CONFLICT RESOLUTION",
+      "leftTitle": "Server-authoritative rules",
+      "rightTitle": "Deterministic merge",
+      "leftDesc": "PowerSync typically relies on deterministic, server-validated replication semantics. When clients diverge, the system reconciles by replaying ordered mutations and applying consistent conflict rules so all replicas converge, even if they applied writes offline.",
+      "rightDesc": "ElectricSQL applies changes in a way that converges local and remote views deterministically. By translating replication events into row/table updates, it aims for predictable outcomes that work well with relational constraints and application-defined invariants.",
+      "leftIcon": "CheckCircle",
+      "rightIcon": "Shield",
+      "leftVisualText": "Converge",
+      "rightVisualText": "Merge"
+    },
+    {
+      "title": "3. TRANSPORT & SUBSCRIPTION",
+      "leftTitle": "Continuous replication",
+      "rightTitle": "Query-driven updates",
+      "leftDesc": "PowerSync establishes a continuous sync session that incrementally ships client mutations and receives server updates. It’s designed to keep latency low by streaming changes rather than performing periodic full refreshes.",
+      "rightDesc": "ElectricSQL couples replication to database activity so local queries reflect remote changes promptly. It uses a replication channel to bring server-side events into the client DB, keeping derived views and queries updated.",
+      "leftIcon": "Radio",
       "rightIcon": "Activity",
-      "leftVisualText": "Preview",
-      "rightVisualText": "Plan"
+      "leftVisualText": "Streaming",
+      "rightVisualText": "Reactive"
     },
     {
-      "title": "3. STATE BACKEND",
-      "leftTitle": "Pulumi state service",
-      "rightTitle": "Terraform state file",
-      "leftDesc": "Pulumi stores state in a selected backend (often Pulumi-managed or cloud storage), tracking resource URNs and dependencies; updates use state locking where supported by the backend.",
-      "rightDesc": "Terraform typically relies on a state file (local, S3, GCS, Azure Blob, etc.), with optional locking (e.g., DynamoDB) to prevent concurrent applies and state corruption.",
-      "leftIcon": "HardDrive",
-      "rightIcon": "HardDrive",
-      "leftVisualText": "Backends",
-      "rightVisualText": "Locks"
-    },
-    {
-      "title": "4. DEPLOYMENT ORDER",
-      "leftTitle": "Dependency graph runtime",
-      "rightTitle": "Graph-based scheduling",
-      "leftDesc": "Pulumi constructs a resource dependency graph from program outputs and explicit dependencies, then batches provider operations while ensuring correct topological ordering and respecting resource options.",
-      "rightDesc": "Terraform builds a dependency graph from references between resources and data sources; the planner determines execution order and parallelism, using graph edges and implicit dependencies.",
-      "leftIcon": "GitBranch",
-      "rightIcon": "GitBranch",
-      "leftVisualText": "Graph",
-      "rightVisualText": "Edges"
-    },
-    {
-      "title": "5. AUTH + SECRET FLOW",
-      "leftTitle": "Structured secrets handling",
-      "rightTitle": "Sensitive + state implications",
-      "leftDesc": "Pulumi supports secret outputs that are encrypted in state and treated as secret values through the runtime; your language can wrap and propagate secrets safely via Output semantics.",
-      "rightDesc": "Terraform uses the `sensitive` flag and secret stores (like Vault providers), but values marked sensitive still influence diffs and may still be present in state depending on usage patterns.",
-      "leftIcon": "Shield",
-      "rightIcon": "Lock",
-      "leftVisualText": "Secrets",
-      "rightVisualText": "Sensitive"
-    },
-    {
-      "title": "6. MODULE ECOSYSTEM",
-      "leftTitle": "Language-native modules",
-      "rightTitle": "Registry-based modules",
-      "leftDesc": "Pulumi modules behave like normal code packages (npm, PyPI, nuget-like patterns depending on language), enabling shared libraries with IDE support, tests, and linting.",
-      "rightDesc": "Terraform modules are distributed via the Terraform Registry or VCS sources; versioning, input/output variables, and module composition drive reuse across teams.",
-      "leftIcon": "Box",
-      "rightIcon": "Box",
-      "leftVisualText": "Packages",
-      "rightVisualText": "Registry"
-    },
-    {
-      "title": "7. PROVIDER INTERACTION",
-      "leftTitle": "Inline provider RPC",
-      "rightTitle": "Plugin SDK/Framework",
-      "leftDesc": "Pulumi providers communicate using a defined RPC protocol between the Pulumi engine and provider process; each resource method maps to CRUD/Read operations invoked during updates.",
-      "rightDesc": "Terraform providers run as separate plugins using established SDK interfaces; Terraform calls schema-based CRUD/Read methods, leveraging introspection for planning and diffing.",
-      "leftIcon": "Terminal",
+      "title": "4. OFFLINE WRITE BEHAVIOR",
+      "leftTitle": "Optimistic local commit",
+      "rightTitle": "SQL transactions offline",
+      "leftDesc": "With PowerSync, clients can accept writes offline by committing them locally and appending them to the pending sync stream. Later, once connectivity returns, it uploads the backlog and replays with correct ordering and version checks.",
+      "rightDesc": "ElectricSQL supports offline-first workflows where the client SQL engine remains fully operational. Writes go through local transactions immediately, then are synced out; remote changes are applied back into the same relational model.",
+      "leftIcon": "Smartphone",
       "rightIcon": "Terminal",
-      "leftVisualText": "RPC",
-      "rightVisualText": "Plugins"
+      "leftVisualText": "Offline-first",
+      "rightVisualText": "Txn-ready"
+    },
+    {
+      "title": "5. SYNC GRANULARITY",
+      "leftTitle": "Workspace-scoped changes",
+      "rightTitle": "Row/table updates",
+      "leftDesc": "PowerSync typically provides scoping primitives that replicate only the relevant subset of data (e.g., per account/workspace). This reduces bandwidth and speeds catch-up by limiting what needs to be replayed for each client.",
+      "rightDesc": "ElectricSQL replicates at the level of database objects—changes map onto table rows and related relational effects. That granularity makes it efficient to keep normalized schemas consistent without inventing custom document-level merge logic.",
+      "leftIcon": "Layers",
+      "rightIcon": "HardDrive",
+      "leftVisualText": "Scoped sync",
+      "rightVisualText": "Relational deltas"
+    },
+    {
+      "title": "6. SERVER INTEGRATION SURFACE",
+      "leftTitle": "App-controlled backend",
+      "rightTitle": "Postgres-centric flow",
+      "leftDesc": "PowerSync is designed to integrate with your backend authorization and business logic around sync permissions and data access. Replication behavior is shaped by the server side you control, including which updates a client is allowed to receive.",
+      "rightDesc": "ElectricSQL is commonly used with a Postgres-centric architecture where the server produces replication events for the client. The integration emphasizes schema-consistent updates and makes it natural to reuse existing SQL pipelines.",
+      "leftIcon": "Server",
+      "rightIcon": "Cloud",
+      "leftVisualText": "Backend rules",
+      "rightVisualText": "SQL pipeline"
+    },
+    {
+      "title": "7. OPERATIONS & OBSERVABILITY",
+      "leftTitle": "Sync state tracking",
+      "rightTitle": "Local DB introspection",
+      "leftDesc": "PowerSync exposes synchronization state so clients can monitor pending operations, progress, and retry behavior. This helps engineering teams debug stuck replicas and understand whether issues stem from connectivity, ordering, or server validation.",
+      "rightDesc": "ElectricSQL leverages the local database for introspection: engineers can inspect tables, transaction history, and constraints directly while replication runs. Combined with replication logs/telemetry, this narrows causes of divergence and performance regressions.",
+      "leftIcon": "Activity",
+      "rightIcon": "GitBranch",
+      "leftVisualText": "Progress",
+      "rightVisualText": "Inspect DB"
     }
   ]
 }

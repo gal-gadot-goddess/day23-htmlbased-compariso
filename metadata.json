@@ -1,8 +1,8 @@
 {
-  "title": "Pulumi vs Terraform: Which One Actually Scales? ⚡",
-  "fb_caption": "Pulumi vs Terraform: Which Architecture Actually Scales in Production? ⚡\n\n• Throughput: Terraform's state management can become a bottleneck at scale, while Pulumi's dynamic nature offers better parallelization.\n• Latency: Pulumi's programmatic approach can reduce the overhead of plan generation compared to Terraform's DSL.\n• Consistency: Both offer high consistency, but Pulumi's use of general-purpose languages can improve developer confidence and reduce errors.\n• Failure Modes: Terraform's state drift is a common issue; Pulumi's real-time state reconciliation can mitigate this.\n• Operational Overhead: Pulumi's adoption of familiar programming languages generally lowers the learning curve and integration effort.\n\nRecommendation: For production environments demanding high scalability and developer velocity, Pulumi often presents a more robust and adaptable architecture.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "Pulumi vs Terraform for production scaling? 🤔 Which IaC tool truly wins in throughput, latency, and consistency? Let's debate! 👇 Get insights at https://kreggscode.com #IaC #CloudNative",
-  "yt_description": "Pulumi vs Terraform: Which Architecture Actually Scales in Production? ⚡ Dive deep into the performance, consistency, and operational overhead of these leading Infrastructure as Code tools. Are you choosing the right one for your next big project?\n\nMechanics:\n- Throughput comparison\n- Latency analysis\n- Consistency models\n- Failure mode assessment\n- Operational overhead evaluation\n\n#Shorts #Pulumi #Terraform #IaC #CloudComputing\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
+  "title": "PowerSync vs ElectricSQL: Which One Actually Scales? ⚡",
+  "fb_caption": "PowerSync vs ElectricSQL: Which Architecture Actually Scales in Production? ⚡\n\n⚡ Throughput: PowerSync typically handles higher concurrent connections and data volume due to its optimized sync engine.\n⚡ Latency: Both aim for low latency, but PowerSync's direct client-to-cloud sync can offer more predictable performance.\n⚡ Consistency: ElectricSQL's CRDTs provide eventual consistency. PowerSync offers configurable consistency models.\n⚡ Failure Modes: PowerSync's architecture is designed for resilience with robust conflict resolution and offline support.\n⚡ Operational Overhead: PowerSync often has lower operational complexity for managed deployments.\n\nRecommendation: For production systems demanding high scalability, predictable latency, and robust resilience, PowerSync often presents a more mature and operationally simpler solution.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "PowerSync vs ElectricSQL: Which local-first sync architecture actually scales in production? Let's debate! 🤔 Dive deeper into system design at https://kreggscode.com",
+  "yt_description": "PowerSync vs ElectricSQL: Which Architecture Actually Scales in Production? ⚡\n\nComparing the leading local-first and client sync solutions for production-grade applications. Discover the key differences in throughput, latency, consistency, and operational overhead to make the right choice for your next project.\n\n#Shorts #SystemDesign #LocalFirst #ClientSync #PowerSync #ElectricSQL\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -10,7 +10,11 @@
     "coding",
     "technology",
     "artificial intelligence",
-    "backend architecture"
+    "backend architecture",
+    "PowerSync",
+    "ElectricSQL",
+    "local-first",
+    "client sync"
   ],
   "hashtags": [
     "#kreggscode",
