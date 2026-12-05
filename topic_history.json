@@ -153,5 +153,6 @@
   "Go Fiber vs Gin",
   "Apache Doris vs Apache Pinot",
   "Pulumi vs Terraform",
-  "PowerSync vs ElectricSQL"
+  "PowerSync vs ElectricSQL",
+  "esbuild vs Webpack"
 ]

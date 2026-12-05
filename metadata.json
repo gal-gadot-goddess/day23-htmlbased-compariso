@@ -1,8 +1,8 @@
 {
-  "title": "PowerSync vs ElectricSQL: Which One Actually Scales? ⚡",
-  "fb_caption": "PowerSync vs ElectricSQL: Which Architecture Actually Scales in Production? ⚡\n\n⚡ Throughput: PowerSync typically handles higher concurrent connections and data volume due to its optimized sync engine.\n⚡ Latency: Both aim for low latency, but PowerSync's direct client-to-cloud sync can offer more predictable performance.\n⚡ Consistency: ElectricSQL's CRDTs provide eventual consistency. PowerSync offers configurable consistency models.\n⚡ Failure Modes: PowerSync's architecture is designed for resilience with robust conflict resolution and offline support.\n⚡ Operational Overhead: PowerSync often has lower operational complexity for managed deployments.\n\nRecommendation: For production systems demanding high scalability, predictable latency, and robust resilience, PowerSync often presents a more mature and operationally simpler solution.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "PowerSync vs ElectricSQL: Which local-first sync architecture actually scales in production? Let's debate! 🤔 Dive deeper into system design at https://kreggscode.com",
-  "yt_description": "PowerSync vs ElectricSQL: Which Architecture Actually Scales in Production? ⚡\n\nComparing the leading local-first and client sync solutions for production-grade applications. Discover the key differences in throughput, latency, consistency, and operational overhead to make the right choice for your next project.\n\n#Shorts #SystemDesign #LocalFirst #ClientSync #PowerSync #ElectricSQL\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
+  "title": "esbuild vs Webpack: Which One Actually Scales? ⚡",
+  "fb_caption": "esbuild vs Webpack: Which Architecture Actually Scales in Production? ⚡\n\nChoosing the right build tool is critical for production scalability. Here's a rapid comparison:\n\n• Throughput: esbuild, written in Go, boasts significantly faster build times due to its parallel processing and native compilation, outperforming Webpack's JavaScript-based execution.\n• Latency: esbuild's speed directly translates to lower development server startup times and faster hot module replacement (HMR), improving developer experience.\n• Consistency: Webpack's mature ecosystem offers extensive configuration options, which can lead to greater consistency but also more complexity. esbuild is simpler and often more predictable out-of-the-box.\n• Failure Modes: Webpack's complexity can introduce more potential failure points during configuration. esbuild's simplicity generally leads to fewer configuration-related errors.\n• Operational Overhead: esbuild's minimal configuration and faster builds reduce CI/CD times and infrastructure costs. Webpack often requires more tuning and resources.\n\nRecommendation: For most modern projects prioritizing speed, scalability, and reduced operational overhead, esbuild is the superior choice. Webpack might still be preferred for highly complex, legacy projects with extensive custom plugin configurations.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "esbuild vs Webpack: Which build tool architecture scales best in production? ⚡ Faster builds, lower overhead, or mature ecosystem? Let's debate! Find insights at https://kreggscode.com",
+  "yt_description": "esbuild vs Webpack: Which Architecture Actually Scales in Production? ⚡ Dive deep into the performance, scalability, and operational differences between esbuild and Webpack for your production build pipelines.\n\nDiscover which tool offers superior throughput, lower latency, better consistency, and reduced operational overhead. Is esbuild the future of fast, scalable builds, or does Webpack's maturity still hold its ground?\n\n#Shorts #esbuild #webpack #buildtools #compilers #systemdesign #javascript\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -10,17 +10,13 @@
     "coding",
     "technology",
     "artificial intelligence",
-    "backend architecture",
-    "PowerSync",
-    "ElectricSQL",
-    "local-first",
-    "client sync"
+    "backend architecture"
   ],
   "hashtags": [
     "#kreggscode",
-    "#systemdesign",
-    "#softwareengineering",
-    "#coding",
-    "#backend"
+    "#esbuild",
+    "#webpack",
+    "#buildtools",
+    "#scalability"
   ]
 }
