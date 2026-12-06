@@ -154,5 +154,6 @@
   "Apache Doris vs Apache Pinot",
   "Pulumi vs Terraform",
   "PowerSync vs ElectricSQL",
-  "esbuild vs Webpack"
+  "esbuild vs Webpack",
+  "Pytest vs Unittest"
 ]

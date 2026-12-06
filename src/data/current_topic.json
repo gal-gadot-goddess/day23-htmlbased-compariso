@@ -1,92 +1,92 @@
 {
-  "topLabel": "BUILD TOOLS & COMPILERS",
+  "topLabel": "TESTING FRAMEWORKS & AUTOMATION",
   "mainTitle": {
-    "left": "esbuild",
-    "right": "Webpack",
+    "left": "Pytest",
+    "right": "Unittest",
     "vs": "vs"
   },
-  "leftSub": "Ultra-fast bundling",
-  "rightSub": "Highly configurable bundler",
-  "leftColor": "#d946ef",
-  "rightColor": "#22c55e",
+  "leftSub": "Pythonic, powerful, extensible",
+  "rightSub": "Built-in, standard library",
+  "leftColor": "#6366f1",
+  "rightColor": "#10b981",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. CORE SPEED MODEL",
-      "leftTitle": "Parallel transform",
-      "rightTitle": "Graph bundling",
-      "leftDesc": "esbuild is optimized around a high-throughput pipeline: it parses, transforms, and minifies with a focus on low overhead and parallelism. It avoids heavy abstractions so most work stays in tight, fast loops.",
-      "rightDesc": "Webpack builds a module dependency graph and runs coordinated loaders/plugins across it. This flexibility adds orchestration overhead: each module’s transformations are tracked, cached, and executed according to loader chains and plugin hooks.",
-      "leftIcon": "Zap",
-      "rightIcon": "Workflow",
-      "leftVisualText": "Fast path",
-      "rightVisualText": "Orchestrated"
-    },
-    {
-      "title": "2. TRANSFORM & MINIFICATION",
-      "leftTitle": "Single-pass focus",
-      "rightTitle": "Loader chain",
-      "leftDesc": "esbuild uses integrated transforms for JSX/TS/JS minification and bundling-oriented output. Many features are implemented internally, reducing plugin hop-throughs and minimizing repeated parsing or intermediate conversions.",
-      "rightDesc": "Webpack relies on configurable loader pipelines (e.g., babel-loader, css-loader, ts-loader) where each loader may spawn work and produce intermediate formats. Minification typically uses a separate plugin/minimizer stage with additional steps.",
+      "title": "1. SYNTAX & READABILITY",
+      "leftTitle": "Concise & Pythonic",
+      "rightTitle": "Verbose, Class-based",
+      "leftDesc": "Pytest uses simple functions and assertions, making tests highly readable and maintainable without boilerplate class definitions. Its expressive nature reduces code volume significantly.",
+      "rightDesc": "Unittest relies on defining test classes that inherit from `unittest.TestCase` and using specific assertion methods like `assertEqual`, leading to more verbose code.",
       "leftIcon": "Code",
-      "rightIcon": "Layers",
-      "leftVisualText": "Integrated",
-      "rightVisualText": "Composable"
+      "rightIcon": "ScrollText",
+      "leftVisualText": "Clean",
+      "rightVisualText": "Structured"
     },
     {
-      "title": "3. BUNDLING OUTPUT STRATEGY",
-      "leftTitle": "Tree-shaken bundling",
-      "rightTitle": "Chunk graph",
-      "leftDesc": "esbuild produces bundles with bundling + tree-shaking semantics geared for speed. It analyzes exports/imports to eliminate unused code and can emit ESM/CJS outputs with minimal coordination between phases.",
-      "rightDesc": "Webpack’s output is driven by chunk creation: it decides how modules are grouped, then applies runtime and optimization phases. Features like splitChunks and runtime chunking operate over a graph with more moving parts.",
-      "leftIcon": "HardDrive",
-      "rightIcon": "Box",
-      "leftVisualText": "Lean chunks",
-      "rightVisualText": "Chunk graph"
-    },
-    {
-      "title": "4. PLUGIN ECOSYSTEM SHAPE",
-      "leftTitle": "Fewer primitives",
-      "rightTitle": "Rich hooks",
-      "leftDesc": "esbuild intentionally keeps an opinionated core with a smaller extension surface. It supports plugins, but the architecture favors straightforward, predictable transforms over deeply nested loader/plugin interactions.",
-      "rightDesc": "Webpack provides extensive plugin hooks and a mature ecosystem where plugins can affect parsing, module creation, chunk optimization, and emitting. This enables complex behaviors but increases complexity of mental model and debugging.",
-      "leftIcon": "GitBranch",
-      "rightIcon": "Shield",
-      "leftVisualText": "Lean hooks",
-      "rightVisualText": "Deep hooks"
-    },
-    {
-      "title": "5. DEV SERVER & HMR BEHAVIOR",
-      "leftTitle": "Tight feedback",
-      "rightTitle": "Module reload system",
-      "leftDesc": "esbuild commonly pairs with tools like Vite for dev workflow, emphasizing fast rebuilds via incremental parsing and low-latency file scanning. This yields responsive iteration with minimal graph reconfiguration.",
-      "rightDesc": "Webpack Dev Server and its HMR rely on runtime update logic tied to the module system. Updates require tracking affected modules/chunks and coordinating the client runtime to apply hot updates safely.",
-      "leftIcon": "FastForward",
-      "rightIcon": "Activity",
-      "leftVisualText": "Snappy",
-      "rightVisualText": "Hot runtime"
-    },
-    {
-      "title": "6. CACHING & INCREMENTAL BUILDS",
-      "leftTitle": "Incremental rebuild",
-      "rightTitle": "Persistent caching",
-      "leftDesc": "esbuild supports incremental builds by retaining build state so subsequent rebuilds avoid repeating unaffected work. Its caching is designed to minimize serialization overhead and maximize reused transform results.",
-      "rightDesc": "Webpack relies on caching mechanisms (e.g., filesystem cache) keyed by configuration and module dependencies. It can persist artifacts across runs, but correct invalidation depends on loader/plugin determinism.",
-      "leftIcon": "Terminal",
-      "rightIcon": "Lock",
-      "leftVisualText": "Reuse state",
-      "rightVisualText": "Persisted cache"
-    },
-    {
-      "title": "7. CONFIG COMPLEXITY & DEBUGGING",
-      "leftTitle": "Simple mental model",
-      "rightTitle": "Config depth",
-      "leftDesc": "esbuild’s configuration maps closely to build intents (entry points, loaders-like options, output formats) with fewer cross-cutting phases. Debugging often reduces to examining transformation flags and emitted output.",
-      "rightDesc": "Webpack configurations can become deeply layered: multiple loaders, plugins, and optimization knobs affect module creation, chunking, and emission. Debugging often requires inspecting hook timing, stats, and plugin/loader interactions.",
+      "title": "2. ASSERTIONS",
+      "leftTitle": "Plain `assert` statements",
+      "rightTitle": "Specific `self.assert*`",
+      "leftDesc": "Pytest leverages Python's built-in `assert` statement, providing detailed introspection on failure. This allows for more natural expression of conditions and easier debugging.",
+      "rightDesc": "Unittest requires using numerous `self.assert*` methods (e.g., `assertEqual`, `assertTrue`), which can feel less direct and require remembering specific method names.",
       "leftIcon": "CheckCircle",
-      "rightIcon": "Compass",
-      "leftVisualText": "Predictable",
-      "rightVisualText": "Tunable"
+      "rightIcon": "ListChecks",
+      "leftVisualText": "Direct",
+      "rightVisualText": "Explicit"
+    },
+    {
+      "title": "3. FIXTURES",
+      "leftTitle": "Powerful dependency injection",
+      "rightTitle": "Setup/Teardown methods",
+      "leftDesc": "Pytest's fixture system offers flexible, reusable setup/teardown logic via dependency injection, enabling granular control over test environments and data setup.",
+      "rightDesc": "Unittest uses `setUp` and `tearDown` methods for test setup and cleanup within classes, which are less flexible and reusable across different test suites.",
+      "leftIcon": "Wrench",
+      "rightIcon": "Tool",
+      "leftVisualText": "Flexible",
+      "rightVisualText": "Standard"
+    },
+    {
+      "title": "4. PLUGIN ECOSYSTEM",
+      "leftTitle": "Vast community plugins",
+      "rightTitle": "Limited external support",
+      "leftDesc": "Pytest boasts a rich ecosystem of plugins for various needs like coverage, parallel execution, and web interactions, significantly extending its capabilities.",
+      "rightDesc": "Unittest has a smaller community and fewer readily available third-party plugins, often requiring more custom implementation for advanced testing scenarios.",
+      "leftIcon": "Puzzle",
+      "rightIcon": "Box",
+      "leftVisualText": "Extensible",
+      "rightVisualText": "Core"
+    },
+    {
+      "title": "5. TEST DISCOVERY",
+      "leftTitle": "Flexible, auto-detected",
+      "rightTitle": "Convention-based",
+      "leftDesc": "Pytest automatically discovers tests based on naming conventions (`test_*.py` or `*_test.py`) and function/class naming, making setup straightforward and less rigid.",
+      "rightDesc": "Unittest discovers tests within classes prefixed with `Test` and methods prefixed with `test_` inside files named `test_*.py`, requiring strict adherence to conventions.",
+      "leftIcon": "Search",
+      "rightIcon": "Filter",
+      "leftVisualText": "Auto",
+      "rightVisualText": "Strict"
+    },
+    {
+      "title": "6. PARAMETRIZATION",
+      "leftTitle": "Inline, expressive",
+      "rightTitle": "More manual effort",
+      "leftDesc": "Pytest's `@pytest.mark.parametrize` decorator allows easy and readable definition of multiple test cases with different inputs and expected outputs.",
+      "rightDesc": "Achieving parametrization in unittest typically involves more manual looping or helper functions, making it less declarative and potentially more error-prone.",
+      "leftIcon": "Repeat",
+      "rightIcon": "CircleEllipsis",
+      "leftVisualText": "Declarative",
+      "rightVisualText": "Manual"
+    },
+    {
+      "title": "7. EXECUTION SPEED",
+      "leftTitle": "Generally faster",
+      "rightTitle": "Can be slower",
+      "leftDesc": "Pytest's design, particularly its efficient fixture handling and optimized test collection, often results in faster test suite execution compared to unittest.",
+      "rightDesc": "Unittest's overhead from class instantiation and method calls for setup/teardown can sometimes lead to slower execution times for large test suites.",
+      "leftIcon": "FastForward",
+      "rightIcon": "Clock",
+      "leftVisualText": "Swift",
+      "rightVisualText": "Standard"
     }
   ]
 }
