@@ -156,5 +156,6 @@
   "PowerSync vs ElectricSQL",
   "esbuild vs Webpack",
   "Pytest vs Unittest",
-  "Grafana Tempo vs Jaeger"
+  "Grafana Tempo vs Jaeger",
+  "Apache Pulsar vs Redpanda"
 ]

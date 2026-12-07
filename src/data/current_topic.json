@@ -1,92 +1,92 @@
 {
-  "topLabel": "OBSERVABILITY & MONITORING",
+  "topLabel": "DISTRIBUTED MESSAGING & STREAMING",
   "mainTitle": {
-    "left": "Grafana Tempo",
-    "right": "Jaeger",
+    "left": "Apache Pulsar",
+    "right": "Redpanda",
     "vs": "vs"
   },
-  "leftSub": "OpenTelemetry traces",
-  "rightSub": "End-to-end tracing",
-  "leftColor": "#f97316",
-  "rightColor": "#0284c7",
+  "leftSub": "Topics, multi-tenancy",
+  "rightSub": "Kafka API, Raft",
+  "leftColor": "#ec4899",
+  "rightColor": "#06b6d4",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
       "title": "1. STORAGE MODEL",
-      "leftTitle": "Block storage",
-      "rightTitle": "Trace graph model",
-      "leftDesc": "Grafana Tempo typically stores spans in object storage as compressed blocks, organized by time, then serves reads by fetching relevant blocks and assembling traces on demand. This reduces hot-database pressure.",
-      "rightDesc": "Jaeger uses an internal trace data model stored in a backend (often Elasticsearch or Cassandra). Spans are written with indexes for service, operation, and time, then retrieved to reconstruct trace views by trace ID.",
+      "leftTitle": "BookKeeper ledgers",
+      "rightTitle": "Log segments",
+      "leftDesc": "Apache Pulsar stores data in a partitioned topic model where each partition is written as a sequence of entries managed by BookKeeper ledgers, decoupling write paths from read cursors and enabling independent retention per subscription.",
+      "rightDesc": "Redpanda persists records as append-only log segments per partition, organizing them for efficient sequential reads. Replication is managed via Raft groups, so followers track the leader’s committed offsets while maintaining low-latency fetches.",
       "leftIcon": "HardDrive",
-      "rightIcon": "Database",
-      "leftVisualText": "Blocks",
-      "rightVisualText": "Indexes"
+      "rightIcon": "HardDrive",
+      "leftVisualText": "Ledgered",
+      "rightVisualText": "Segmented"
     },
     {
-      "title": "2. SCALING & HOT PATH",
-      "leftTitle": "Write-optimized",
-      "rightTitle": "Query-optimized",
-      "leftDesc": "Tempo’s ingesters batch and write blocks asynchronously, keeping the ingest path lightweight. Query paths fan out to block backends and can leverage caching to reduce repetitive reconstruction overhead for popular time ranges.",
-      "rightDesc": "Jaeger’s scalability depends heavily on the storage backend. Writes hit the selected datastore with indexing overhead, while query reconstruction depends on backend responsiveness and the efficiency of trace-related queries.",
-      "leftIcon": "Activity",
-      "rightIcon": "Activity",
-      "leftVisualText": "Ingest-first",
-      "rightVisualText": "Backend-bound"
-    },
-    {
-      "title": "3. RETENTION & COST CONTROL",
-      "leftTitle": "Tiered retention",
-      "rightTitle": "Backend retention",
-      "leftDesc": "Tempo commonly supports explicit time-based retention via block lifecycle rules in object storage, enabling long retention without maintaining a continuously-sized hot cluster. Older blocks can be compacted or expired independently.",
-      "rightDesc": "Jaeger retention is governed by the chosen backend configuration (e.g., Elasticsearch index lifecycle policies). Costs scale with the ability of the datastore to keep trace indexes usable for the required lookback window.",
-      "leftIcon": "Clock",
-      "rightIcon": "Clock",
-      "leftVisualText": "Object-backed",
-      "rightVisualText": "Index-managed"
-    },
-    {
-      "title": "4. INGEST PROTOCOLS",
-      "leftTitle": "OTLP-centric",
-      "rightTitle": "Agent/collector flows",
-      "leftDesc": "Tempo is designed to work naturally with OpenTelemetry Collector pipelines, ingesting OTLP spans (and related formats) into an ingester tier. It aligns tracing semantics with the OTel data model and processor patterns.",
-      "rightDesc": "Jaeger supports multiple ingestion paths: Jaeger clients/agents and collectors, plus OTLP via ecosystem components. Incoming spans are normalized into Jaeger’s expected model for later indexing and trace reconstruction.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Workflow",
-      "leftVisualText": "OTLP",
-      "rightVisualText": "Agents"
-    },
-    {
-      "title": "5. TRACE SAMPLING COMPLEXITY",
-      "leftTitle": "Collector-driven",
-      "rightTitle": "Client/collector-driven",
-      "leftDesc": "Tempo sampling is typically configured in the OpenTelemetry Collector (or upstream SDKs), meaning decision logic is standardized—tail/strategic sampling can be applied before spans ever hit Tempo. Tempo then stores what it receives.",
-      "rightDesc": "Jaeger supports sampling at SDK/agent level and, in some setups, via collector-side policies. Tail sampling requires careful configuration so the storage backend indexes only selected traces to control write amplification.",
-      "leftIcon": "Filter",
-      "rightIcon": "Filter",
-      "leftVisualText": "Pre-store",
-      "rightVisualText": "Selective"
-    },
-    {
-      "title": "6. SERVICE MAP & SEARCH",
-      "leftTitle": "Trace-to-metrics",
-      "rightTitle": "Built-in query UX",
-      "leftDesc": "Tempo can integrate with metrics generators (e.g., spanmetrics) to power service-level SLO dashboards. Querying traces is time-windowed and uses tag indexes derived during ingestion to accelerate lookups.",
-      "rightDesc": "Jaeger provides a mature UI with service dependency graphs and trace search built around its backend indexing. Reconstruction and search performance depend on datastore mappings and how well indexes support the chosen query patterns.",
-      "leftIcon": "Compass",
-      "rightIcon": "Compass",
-      "leftVisualText": "SLO-ready",
-      "rightVisualText": "UI-first"
-    },
-    {
-      "title": "7. OPERATOR EXPERIENCE",
-      "leftTitle": "Object-store operations",
-      "rightTitle": "Datastore operations",
-      "leftDesc": "Operating Tempo often means managing ingesters, query frontends, and an object store (plus a metadata layer). Failures typically affect recent blocks first, while durable historical blocks remain retrievable.",
-      "rightDesc": "Jaeger operations usually involve maintaining the selected storage backend cluster and its indexing lifecycle. Operational risk concentrates in backend performance (shards, compaction, scaling) because queries depend on those systems.",
-      "leftIcon": "Cloud",
+      "title": "2. REPLICATION & CONSENSUS",
+      "leftTitle": "Broker-led replication",
+      "rightTitle": "Raft replication",
+      "leftDesc": "Pulsar relies on a multi-broker architecture where BookKeeper handles durability at the ledger level, while Pulsar brokers manage serving roles and metadata. Replication is coordinated so producers can write reliably even during broker churn.",
+      "rightDesc": "Redpanda uses Raft consensus per partition to replicate the log. Leaders append entries and replicate to followers; commits advance only when a quorum acknowledges, giving predictable failover and consistent offset progression.",
+      "leftIcon": "Lock",
       "rightIcon": "Shield",
-      "leftVisualText": "Cloud blocks",
-      "rightVisualText": "Cluster shards"
+      "leftVisualText": "Durability-led",
+      "rightVisualText": "Quorum-led"
+    },
+    {
+      "title": "3. SUBSCRIPTIONS & DELIVERY",
+      "leftTitle": "Consumer subscriptions",
+      "rightTitle": "Consumer groups",
+      "leftDesc": "Pulsar’s subscription types (Exclusive, Failover, Shared, Key_Shared) map delivery semantics to distinct consumer tracking states. Brokers maintain per-subscription cursors, supporting acknowledgement and redelivery behavior tied to cursor advancement rules.",
+      "rightDesc": "Redpanda implements Kafka-compatible consumer groups where offsets are tracked per group. Delivery is governed by offset commits and rebalancing; Redpanda ensures group coordination correctness for partition assignment and ordered consumption per partition.",
+      "leftIcon": "Workflow",
+      "rightIcon": "Activity",
+      "leftVisualText": "Modes",
+      "rightVisualText": "Groups"
+    },
+    {
+      "title": "4. SCALING & PARTITIONING",
+      "leftTitle": "Topic partitions",
+      "rightTitle": "Partition rebalancing",
+      "leftDesc": "Pulsar separates logical partitions and subscription cursors, allowing partitions to be split or scaled while preserving independent consumer state. Multi-tenant routing lets large deployments isolate namespaces and reduce cross-tenant contention.",
+      "rightDesc": "Redpanda scales via partition counts and Kafka-like rebalancing. Adding brokers typically changes partition leaders and followers; clients observe changes through consumer group reassignments, keeping throughput balanced across partitions.",
+      "leftIcon": "Layers",
+      "rightIcon": "Globe",
+      "leftVisualText": "Partitioned",
+      "rightVisualText": "Rebalanced"
+    },
+    {
+      "title": "5. MULTI-TENANCY & SECURITY CONTROLS",
+      "leftTitle": "Namespaces & isolation",
+      "rightTitle": "Kafka-centric authn/z",
+      "leftDesc": "Pulsar provides first-class multi-tenancy with namespaces and isolation boundaries, including per-namespace quotas and policies. Authentication and authorization can be enforced at broker request time with namespace-level permissions.",
+      "rightDesc": "Redpanda focuses on Kafka compatibility, so authn/z is aligned with Kafka ecosystems (commonly via SASL mechanisms and ACL-like patterns). Isolation is usually achieved through topic naming conventions and cluster-level policy controls.",
+      "leftIcon": "Shield",
+      "rightIcon": "Key",
+      "leftVisualText": "Tenancy",
+      "rightVisualText": "ACLs"
+    },
+    {
+      "title": "6. BROKER DISCOVERY & CONTROL PLANE",
+      "leftTitle": "ZK-free design",
+      "rightTitle": "KRaft-like simplicity",
+      "leftDesc": "Pulsar uses a control plane that tracks topic metadata and broker ownership without requiring the same operational patterns as classic Kafka deployments. The routing layer maintains producer/consumer lookups so clients connect efficiently after metadata changes.",
+      "rightDesc": "Redpanda emphasizes a streamlined control plane with internal metadata management and broker coordination (often described as avoiding Zookeeper-style dependency). This reduces external coordination overhead while keeping partition leadership changes fast.",
+      "leftIcon": "Compass",
+      "rightIcon": "Cloud",
+      "leftVisualText": "Metadata",
+      "rightVisualText": "Coordinated"
+    },
+    {
+      "title": "7. ECOSYSTEM COMPATIBILITY",
+      "leftTitle": "Multiple protocols",
+      "rightTitle": "Kafka API parity",
+      "leftDesc": "Pulsar supports Kafka, Pulsar native, and additional integrations, but core semantics (especially subscriptions and acknowledgement handling) may differ from pure Kafka behavior. Operators should validate client expectations around ordering and redelivery.",
+      "rightDesc": "Redpanda is designed for high-fidelity Kafka API compatibility, reducing migration friction for existing clients, schemas, and tooling. Because semantics are Kafka-shaped, offset management and consumer behavior align closely with Kafka expectations.",
+      "leftIcon": "Code",
+      "rightIcon": "GitBranch",
+      "leftVisualText": "Bridged",
+      "rightVisualText": "Kafka-ready"
     }
   ]
 }
