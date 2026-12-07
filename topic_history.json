@@ -155,5 +155,6 @@
   "Pulumi vs Terraform",
   "PowerSync vs ElectricSQL",
   "esbuild vs Webpack",
-  "Pytest vs Unittest"
+  "Pytest vs Unittest",
+  "Grafana Tempo vs Jaeger"
 ]
