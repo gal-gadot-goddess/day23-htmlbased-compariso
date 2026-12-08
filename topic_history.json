@@ -157,5 +157,6 @@
   "esbuild vs Webpack",
   "Pytest vs Unittest",
   "Grafana Tempo vs Jaeger",
-  "Apache Pulsar vs Redpanda"
+  "Apache Pulsar vs Redpanda",
+  "gRPC vs Apache Avro"
 ]
