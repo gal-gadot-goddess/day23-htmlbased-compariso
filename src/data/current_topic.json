@@ -1,92 +1,90 @@
 {
-  "topLabel": "API & SERIALIZATION PROTOCOLS",
+  "topLabel": "CODE FORMATTERS & LINTERS",
   "mainTitle": {
-    "left": "gRPC",
-    "right": "Apache Avro",
+    "left": "Ruff",
+    "right": "ESLint",
     "vs": "vs"
   },
-  "leftSub": "IDL + streaming RPC",
-  "rightSub": "Schema-first data",
-  "leftColor": "#4f46e5",
-  "rightColor": "#fbbf24",
+  "leftSub": "Python-first speed",
+  "rightSub": "JavaScript linting",
+  "leftColor": "#a855f7",
+  "rightColor": "#eab308",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. PRIMITIVE SHAPE",
-      "leftTitle": "RPC methods",
-      "rightTitle": "Record data",
-      "leftDesc": "gRPC defines service methods in Protocol Buffers IDL and binds them to HTTP/2 streams. Calls become typed request/response message exchanges, optionally bidirectional, with per-method streaming semantics.",
-      "rightDesc": "Apache Avro centers on schemas describing data records (plus unions, arrays, maps). It focuses on serializing structured events, not invoking remote procedures, so it’s typically paired with a messaging layer for delivery.",
-      "leftIcon": "Server",
-      "rightIcon": "Database",
-      "leftVisualText": "RPC",
-      "rightVisualText": "Schema"
-    },
-    {
-      "title": "2. TRANSPORT COUPLING",
-      "leftTitle": "HTTP/2 native",
-      "rightTitle": "Decoupled transport",
-      "leftDesc": "gRPC strongly couples serialization to transport: it runs over HTTP/2, multiplexes streams per connection, and uses per-message framing for efficient backpressure and concurrent in-flight RPCs.",
-      "rightDesc": "Avro’s binary encoding is transport-agnostic: it specifies how to serialize values given a schema. You typically send the encoded bytes via Kafka, HTTP, S3, or files, separately handling framing.",
-      "leftIcon": "Network",
-      "rightIcon": "Globe",
-      "leftVisualText": "HTTP/2",
-      "rightVisualText": "Any transport"
-    },
-    {
-      "title": "3. EVOLUTION RULES",
-      "leftTitle": "Proto compatibility",
-      "rightTitle": "Schema resolution",
-      "leftDesc": "Protocol Buffers with gRPC supports compatibility rules (e.g., preserving field numbers, using optional/oneof carefully). Servers can often deserialize older clients’ messages deterministically by field tags.",
-      "rightDesc": "Avro uses schema resolution at read/write time: producers write with their writer schema, consumers use a reader schema, and the library resolves differences by names/types with deterministic mapping rules.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Key",
-      "leftVisualText": "Field tags",
-      "rightVisualText": "Resolver"
-    },
-    {
-      "title": "4. ENCODING CHARACTERISTICS",
-      "leftTitle": "Length-delimited messages",
-      "rightTitle": "Compact binary",
-      "leftDesc": "gRPC’s wire format uses length-delimited protobuf messages inside HTTP/2 frames. This enables streaming: each message is independent, and receivers can parse boundaries without scanning for terminators.",
-      "rightDesc": "Avro’s binary encoding is compact and deterministic: integers use variable-length zigzag encoding, strings/bytes are length-prefixed, and complex types encode via schema-driven recursion for minimal overhead.",
-      "leftIcon": "Layers",
+      "title": "1. PARSING MODEL",
+      "leftTitle": "AST-focused parsing",
+      "rightTitle": "Rule-based AST traversal",
+      "leftDesc": "Ruff builds an internal representation of Python source (with tokenizer + parser) optimized for fast multi-rule checks. It then runs rule logic over the AST with minimal overhead and predictable control-flow for autofix candidates.",
+      "rightDesc": "ESLint uses espree to parse JavaScript/TypeScript into an ESTree-compatible AST, then executes rule modules by walking the AST via event hooks. Rules subscribe to node types and traversal phases to apply diagnostics precisely.",
+      "leftIcon": "Code",
       "rightIcon": "Code",
-      "leftVisualText": "Framed",
-      "rightVisualText": "Compact"
+      "leftVisualText": "AST speed",
+      "rightVisualText": "Rule hooks"
     },
     {
-      "title": "5. STREAMING MODEL",
-      "leftTitle": "Unary/streaming RPC",
-      "rightTitle": "Event batches",
-      "leftDesc": "gRPC supports unary, server streaming, client streaming, and bidirectional streaming per RPC method. Flow control is driven by HTTP/2 windowing plus gRPC’s message-level buffering semantics.",
-      "rightDesc": "Avro doesn’t prescribe an interaction pattern like streaming RPC. In practice, streaming systems send sequences of Avro-encoded records, often as batch fragments with external chunking/framing.",
+      "title": "2. TOOL PERFORMANCE",
+      "leftTitle": "Incremental-like pipeline",
+      "rightTitle": "Plugin ecosystem cost",
+      "leftDesc": "Ruff is designed to run many linters at once with shared analysis passes, reducing redundant traversal. The core can apply fixes by rewriting targeted ranges, which keeps runtime low even with large rule sets.",
+      "rightDesc": "ESLint’s runtime depends heavily on enabled plugins and rule complexity. Each rule registers listeners that can add overhead across traversal. In practice, performance often scales with plugin count and TypeScript project parsing.",
       "leftIcon": "Activity",
-      "rightIcon": "Radio",
-      "leftVisualText": "Bidirectional",
-      "rightVisualText": "Records"
+      "rightIcon": "Activity",
+      "leftVisualText": "Shared passes",
+      "rightVisualText": "Plugin load"
     },
     {
-      "title": "6. SERVICE DISCOVERY & METADATA",
-      "leftTitle": "Service descriptors",
-      "rightTitle": "Data-only schema",
-      "leftDesc": "gRPC uses protobuf service definitions to generate stubs, method names, and rich runtime metadata (headers/trailers) for auth, tracing, and deadline propagation across RPC calls.",
-      "rightDesc": "Avro primarily defines data structure, not endpoints. Any RPC-like semantics come from the surrounding protocol; schema metadata is carried by the Avro spec and often managed via external registries.",
+      "title": "3. CONFIG + TARGETING",
+      "leftTitle": "pyproject.toml",
+      "rightTitle": ".eslintrc.* / flat config",
+      "leftDesc": "Ruff configuration is typically centralized in pyproject.toml with per-file-ignores and rule selection/ignoring. It supports granular target selection so different code areas can follow different lint policies.",
+      "rightDesc": "ESLint supports multiple configuration formats including the modern flat config, enabling programmatic composition and per-file overrides. For TypeScript, parserOptions often require project-aware settings, affecting what can be analyzed.",
+      "leftIcon": "Workflow",
+      "rightIcon": "Workflow",
+      "leftVisualText": "pyproject",
+      "rightVisualText": "Flat config"
+    },
+    {
+      "title": "4. AUTOFIX CAPABILITIES",
+      "leftTitle": "Safe, targeted fixes",
+      "rightTitle": "Fixers per rule",
+      "leftDesc": "Ruff autofixes are rule-specific and typically designed to be safe, producing deterministic code transformations over identified spans. It can apply fixes across multiple categories while avoiding unnecessary formatting churn.",
+      "rightDesc": "ESLint autofix behavior is determined by each rule’s fixer API, which can replace, insert, or remove tokens based on node ranges. Fix availability varies widely by rule, plugin, and parser.",
+      "leftIcon": "FastForward",
+      "rightIcon": "FastForward",
+      "leftVisualText": "Deterministic",
+      "rightVisualText": "Rule fixers"
+    },
+    {
+      "title": "5. TYPE-AWARE LINTING",
+      "leftTitle": "Optional type checks",
+      "rightTitle": "TypeScript integration",
+      "leftDesc": "Ruff primarily performs syntactic and semantic checks without full type inference. For deeper correctness, projects commonly combine Ruff with separate type checkers, while Ruff focuses on catching style/bug patterns efficiently.",
+      "rightDesc": "ESLint can be type-aware via @typescript-eslint with parser services. When configured with project files, rules can query the TypeScript type checker, enabling richer diagnostics like unsafe member access.",
       "leftIcon": "Shield",
-      "rightIcon": "Lock",
-      "leftVisualText": "Stubs",
-      "rightVisualText": "Events"
+      "rightIcon": "Shield",
+      "leftVisualText": "Mostly static",
+      "rightVisualText": "Type-aware"
     },
     {
-      "title": "7. TYPING & TOOLCHAIN OUTPUT",
-      "leftTitle": "Strong IDL + codegen",
-      "rightTitle": "Schema-driven codecs",
-      "leftDesc": "With gRPC, Protocol Buffers IDL drives compile-time code generation for both client and server APIs, ensuring typed method signatures and message classes consistent with runtime serialization.",
-      "rightDesc": "Avro generates or interprets record types from schemas to produce codecs/encoders/decoders. The focus is on runtime compatibility across producer/consumer versions rather than stable RPC interfaces.",
-      "leftIcon": "GitBranch",
+      "title": "6. RULE COVERAGE ORIGINS",
+      "leftTitle": "Unified rule suite",
+      "rightDesc": "ESLint’s coverage comes from its core rules plus an extensive plugin ecosystem (e.g., @typescript-eslint, eslint-plugin-react). Each plugin brings distinct rule semantics, configs, and sometimes overlapping responsibilities.",
+      "leftIcon": "Layers",
+      "rightIcon": "Layers",
+      "leftVisualText": "One suite",
+      "rightVisualText": "Plugin mix"
+    },
+    {
+      "title": "7. CI / USAGE WORKFLOW",
+      "leftTitle": "Fast batch linting",
+      "rightTitle": "Devserver + hooks",
+      "leftDesc": "Ruff is commonly run in CI as a fast, single-command linter that returns consistent exit codes and structured reports. Its speed enables frequent linting on many files without making pull requests sluggish.",
+      "rightDesc": "ESLint is commonly wired into pre-commit hooks, editor integrations, and CI pipelines. Teams often rely on caching and targeted linting, but large monorepos may require careful config to avoid repeated TypeScript program builds.",
+      "leftIcon": "Terminal",
       "rightIcon": "Terminal",
-      "leftVisualText": "Codegen",
-      "rightVisualText": "Codecs"
+      "leftVisualText": "CI-friendly",
+      "rightVisualText": "Monorepo tuning"
     }
   ]
 }

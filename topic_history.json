@@ -158,5 +158,6 @@
   "Pytest vs Unittest",
   "Grafana Tempo vs Jaeger",
   "Apache Pulsar vs Redpanda",
-  "gRPC vs Apache Avro"
+  "gRPC vs Apache Avro",
+  "Ruff vs ESLint"
 ]
