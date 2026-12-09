@@ -159,5 +159,6 @@
   "Grafana Tempo vs Jaeger",
   "Apache Pulsar vs Redpanda",
   "gRPC vs Apache Avro",
-  "Ruff vs ESLint"
+  "Ruff vs ESLint",
+  "Phoenix vs Ruby on Rails"
 ]

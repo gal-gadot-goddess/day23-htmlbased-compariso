@@ -1,8 +1,8 @@
 {
-  "title": "Ruff vs ESLint: Which One Actually Scales? ⚡",
-  "fb_caption": "Ruff vs ESLint: Which Architecture Actually Scales in Production? ⚡\n\n- Throughput: Ruff leverages Rust for significantly faster parsing and linting.\n- Latency: Ruff's native implementation offers lower latency.\n- Consistency: Both offer high consistency, but Ruff's unified approach can be simpler.\n- Failure Modes: Ruff's isolated execution minimizes impact on build processes.\n- Operational Overhead: Ruff often has lower overhead due to speed and simpler setup.\n\nRecommendation: Ruff is a strong contender for production due to its speed and efficiency. Consider Ruff for faster CI/CD and improved developer experience.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "Ruff vs ESLint: Which code formatter/linter architecture scales better in production? 🤔 Let's debate! See our breakdown at https://kreggscode.com #SystemDesign #SoftwareEngineering",
-  "yt_description": "Ruff vs ESLint: Which Architecture Actually Scales in Production? ⚡ Dive into the performance, latency, and operational differences between these code formatters/linters. Is Ruff the future for scalable production environments?\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\n#Shorts #CodeQuality #DeveloperTools #Programming",
+  "title": "Phoenix vs Ruby on Rails: Which One Actually Scales? ⚡",
+  "fb_caption": "Phoenix vs Ruby on Rails: Which Architecture Actually Scales in Production? ⚡\n\n• Throughput: Phoenix (Elixir) excels with massive concurrency and fault tolerance.\n• Latency: Phoenix generally offers lower, more predictable latency due to its BEAM VM.\n• Consistency: Rails offers strong ACID guarantees, Phoenix offers eventual consistency with robust error handling.\n• Failure Modes: Phoenix's supervision trees isolate failures, preventing cascading issues.\n• Operational Overhead: Rails can be simpler for rapid prototyping, Phoenix requires Elixir/Erlang expertise but scales efficiently.\n\nRecommendation: For high-throughput, low-latency, and resilient production systems, Phoenix is the superior choice. Rails remains excellent for rapid development and simpler applications.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "Phoenix vs Ruby on Rails: Which architecture scales better in production? Let's debate! ⚡ Dive deeper into system design at https://kreggscode.com",
+  "yt_description": "Phoenix vs Ruby on Rails: Which Architecture Actually Scales in Production? ⚡\n\nDiscover the core architectural differences between Phoenix (Elixir) and Ruby on Rails for high-performance web applications. We break down throughput, latency, consistency, failure modes, and operational overhead to help you choose the right framework for your production needs.\n\n#Shorts #PhoenixFramework #RubyOnRails #SystemDesign #BackendDevelopment\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -10,12 +10,7 @@
     "coding",
     "technology",
     "artificial intelligence",
-    "backend architecture",
-    "Ruff",
-    "ESLint",
-    "Code Linting",
-    "Code Formatting",
-    "CI/CD"
+    "backend architecture"
   ],
   "hashtags": [
     "#kreggscode",

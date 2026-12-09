@@ -1,90 +1,92 @@
 {
-  "topLabel": "CODE FORMATTERS & LINTERS",
+  "topLabel": "MODERN WEB FRAMEWORKS",
   "mainTitle": {
-    "left": "Ruff",
-    "right": "ESLint",
+    "left": "Phoenix",
+    "right": "Ruby on Rails",
     "vs": "vs"
   },
-  "leftSub": "Python-first speed",
-  "rightSub": "JavaScript linting",
-  "leftColor": "#a855f7",
-  "rightColor": "#eab308",
+  "leftSub": "Elixir's concurrent backend",
+  "rightSub": "Ruby's established MVC",
+  "leftColor": "#8b5cf6",
+  "rightColor": "#34d399",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. PARSING MODEL",
-      "leftTitle": "AST-focused parsing",
-      "rightTitle": "Rule-based AST traversal",
-      "leftDesc": "Ruff builds an internal representation of Python source (with tokenizer + parser) optimized for fast multi-rule checks. It then runs rule logic over the AST with minimal overhead and predictable control-flow for autofix candidates.",
-      "rightDesc": "ESLint uses espree to parse JavaScript/TypeScript into an ESTree-compatible AST, then executes rule modules by walking the AST via event hooks. Rules subscribe to node types and traversal phases to apply diagnostics precisely.",
-      "leftIcon": "Code",
-      "rightIcon": "Code",
-      "leftVisualText": "AST speed",
-      "rightVisualText": "Rule hooks"
-    },
-    {
-      "title": "2. TOOL PERFORMANCE",
-      "leftTitle": "Incremental-like pipeline",
-      "rightTitle": "Plugin ecosystem cost",
-      "leftDesc": "Ruff is designed to run many linters at once with shared analysis passes, reducing redundant traversal. The core can apply fixes by rewriting targeted ranges, which keeps runtime low even with large rule sets.",
-      "rightDesc": "ESLint’s runtime depends heavily on enabled plugins and rule complexity. Each rule registers listeners that can add overhead across traversal. In practice, performance often scales with plugin count and TypeScript project parsing.",
-      "leftIcon": "Activity",
-      "rightIcon": "Activity",
-      "leftVisualText": "Shared passes",
-      "rightVisualText": "Plugin load"
-    },
-    {
-      "title": "3. CONFIG + TARGETING",
-      "leftTitle": "pyproject.toml",
-      "rightTitle": ".eslintrc.* / flat config",
-      "leftDesc": "Ruff configuration is typically centralized in pyproject.toml with per-file-ignores and rule selection/ignoring. It supports granular target selection so different code areas can follow different lint policies.",
-      "rightDesc": "ESLint supports multiple configuration formats including the modern flat config, enabling programmatic composition and per-file overrides. For TypeScript, parserOptions often require project-aware settings, affecting what can be analyzed.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Workflow",
-      "leftVisualText": "pyproject",
-      "rightVisualText": "Flat config"
-    },
-    {
-      "title": "4. AUTOFIX CAPABILITIES",
-      "leftTitle": "Safe, targeted fixes",
-      "rightTitle": "Fixers per rule",
-      "leftDesc": "Ruff autofixes are rule-specific and typically designed to be safe, producing deterministic code transformations over identified spans. It can apply fixes across multiple categories while avoiding unnecessary formatting churn.",
-      "rightDesc": "ESLint autofix behavior is determined by each rule’s fixer API, which can replace, insert, or remove tokens based on node ranges. Fix availability varies widely by rule, plugin, and parser.",
-      "leftIcon": "FastForward",
-      "rightIcon": "FastForward",
-      "leftVisualText": "Deterministic",
-      "rightVisualText": "Rule fixers"
-    },
-    {
-      "title": "5. TYPE-AWARE LINTING",
-      "leftTitle": "Optional type checks",
-      "rightTitle": "TypeScript integration",
-      "leftDesc": "Ruff primarily performs syntactic and semantic checks without full type inference. For deeper correctness, projects commonly combine Ruff with separate type checkers, while Ruff focuses on catching style/bug patterns efficiently.",
-      "rightDesc": "ESLint can be type-aware via @typescript-eslint with parser services. When configured with project files, rules can query the TypeScript type checker, enabling richer diagnostics like unsafe member access.",
-      "leftIcon": "Shield",
-      "rightIcon": "Shield",
-      "leftVisualText": "Mostly static",
-      "rightVisualText": "Type-aware"
-    },
-    {
-      "title": "6. RULE COVERAGE ORIGINS",
-      "leftTitle": "Unified rule suite",
-      "rightDesc": "ESLint’s coverage comes from its core rules plus an extensive plugin ecosystem (e.g., @typescript-eslint, eslint-plugin-react). Each plugin brings distinct rule semantics, configs, and sometimes overlapping responsibilities.",
-      "leftIcon": "Layers",
-      "rightIcon": "Layers",
-      "leftVisualText": "One suite",
-      "rightVisualText": "Plugin mix"
-    },
-    {
-      "title": "7. CI / USAGE WORKFLOW",
-      "leftTitle": "Fast batch linting",
-      "rightTitle": "Devserver + hooks",
-      "leftDesc": "Ruff is commonly run in CI as a fast, single-command linter that returns consistent exit codes and structured reports. Its speed enables frequent linting on many files without making pull requests sluggish.",
-      "rightDesc": "ESLint is commonly wired into pre-commit hooks, editor integrations, and CI pipelines. Teams often rely on caching and targeted linting, but large monorepos may require careful config to avoid repeated TypeScript program builds.",
-      "leftIcon": "Terminal",
+      "title": "1. CONCURRENCY MODEL",
+      "leftTitle": "Lightweight Processes",
+      "rightTitle": "Thread-per-request",
+      "leftDesc": "Phoenix leverages Elixir's lightweight, isolated processes for massive concurrency, managed by the BEAM VM, enabling fault tolerance and hot code swapping.",
+      "rightDesc": "Rails traditionally uses threaded web servers (like Puma) where each request gets a thread, which can lead to higher memory usage and contention under load.",
+      "leftIcon": "Cpu",
       "rightIcon": "Terminal",
-      "leftVisualText": "CI-friendly",
-      "rightVisualText": "Monorepo tuning"
+      "leftVisualText": "BEAM VM",
+      "rightVisualText": "Threaded"
+    },
+    {
+      "title": "2. PERFORMANCE",
+      "leftTitle": "Blazing Fast",
+      "rightTitle": "Solid Performance",
+      "leftDesc": "Elixir's compiled nature and the BEAM VM offer exceptional raw performance, handling many more concurrent connections with lower latency than typical Ruby applications.",
+      "rightDesc": "Rails performance is good for many use cases but can struggle with extreme concurrency or CPU-bound tasks without careful optimization and scaling.",
+      "leftIcon": "Flame",
+      "rightIcon": "FastForward",
+      "leftVisualText": "BEAM Speed",
+      "rightVisualText": "Mature Speed"
+    },
+    {
+      "title": "3. FAULT TOLERANCE",
+      "leftTitle": "Supervised Processes",
+      "rightTitle": "Exception Handling",
+      "leftDesc": "Phoenix's supervisors automatically restart crashing processes, isolating failures and ensuring the system remains operational. This 'let it crash' philosophy is built-in.",
+      "rightDesc": "Rails relies on catching exceptions and standard error handling mechanisms. While effective, it lacks the automatic, system-wide resilience of BEAM's supervision trees.",
+      "leftIcon": "Shield",
+      "rightIcon": "Key",
+      "leftVisualText": "Supervision",
+      "rightVisualText": "Error Catch"
+    },
+    {
+      "title": "4. REAL-TIME FEATURES",
+      "leftTitle": "Channels (WebSockets)",
+      "rightTitle": "Action Cable",
+      "leftDesc": "Phoenix Channels provide a robust, scalable, and efficient abstraction over WebSockets, built for high-volume real-time communication with minimal overhead.",
+      "rightDesc": "Action Cable integrates WebSockets into Rails, offering real-time features, but can be less performant and resource-efficient at extreme scales compared to Phoenix Channels.",
+      "leftIcon": "Radio",
+      "rightIcon": "Network",
+      "leftVisualText": "Built-in",
+      "rightVisualText": "Integrated"
+    },
+    {
+      "title": "5. DEVELOPMENT ECOSYSTEM",
+      "leftTitle": "Elixir/Erlang",
+      "rightTitle": "Ruby Gems",
+      "leftDesc": "Elixir's ecosystem is growing rapidly, with strong libraries for web development, but it's smaller than Ruby's vast, mature collection of well-tested Gems.",
+      "rightDesc": "Rails benefits from Ruby's massive ecosystem of Gems, providing battle-tested solutions for almost any problem, fostering rapid development.",
+      "leftIcon": "Box",
+      "rightIcon": "Layers",
+      "leftVisualText": "Growing",
+      "rightVisualText": "Vast"
+    },
+    {
+      "title": "6. LANGUAGE PARADIGM",
+      "leftTitle": "Functional",
+      "rightTitle": "Object-Oriented",
+      "leftDesc": "Elixir is a functional language emphasizing immutability and pure functions, leading to more predictable and easier-to-reason-about code, especially in concurrent scenarios.",
+      "rightDesc": "Ruby is a dynamic, object-oriented language that prioritizes developer happiness and expressiveness, with a focus on elegant syntax and metaprogramming.",
+      "leftIcon": "GitBranch",
+      "rightIcon": "Code",
+      "leftVisualText": "Immutable",
+      "rightVisualText": "Mutable"
+    },
+    {
+      "title": "7. DEPLOYMENT & SCALING",
+      "leftTitle": "BEAM Scalability",
+      "rightTitle": "Traditional Scaling",
+      "leftDesc": "Phoenix applications scale horizontally and vertically very effectively due to the BEAM VM's ability to run millions of processes and manage distributed systems.",
+      "rightDesc": "Rails typically scales by running more instances behind a load balancer and optimizing database interactions, a well-understood but potentially less resource-efficient approach.",
+      "leftIcon": "Cloud",
+      "rightIcon": "HardDrive",
+      "leftVisualText": "Distributed",
+      "rightVisualText": "Instances"
     }
   ]
 }
