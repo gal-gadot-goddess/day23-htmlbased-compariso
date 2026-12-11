@@ -161,5 +161,6 @@
   "gRPC vs Apache Avro",
   "Ruff vs ESLint",
   "Phoenix vs Ruby on Rails",
-  "Temporal vs Prefect"
+  "Temporal vs Prefect",
+  "Wails vs Flutter"
 ]
