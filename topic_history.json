@@ -162,5 +162,6 @@
   "Ruff vs ESLint",
   "Phoenix vs Ruby on Rails",
   "Temporal vs Prefect",
-  "Wails vs Flutter"
+  "Wails vs Flutter",
+  "Apache Druid vs Apache Pinot"
 ]
