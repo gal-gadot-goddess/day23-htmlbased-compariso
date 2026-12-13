@@ -1,92 +1,92 @@
 {
-  "topLabel": "DISTRIBUTED DATABASES & OLAP",
+  "topLabel": "IN-MEMORY STORES & CACHES",
   "mainTitle": {
-    "left": "Apache Druid",
-    "right": "Apache Pinot",
+    "left": "Valkey",
+    "right": "Memcached",
     "vs": "vs"
   },
-  "leftSub": "Real-time analytics",
-  "rightSub": "Real-time OLAP",
-  "leftColor": "#6366f1",
-  "rightColor": "#10b981",
+  "leftSub": "Redis-compatible cache",
+  "rightSub": "Simple memory cache",
+  "leftColor": "#ec4899",
+  "rightColor": "#06b6d4",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. ARCHITECTURE",
-      "leftTitle": "Brokered ingestion",
-      "rightTitle": "Controller-driven",
-      "leftDesc": "Druid decouples ingestion and serving using data sources with segment immutability. Brokers route queries to the right historical segments and real-time indexes, while coordinators manage task specs and supervisors.",
-      "rightDesc": "Pinot separates concerns via controller-led metadata management and broker/servers for serving. Controllers assign tables and segment metadata, while realtime and offline segments are served through brokers to minimize fanout and unify schemas.",
+      "title": "1. DATA MODEL",
+      "leftTitle": "Rich data types",
+      "rightTitle": "Basic key-values",
+      "leftDesc": "Valkey implements Redis-style data structures (hashes, lists, sets, sorted sets, streams) on top of in-memory objects, enabling server-side operations and atomic transformations without shipping data to clients.",
+      "rightDesc": "Memcached is intentionally minimal: it stores only opaque values by key, with basic get/set/add/replace semantics. There are no native secondary indexes or compound structures, so higher-level modeling lives in your app.",
       "leftIcon": "Layers",
-      "rightIcon": "Layers",
-      "leftVisualText": "Segment Routing",
-      "rightVisualText": "Table Metadata"
+      "rightIcon": "Box",
+      "leftVisualText": "Structures",
+      "rightVisualText": "Opaque values"
     },
     {
-      "title": "2. SEGMENT MODEL",
-      "leftTitle": "Immutable segments",
-      "rightTitle": "Hybrid segments",
-      "leftDesc": "Druid organizes data into immutable segments with columnar storage for historical and a separate realtime processing path. Compaction consolidates small segments, improving scan locality and pruning effectiveness during queries.",
-      "rightDesc": "Pinot uses offline immutable segments plus realtime segments backed by streaming ingestion. Realtime indexing periodically flushes into offline format, while common indexing (dictionary + inverted) powers fast filters and group-bys.",
+      "title": "2. EVICTION & MEMORY CONTROL",
+      "leftTitle": "Configurable policies",
+      "rightTitle": "LRU-ish slab aging",
+      "leftDesc": "Valkey supports explicit maxmemory limits and multiple eviction policies (including volatile/all variants), letting you choose whether expiration or capacity pressure drives removals across key populations.",
+      "rightDesc": "Memcached uses slab allocation and per-class item management. Eviction typically targets the least-recently-used items within slabs, balancing fragmentation and performance, but offering fewer global policy knobs.",
       "leftIcon": "HardDrive",
-      "rightIcon": "HardDrive",
-      "leftVisualText": "Time Chunks",
-      "rightVisualText": "Realtime Flush"
-    },
-    {
-      "title": "3. QUERY EXECUTION",
-      "leftTitle": "Vectorized scan",
-      "rightTitle": "Index-first",
-      "leftDesc": "Druid primarily relies on columnar scans with vectorized execution, leveraging time partitioning and segment pruning. For aggregations, it uses pre-aggregation where configured, then merges partial results across brokers.",
-      "rightDesc": "Pinot emphasizes index-first execution: inverted indexes and column dictionaries reduce the candidate row set before aggregation. Multistage query planning targets only relevant segments and performs merge at brokers for consistent totals.",
-      "leftIcon": "Zap",
-      "rightIcon": "Zap",
-      "leftVisualText": "Prune + Merge",
-      "rightVisualText": "Index Before Scan"
-    },
-    {
-      "title": "4. REALTIME INGESTION",
-      "leftTitle": "Streaming indexing",
-      "rightTitle": "Rebuildable realtime",
-      "leftDesc": "Druid’s realtime ingestion uses indexing tasks that build realtime segments in memory, then flush to historical segments. Upsert behavior depends on indexing strategy and compaction cycles for eventual consistency.",
-      "rightDesc": "Pinot realtime ingestion supports continuous indexing from streaming sources (e.g., Kafka) into realtime segments. Controllers manage schema and table configs, and background jobs compact/flush segments for stable query latency.",
-      "leftIcon": "Activity",
       "rightIcon": "Activity",
-      "leftVisualText": "Near-RT Segments",
-      "rightVisualText": "Realtime Indexing"
+      "leftVisualText": "Eviction policy",
+      "rightVisualText": "Slab LRU"
     },
     {
-      "title": "5. CONSISTENCY & UPSERTS",
-      "leftTitle": "Limited native upsert",
-      "rightTitle": "Upsert semantics",
-      "leftDesc": "Druid typically treats segments as immutable; update-like behavior is usually achieved via ingestion transforms, rollups, or overwrite patterns rather than row-level in-place mutation across distributed segments.",
-      "rightDesc": "Pinot provides upsert-style processing through configuration options like primary keys and time/offset handling. It must reconcile duplicates when flushing segments, often requiring consistent keying and careful ingestion semantics.",
-      "leftIcon": "Lock",
-      "rightIcon": "Lock",
-      "leftVisualText": "Append-Mutable",
-      "rightVisualText": "Keyed Reconcile"
-    },
-    {
-      "title": "6. SCHEMA / STEWARDSHIP",
-      "leftTitle": "Flexible ingestion specs",
-      "rightTitle": "Schema enforcement",
-      "leftDesc": "Druid uses ingestion-time specs (dimensions/metrics, granularity, rollup) that define how queries interpret columns. It supports strong control over rollup and aggregation behavior independent of query syntax.",
-      "rightDesc": "Pinot enforces column types and indexing config at table creation, which drives runtime optimizations like dictionary encoding and inverted indexes. Query performance depends heavily on selecting the right indexes and column encodings up front.",
+      "title": "3. PERSISTENCE & DURABILITY",
+      "leftTitle": "Optional snapshots",
+      "rightTitle": "No persistence",
+      "leftDesc": "Valkey can be configured for persistence via RDB snapshots and (optionally) AOF-style logging, enabling recovery after restarts and improving resilience for cache-as-data patterns or warm restarts.",
+      "rightDesc": "Memcached is designed as a pure in-memory cache with no built-in persistence. Restarts wipe the dataset, so applications must tolerate misses and rebuild cached entries.",
       "leftIcon": "Shield",
-      "rightIcon": "Shield",
-      "leftVisualText": "Ingestion Contracts",
-      "rightVisualText": "Index Config"
+      "rightIcon": "Lock",
+      "leftVisualText": "Durable",
+      "rightVisualText": "Volatile"
     },
     {
-      "title": "7. OPERATIONAL SCALE",
-      "leftTitle": "Compaction/rollup",
-      "rightTitle": "Segment lifecycle",
-      "leftDesc": "Operationally, Druid relies on supervisors and compaction/partitioning strategies to keep segment counts manageable. Proper shard sizing and rollup configuration can drastically reduce query fanout and memory usage.",
-      "rightDesc": "Pinot’s operations revolve around managing segment ingestion, retention, and balancing across servers. Correctly tuning segment flush intervals, index options, and broker/segment partitioning is key to stable latency under load.",
+      "title": "4. CLUSTERING & SHARDING",
+      "leftTitle": "Redis-style sharding",
+      "rightTitle": "Client-side partition",
+      "leftDesc": "Valkey provides clustering concepts (hash-slot partitioning) so keys are consistently mapped across nodes, reducing cache-miss amplification during resharding and enabling multi-key semantics within a node.",
+      "rightDesc": "Memcached commonly scales via client-side sharding (consistent hashing) because the server lacks a native cluster topology. The mapping logic sits in your client library and impacts failure handling.",
+      "leftIcon": "GitBranch",
+      "rightIcon": "Network",
+      "leftVisualText": "Key slots",
+      "rightVisualText": "Consistent hash"
+    },
+    {
+      "title": "5. CONCURRENCY & ATOMICITY",
+      "leftTitle": "Single-thread command loop",
+      "rightTitle": "Threaded request handling",
+      "leftDesc": "Valkey largely uses a single-threaded command execution model per instance, simplifying atomic operations (e.g., check-and-set behaviors via commands) and reducing race complexity for multi-step updates.",
+      "rightDesc": "Memcached typically runs multiple worker threads to process requests concurrently. Atomicity is limited to individual operations like get/set, with no server-side transactions spanning keys.",
       "leftIcon": "Workflow",
-      "rightIcon": "Workflow",
-      "leftVisualText": "Compaction Tuning",
-      "rightVisualText": "Retention + Balance"
+      "rightIcon": "Zap",
+      "leftVisualText": "Atomic commands",
+      "rightVisualText": "Per-op atomic"
+    },
+    {
+      "title": "6. EXPIRATION SEMANTICS",
+      "leftTitle": "Server-managed TTL",
+      "rightTitle": "Time-based entries",
+      "leftDesc": "Valkey provides TTL/PEXPIRE semantics and key expiration handling integrated with eviction. Expired keys are removed lazily or actively, keeping memory pressure aligned with time semantics.",
+      "rightDesc": "Memcached supports expiration per item (via absolute timestamps). Expired entries remain until accessed or cleaned, so workloads can see temporary memory retention and miss patterns after TTL lapses.",
+      "leftIcon": "Clock",
+      "rightIcon": "Radio",
+      "leftVisualText": "TTL-aware",
+      "rightVisualText": "TTL timestamps"
+    },
+    {
+      "title": "7. FEATURE SURFACE & ECOSYSTEM",
+      "leftTitle": "Redis-compatible ops",
+      "rightTitle": "Minimal protocol",
+      "leftDesc": "Valkey’s broader Redis-compatible command set supports patterns like counters, rate limiting primitives, pub/sub, and scripting in many deployments, accelerating adoption for applications already built around Redis.",
+      "rightDesc": "Memcached exposes a compact text/binary protocol optimized for speed and simplicity. The smaller command set reduces server CPU work, but application logic for complex behaviors increases.",
+      "leftIcon": "Terminal",
+      "rightIcon": "Code",
+      "leftVisualText": "Redis patterns",
+      "rightVisualText": "Lean protocol"
     }
   ]
 }
