@@ -164,5 +164,6 @@
   "Temporal vs Prefect",
   "Wails vs Flutter",
   "Apache Druid vs Apache Pinot",
-  "Valkey vs Memcached"
+  "Valkey vs Memcached",
+  "Temporal vs Dagster"
 ]

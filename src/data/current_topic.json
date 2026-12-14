@@ -1,92 +1,92 @@
 {
-  "topLabel": "IN-MEMORY STORES & CACHES",
+  "topLabel": "WORKFLOW & DATA ORCHESTRATION",
   "mainTitle": {
-    "left": "Valkey",
-    "right": "Memcached",
+    "left": "Temporal",
+    "right": "Dagster",
     "vs": "vs"
   },
-  "leftSub": "Redis-compatible cache",
-  "rightSub": "Simple memory cache",
-  "leftColor": "#ec4899",
-  "rightColor": "#06b6d4",
+  "leftSub": "Durable workflows",
+  "rightSub": "Data orchestration",
+  "leftColor": "#6366f1",
+  "rightColor": "#10b981",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. DATA MODEL",
-      "leftTitle": "Rich data types",
-      "rightTitle": "Basic key-values",
-      "leftDesc": "Valkey implements Redis-style data structures (hashes, lists, sets, sorted sets, streams) on top of in-memory objects, enabling server-side operations and atomic transformations without shipping data to clients.",
-      "rightDesc": "Memcached is intentionally minimal: it stores only opaque values by key, with basic get/set/add/replace semantics. There are no native secondary indexes or compound structures, so higher-level modeling lives in your app.",
-      "leftIcon": "Layers",
-      "rightIcon": "Box",
-      "leftVisualText": "Structures",
-      "rightVisualText": "Opaque values"
+      "title": "1. EXECUTION MODEL",
+      "leftTitle": "Event-driven",
+      "rightTitle": "DAG-driven",
+      "leftDesc": "Temporal represents each workflow as a deterministic state machine. Workers replay history to progress execution, so tasks survive failures and time-based decisions without losing correctness.",
+      "rightDesc": "Dagster models computation as solids/assets arranged in a dependency graph (DAG). Runs materialize those dependencies, with orchestration centered on graph evaluation, partitioning, and execution contexts.",
+      "leftIcon": "Activity",
+      "rightIcon": "Workflow",
+      "leftVisualText": "State machine",
+      "rightVisualText": "Dependency graph"
     },
     {
-      "title": "2. EVICTION & MEMORY CONTROL",
-      "leftTitle": "Configurable policies",
-      "rightTitle": "LRU-ish slab aging",
-      "leftDesc": "Valkey supports explicit maxmemory limits and multiple eviction policies (including volatile/all variants), letting you choose whether expiration or capacity pressure drives removals across key populations.",
-      "rightDesc": "Memcached uses slab allocation and per-class item management. Eviction typically targets the least-recently-used items within slabs, balancing fragmentation and performance, but offering fewer global policy knobs.",
-      "leftIcon": "HardDrive",
-      "rightIcon": "Activity",
-      "leftVisualText": "Eviction policy",
-      "rightVisualText": "Slab LRU"
-    },
-    {
-      "title": "3. PERSISTENCE & DURABILITY",
-      "leftTitle": "Optional snapshots",
-      "rightTitle": "No persistence",
-      "leftDesc": "Valkey can be configured for persistence via RDB snapshots and (optionally) AOF-style logging, enabling recovery after restarts and improving resilience for cache-as-data patterns or warm restarts.",
-      "rightDesc": "Memcached is designed as a pure in-memory cache with no built-in persistence. Restarts wipe the dataset, so applications must tolerate misses and rebuild cached entries.",
+      "title": "2. DURABILITY & RETRIES",
+      "leftTitle": "Guaranteed progress",
+      "rightTitle": "Run-level controls",
+      "leftDesc": "Temporal persists workflow events (inputs, timer firings, activity results) to durable storage. Retries and timeouts are expressed declaratively and enforced by the Temporal service across worker restarts.",
+      "rightDesc": "Dagster persists run metadata and replays execution based on run configuration and graph definitions. Retries are handled at the asset/op level via policies, but correctness relies on re-running compute.",
       "leftIcon": "Shield",
-      "rightIcon": "Lock",
-      "leftVisualText": "Durable",
-      "rightVisualText": "Volatile"
+      "rightIcon": "CheckCircle",
+      "leftVisualText": "Durable history",
+      "rightVisualText": "Recompute"
     },
     {
-      "title": "4. CLUSTERING & SHARDING",
-      "leftTitle": "Redis-style sharding",
-      "rightTitle": "Client-side partition",
-      "leftDesc": "Valkey provides clustering concepts (hash-slot partitioning) so keys are consistently mapped across nodes, reducing cache-miss amplification during resharding and enabling multi-key semantics within a node.",
-      "rightDesc": "Memcached commonly scales via client-side sharding (consistent hashing) because the server lacks a native cluster topology. The mapping logic sits in your client library and impacts failure handling.",
-      "leftIcon": "GitBranch",
-      "rightIcon": "Network",
-      "leftVisualText": "Key slots",
-      "rightVisualText": "Consistent hash"
-    },
-    {
-      "title": "5. CONCURRENCY & ATOMICITY",
-      "leftTitle": "Single-thread command loop",
-      "rightTitle": "Threaded request handling",
-      "leftDesc": "Valkey largely uses a single-threaded command execution model per instance, simplifying atomic operations (e.g., check-and-set behaviors via commands) and reducing race complexity for multi-step updates.",
-      "rightDesc": "Memcached typically runs multiple worker threads to process requests concurrently. Atomicity is limited to individual operations like get/set, with no server-side transactions spanning keys.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Zap",
-      "leftVisualText": "Atomic commands",
-      "rightVisualText": "Per-op atomic"
-    },
-    {
-      "title": "6. EXPIRATION SEMANTICS",
-      "leftTitle": "Server-managed TTL",
-      "rightTitle": "Time-based entries",
-      "leftDesc": "Valkey provides TTL/PEXPIRE semantics and key expiration handling integrated with eviction. Expired keys are removed lazily or actively, keeping memory pressure aligned with time semantics.",
-      "rightDesc": "Memcached supports expiration per item (via absolute timestamps). Expired entries remain until accessed or cleaned, so workloads can see temporary memory retention and miss patterns after TTL lapses.",
-      "leftIcon": "Clock",
-      "rightIcon": "Radio",
-      "leftVisualText": "TTL-aware",
-      "rightVisualText": "TTL timestamps"
-    },
-    {
-      "title": "7. FEATURE SURFACE & ECOSYSTEM",
-      "leftTitle": "Redis-compatible ops",
-      "rightTitle": "Minimal protocol",
-      "leftDesc": "Valkey’s broader Redis-compatible command set supports patterns like counters, rate limiting primitives, pub/sub, and scripting in many deployments, accelerating adoption for applications already built around Redis.",
-      "rightDesc": "Memcached exposes a compact text/binary protocol optimized for speed and simplicity. The smaller command set reduces server CPU work, but application logic for complex behaviors increases.",
+      "title": "3. STATE RECOVERY MECHANISM",
+      "leftTitle": "History replay",
+      "rightTitle": "Context rehydration",
+      "leftDesc": "When a worker is replaced, Temporal replays the full event history to rebuild workflow state. Determinism is required so the same logical actions occur in the same order.",
+      "rightDesc": "Dagster rehydrates execution via stored run metadata and re-creates compute boundaries (ops/solids) with defined resources and context. Stateful reasoning typically lives in external systems or assets.",
       "leftIcon": "Terminal",
       "rightIcon": "Code",
-      "leftVisualText": "Redis patterns",
-      "rightVisualText": "Lean protocol"
+      "leftVisualText": "Replay determinism",
+      "rightVisualText": "Re-run ops"
+    },
+    {
+      "title": "4. LONG-RUNNING WORK",
+      "leftTitle": "Timers & signals",
+      "rightTitle": "Sensing & schedules",
+      "leftDesc": "Temporal natively supports long-running coordination using timers, child workflows, and signals. Workflows can wait for external events without blocking threads, while maintaining durable progress.",
+      "rightDesc": "Dagster long-running orchestration is typically expressed through schedules/sensors and sensor-triggered runs. Waiting patterns usually translate into event-driven job triggers plus external state checks.",
+      "leftIcon": "Clock",
+      "rightIcon": "Radio",
+      "leftVisualText": "Signals/timers",
+      "rightVisualText": "Sensors"
+    },
+    {
+      "title": "5. JOB SEPARATION & EXECUTION UNITS",
+      "leftTitle": "Workflow + activities",
+      "rightTitle": "Ops/graphs",
+      "leftDesc": "Temporal separates durable orchestration (workflow code) from side effects (activities). Activities are executed by workers with configurable timeouts/retry policies, while workflow code remains deterministic.",
+      "rightDesc": "Dagster separates computation into ops (or solids) inside jobs/graphs. Each op can declare inputs/outputs and resource requirements, and Dagster orchestrates their execution with typed context and IO managers.",
+      "leftIcon": "Layers",
+      "rightIcon": "Box",
+      "leftVisualText": "Activities",
+      "rightVisualText": "Ops"
+    },
+    {
+      "title": "6. OBSERVABILITY SURFACE",
+      "leftTitle": "Workflow visibility",
+      "rightTitle": "Run & asset UI",
+      "leftDesc": "Temporal emits workflow task/activity events that can be inspected per workflow ID, including event history, state transitions, and retry attempts. This makes debugging temporal logic and backoffs concrete.",
+      "rightDesc": "Dagster emphasizes run-level introspection with execution graphs, step outcomes, logs, and materialization records. It’s strong for data lineage via assets and IO manager interactions.",
+      "leftIcon": "Globe",
+      "rightIcon": "Cloud",
+      "leftVisualText": "History UI",
+      "rightVisualText": "Lineage UI"
+    },
+    {
+      "title": "7. SCALING & OPERATIONS",
+      "leftTitle": "Temporal worker scaling",
+      "rightTitle": "K8s/job scaling",
+      "leftDesc": "Temporal scales by adding worker processes that poll task queues, while the Temporal service coordinates scheduling and durability. Task routing is queue-based with consistent workflow progress guarantees.",
+      "rightDesc": "Dagster scaling is commonly handled by deploying the Dagster daemon(s) and running jobs on Kubernetes or other executors. Graph runs are scheduled externally, with concurrency governed by run launchers.",
+      "leftIcon": "Server",
+      "rightIcon": "Cloud",
+      "leftVisualText": "Task queues",
+      "rightVisualText": "Job runners"
     }
   ]
 }
