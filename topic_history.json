@@ -165,5 +165,6 @@
   "Wails vs Flutter",
   "Apache Druid vs Apache Pinot",
   "Valkey vs Memcached",
-  "Temporal vs Dagster"
+  "Temporal vs Dagster",
+  "Fastify vs Hono"
 ]
