@@ -1,92 +1,91 @@
 {
-  "topLabel": "MODERN WEB FRAMEWORKS",
+  "topLabel": "BUILD TOOLS & COMPILERS",
   "mainTitle": {
-    "left": "Fastify",
-    "right": "Hono",
+    "left": "esbuild",
+    "right": "Rollup",
     "vs": "vs"
   },
-  "leftSub": "Schema-first performance",
-  "rightSub": "Edge-friendly minimal core",
-  "leftColor": "#4f46e5",
-  "rightColor": "#fbbf24",
+  "leftSub": "Blazing fast bundling",
+  "rightSub": "Plugin-driven bundling",
+  "leftColor": "#0ea5e9",
+  "rightColor": "#f59e0b",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. CORE ORCHESTRATION",
-      "leftTitle": "Plugin-driven lifecycle",
-      "rightTitle": "Handler-first pipeline",
-      "leftDesc": "Fastify builds request handling around a fast, typed plugin system and a hook lifecycle (preHandler, onRequest, etc.). Plugins register routes and hooks together, enabling deterministic composition without global middleware sprawl.",
-      "rightDesc": "Hono centers on lightweight handlers and explicit context passing. Each route is compiled into a chain of functions that operate on the same Context object, optimized to keep per-request overhead minimal and predictable.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Activity",
-      "leftVisualText": "Plugins",
-      "rightVisualText": "Handlers"
-    },
-    {
-      "title": "2. TYPING & VALIDATION MODEL",
-      "leftTitle": "JSON Schema ecosystem",
-      "rightTitle": "TypeScript-first types",
-      "leftDesc": "Fastify leans on JSON Schema for validation and serialization (commonly via Ajv). Schemas are compiled and cached, so request/response validation happens efficiently while keeping route contracts tight and tooling-friendly.",
-      "rightDesc": "Hono typically relies on TypeScript types plus explicit parsing/guards in handlers. Because it runs in Fetch-like environments, validation patterns are usually composable functions rather than a mandatory schema layer at the framework core.",
-      "leftIcon": "Shield",
-      "rightIcon": "Code",
-      "leftVisualText": "Ajv",
-      "rightVisualText": "Types"
-    },
-    {
-      "title": "3. RUNTIME TARGETS",
-      "leftTitle": "Node.js ecosystem",
-      "rightTitle": "Edge + Workers",
-      "leftDesc": "Fastify is primarily designed for Node.js and shares the Node HTTP server model. That gives mature integration with Node libraries, streaming abstractions, and operational tooling while focusing on low-latency routing.",
-      "rightDesc": "Hono is designed around the Fetch API and runs efficiently on edge-style runtimes (e.g., Cloudflare Workers). Its abstractions avoid Node-specific networking assumptions, reducing adaptation layers for edge deployments.",
-      "leftIcon": "Globe",
-      "rightIcon": "Cloud",
-      "leftVisualText": "Edge-ready",
-      "rightVisualText": "Workers"
-    },
-    {
-      "title": "4. MIDDLEWARE & CONTROL FLOW",
-      "leftTitle": "Hooks + middleware-like flow",
-      "rightTitle": "Composable context middleware",
-      "leftDesc": "Fastify’s hooks are structured around the lifecycle, and route-level hooks are scoped. This yields precise ordering for authentication, logging, and error handling, while avoiding ambiguous middleware ordering that can happen in generic stacks.",
-      "rightDesc": "Hono uses middleware functions that run sequentially using the same Context. Returning early or calling next controls flow explicitly, making it straightforward to implement per-route policies and shared cross-cutting logic.",
-      "leftIcon": "Layers",
-      "rightIcon": "Workflow",
-      "leftVisualText": "Lifecycle",
-      "rightVisualText": "Next()"
-    },
-    {
-      "title": "5. PERFORMANCE MECHANICS",
-      "leftTitle": "Low overhead routing",
-      "rightTitle": "Lean dispatch path",
-      "leftDesc": "Fastify optimizes route registration and handler invocation with an internal routing table and hook dispatch strategy that minimizes per-request allocations. Validation compilation and reuse further reduce runtime work.",
-      "rightDesc": "Hono aims for a minimal dispatch layer: route matching plus a chained handler execution. Because it aligns with Fetch semantics and stays framework-thin, it typically reduces framework-induced CPU time on edge runtimes.",
+      "title": "1. PRIMARY GOAL",
+      "leftTitle": "Speed-first",
+      "rightTitle": "Optimization-first",
+      "leftDesc": "esbuild’s core design is compilation speed: it parses and transforms JavaScript/TypeScript with minimal passes, then emits bundles via fast bundling logic. It favors pragmatic defaults and limited deep analysis to keep latency low.",
+      "rightDesc": "Rollup is designed around producing optimized bundles by understanding module graphs. It performs tree-shaking and chunking decisions with a plugin ecosystem, aiming for smaller output and fine-grained control over how exports/imports are preserved.",
       "leftIcon": "Zap",
-      "rightIcon": "FastForward",
-      "leftVisualText": "Throughput",
-      "rightVisualText": "Lean"
+      "rightIcon": "Compass",
+      "leftVisualText": "Low latency",
+      "rightVisualText": "Max output"
     },
     {
-      "title": "6. STREAMING & BODY HANDLING",
-      "leftTitle": "Node stream compatibility",
-      "rightTitle": "Fetch body model",
-      "leftDesc": "In Node, Fastify can integrate deeply with stream-based request/response bodies and leverages Node’s buffering/streaming semantics. This is beneficial for uploads, large payloads, and backpressure-aware handlers.",
-      "rightDesc": "Hono follows Fetch Request/Response body handling (ReadableStream/Body methods). That model maps naturally to environments where Node streams aren’t available, keeping body processing consistent across edge runtimes.",
-      "leftIcon": "HardDrive",
-      "rightIcon": "Terminal",
-      "leftVisualText": "Streams",
-      "rightVisualText": "Fetch Body"
+      "title": "2. TREE-SHAKING MECHANISM",
+      "leftTitle": "Syntax-driven",
+      "rightTitle": "Static analysis",
+      "leftDesc": "esbuild tree-shaking is largely driven by static import/export usage during bundling, using dependency graph reachability plus symbol usage. It avoids expensive inter-procedural work, so dead-code elimination is fast but may be less aggressive.",
+      "rightDesc": "Rollup tree-shaking uses deeper module-level static analysis combined with how it models ES module semantics. It can remove unused exports more precisely when the import/export relationships are analyzable, especially when paired with plugins.",
+      "leftIcon": "Activity",
+      "rightIcon": "Layers",
+      "leftVisualText": "Quick shake",
+      "rightVisualText": "Precise shake"
     },
     {
-      "title": "7. ECOSYSTEM & EXTENSIBILITY",
-      "leftTitle": "Rich Fastify plugins",
-      "rightTitle": "Portable middleware libs",
-      "leftDesc": "Fastify’s plugin ecosystem (and consistent plugin interface) supports adding features like auth, metrics, and documentation in a structured way. Versioning and encapsulation help keep extensions maintainable across large services.",
-      "rightDesc": "Hono’s extensions are commonly portable middleware that work anywhere the Fetch runtime exists. This makes it easier to share logic between edge and server runtimes, at the cost of less Node-specific library reuse.",
-      "leftIcon": "GitBranch",
-      "rightIcon": "Box",
-      "leftVisualText": "Ecosystem",
-      "rightVisualText": "Portability"
+      "title": "3. PLUGIN ECOSYSTEM",
+      "leftTitle": "Lean plugins",
+      "rightTitle": "Extensible graph",
+      "leftDesc": "esbuild supports plugins for loading and transforming modules, but its core stays intentionally simple and fast. Plugins integrate into a pipeline with limited hooks, reducing overhead compared to highly customizable bundler architectures.",
+      "rightDesc": "Rollup’s plugin architecture is central: it provides extensive hook points that can transform code, resolve modules, and influence bundle generation. Many plugins rewrite AST/code and can participate in graph shaping and output formatting.",
+      "leftIcon": "Workflow",
+      "rightIcon": "GitBranch",
+      "leftVisualText": "Simple hooks",
+      "rightVisualText": "Deep hooks"
+    },
+    {
+      "title": "4. CODE SPLITTING / CHUNKING",
+      "leftTitle": "Limited splitting",
+      "rightTitle": "Format + chunks",
+      "leftDesc": "esbuild supports output formats and can split outputs, but its bundling model is optimized for a small number of passes. Complex multi-chunk strategies require careful configuration, though the common cases remain extremely fast.",
+      "rightDesc": "Rollup performs chunk generation based on its module graph and output format constraints. It can create multiple chunks with more explicit control, and the plugin ecosystem often supports advanced strategies for splitting shared dependencies.",
+      "leftIcon": "Box",
+      "rightIcon": "Layers",
+      "leftVisualText": "Fast chunks",
+      "rightVisualText": "Graph chunks"
+    },
+    {
+      "title": "5. TRANSFORM PIPELINE",
+      "leftTitle": "Single-pass-ish",
+      "rightDesc": "Rollup’s pipeline typically involves module resolution, successive plugin transforms, then linking modules into final bundles. Because its optimization relies on module semantics, it often requires more coordinated analysis across the graph.",
+      "leftDesc": "esbuild uses a tightly engineered transform pipeline (parse → transform → bundle → minify). Many transformations are designed to run efficiently with limited backtracking, which is why it remains fast even with TypeScript and JSX in large repos.",
+      "leftIcon": "Terminal",
+      "rightIcon": "Code",
+      "leftVisualText": "Tight pipeline",
+      "rightVisualText": "Linked modules"
+    },
+    {
+      "title": "6. MINIFICATION APPROACH",
+      "leftTitle": "Built-in minify",
+      "rightTitle": "Plugin minify",
+      "leftDesc": "esbuild includes a built-in minifier integrated with the bundling stage, producing deterministic and fast minified output. It prioritizes throughput, so minification quality is strong for most use cases without requiring extra plugins.",
+      "rightDesc": "Rollup typically relies on a separate minifier plugin (commonly Terser) for advanced compression and mangling. This can yield strong results but adds an extra transformation stage and performance variability depending on the plugin chain.",
+      "leftIcon": "Flame",
+      "rightIcon": "HardDrive",
+      "leftVisualText": "Integrated minify",
+      "rightVisualText": "Plugin minify"
+    },
+    {
+      "title": "7. PERFORMANCE PROFILE IN DEV",
+      "leftTitle": "Ultra-fast rebuilds",
+      "rightTitle": "Slower rebuilds",
+      "leftDesc": "esbuild is known for near-instant rebuilds because it aggressively limits analysis and uses incremental-friendly internals. With watch mode, it quickly re-transforms only affected modules, keeping feedback loops tight for large projects.",
+      "rightDesc": "Rollup rebuild performance depends more on plugin complexity and graph-wide linking/tree-shaking steps. In large apps, full optimizations can cost more per rebuild, so many teams adjust configuration to trade bundle optimality for iteration speed.",
+      "leftIcon": "FastForward",
+      "rightIcon": "Activity",
+      "leftVisualText": "Instant feedback",
+      "rightVisualText": "Tuned for output"
     }
   ]
 }

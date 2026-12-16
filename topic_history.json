@@ -166,5 +166,6 @@
   "Apache Druid vs Apache Pinot",
   "Valkey vs Memcached",
   "Temporal vs Dagster",
-  "Fastify vs Hono"
+  "Fastify vs Hono",
+  "esbuild vs Rollup"
 ]
