@@ -169,5 +169,6 @@
   "Fastify vs Hono",
   "esbuild vs Rollup",
   "Pinecone vs Vespa",
-  "Wails vs Tauri"
+  "Wails vs Tauri",
+  "Apache Kafka vs Amazon SQS"
 ]
