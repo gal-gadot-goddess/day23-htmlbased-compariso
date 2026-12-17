@@ -168,5 +168,6 @@
   "Temporal vs Dagster",
   "Fastify vs Hono",
   "esbuild vs Rollup",
-  "Pinecone vs Vespa"
+  "Pinecone vs Vespa",
+  "Wails vs Tauri"
 ]
