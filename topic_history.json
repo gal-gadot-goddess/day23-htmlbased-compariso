@@ -167,5 +167,6 @@
   "Valkey vs Memcached",
   "Temporal vs Dagster",
   "Fastify vs Hono",
-  "esbuild vs Rollup"
+  "esbuild vs Rollup",
+  "Pinecone vs Vespa"
 ]

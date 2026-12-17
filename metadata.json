@@ -1,8 +1,8 @@
 {
-  "title": "esbuild vs Rollup: Which One Actually Scales? ⚡",
-  "fb_caption": "esbuild vs Rollup: Which Architecture Actually Scales in Production? ⚡\n\n* Throughput: esbuild's parallel processing & Go-based core excel.\n* Latency: esbuild's native compilation drastically reduces build times.\n* Consistency: Both offer good consistency, but esbuild's speed reduces CI/CD latency impact.\n* Failure Modes: Rollup's plugin ecosystem can introduce complexity; esbuild is simpler.\n* Operational Overhead: esbuild's minimal config & faster builds lower overhead.\n\nRecommendation: For production scaling, esbuild is the superior choice due to its raw speed and simplicity. Rollup is powerful but can become a bottleneck.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "esbuild vs Rollup: Which build tool architecture truly scales in production? 🤔 Dive into the performance battle! #SystemDesign #DevOps https://kreggscode.com",
-  "yt_description": "esbuild vs Rollup: Which architecture actually scales in production? ⚡ Discover the performance differences, analyze throughput, latency, consistency, and operational overhead. Make the right choice for your production builds!\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\n#esbuild #rollup #buildtools #javascript #webdevelopment #Shorts",
+  "title": "Pinecone vs Vespa: Which One Actually Scales? ⚡",
+  "fb_caption": "Pinecone vs Vespa: Which Architecture Actually Scales in Production? ⚡\n\n- **Throughput:** Vespa typically handles higher ingestion and query loads, especially in distributed scenarios.\n- **Latency:** Both offer low latency, but Vespa's tunable consistency can be advantageous for read-heavy workloads.\n- **Consistency:** Vespa provides more granular control over consistency guarantees (e.g., eventual, strong).\n- **Failure Modes:** Vespa's stateless query serving and robust state management offer resilience; Pinecone's managed service abstracts some complexity.\n- **Operational Overhead:** Vespa requires self-hosting and managing infrastructure, offering flexibility but more control burden; Pinecone is a fully managed SaaS, simplifying operations.\n\n**Recommendation:** For production environments demanding extreme scalability, tunable consistency, and potential for self-hosting flexibility, Vespa often proves more robust. Pinecone is excellent for rapid deployment and managed simplicity.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "Pinecone vs Vespa: Which vector database architecture actually scales in production? Dive deep into throughput, latency, and operational overhead. Get the full breakdown at https://kreggscode.com! #SystemDesign #VectorDatabases",
+  "yt_description": "Pinecone vs Vespa: Which Vector Database Architecture Actually Scales in Production? ⚡\n\nExplore the architectural differences between Pinecone and Vespa, focusing on production scalability, throughput, latency, consistency, and operational overhead. Which one is the right choice for your AI search and vector database needs?\n\n#Shorts\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -10,13 +10,17 @@
     "coding",
     "technology",
     "artificial intelligence",
-    "backend architecture"
+    "backend architecture",
+    "vector database",
+    "pinecone",
+    "vespa",
+    "ai search"
   ],
   "hashtags": [
     "#kreggscode",
     "#systemdesign",
-    "#softwareengineering",
-    "#coding",
-    "#buildtools"
+    "#vectorsearch",
+    "#databases",
+    "#ai"
   ]
 }
