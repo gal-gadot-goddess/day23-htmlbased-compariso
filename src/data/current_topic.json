@@ -1,92 +1,91 @@
 {
-  "topLabel": "CONTAINERIZATION & MICROVMS",
+  "topLabel": "BUILD TOOLS & COMPILERS",
   "mainTitle": {
-    "left": "Kata Containers",
-    "right": "Docker",
+    "left": "Rspack",
+    "right": "Turbopack",
     "vs": "vs"
   },
-  "leftSub": "MicroVM isolation",
-  "rightSub": "Shared-kernel containers",
-  "leftColor": "#38bdf8",
-  "rightColor": "#fb7185",
+  "leftSub": "Rust-powered bundling",
+  "rightSub": "Next.js incremental build",
+  "leftColor": "#f97316",
+  "rightColor": "#0284c7",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. ISOLATION MODEL",
-      "leftTitle": "MicroVM boundary",
-      "rightTitle": "Linux namespaces",
-      "leftDesc": "Kata Containers runs each workload inside a lightweight VM, typically using a vCPU/memory constrained kernel. The guest kernel provides stronger separation than namespaces, reducing impact of kernel-level escapes across workloads.",
-      "rightDesc": "Docker primarily relies on Linux kernel isolation primitives: namespaces for process/network, cgroups for resource control, and seccomp/AppArmor for syscall filtering. All containers still share the host kernel, making kernel vulnerabilities a shared risk.",
+      "title": "1. PRIMARY DESIGN",
+      "leftTitle": "Plugin bundler",
+      "rightTitle": "Framework compiler",
+      "leftDesc": "Rspack is a webpack-compatible bundler implemented in Rust, optimized around fast module graph analysis, parallel transforms, and a rich plugin ecosystem. It targets general JS/TS bundling workflows beyond one framework.",
+      "rightDesc": "Turbopack is Next.js-focused, designed to compile React app code with tight integration to Next.js routing, server/client boundaries, and rendering pipelines. It prioritizes incremental rebuild latency inside the framework’s development experience.",
+      "leftIcon": "Layers",
+      "rightIcon": "Workflow",
+      "leftVisualText": "Plugin-first",
+      "rightVisualText": "Next-native"
+    },
+    {
+      "title": "2. INCREMENTAL REBUILD MODEL",
+      "leftTitle": "Persistent module graph",
+      "rightTitle": "Route-aware invalidation",
+      "leftDesc": "Rspack maintains a module graph and uses scoped invalidation: when a file changes, only affected dependency subgraphs are re-evaluated, then new chunks are emitted. Its Rust core parallelizes rebuild stages to reduce tail latency.",
+      "rightDesc": "Turbopack’s incremental rebuild is tightly coupled to Next.js internals. It tracks dependencies across app routes, server actions, and React Server Components boundaries, invalidating only the minimal set of compilation outputs required by the changed module.",
+      "leftIcon": "Activity",
+      "rightIcon": "FastForward",
+      "leftVisualText": "Scoped rebuild",
+      "rightVisualText": "RSC-aware"
+    },
+    {
+      "title": "3. TRANSFORM & MINIFY PIPELINE",
+      "leftTitle": "Rust-based transforms",
+      "rightTitle": "Integrated transforms",
+      "leftDesc": "Rspack uses a Rust-centric pipeline for parsing, bundling, and many common transforms, enabling consistent performance and reduced JS-side overhead. For minification, it can leverage fast Rust implementations via compatible optimization tooling.",
+      "rightDesc": "Turbopack integrates transforms into Next.js compilation, coordinating SWC/edge optimizations, asset handling, and output chunking. The goal is avoiding redundant work by fusing steps across compilation stages to speed dev and production builds.",
+      "leftIcon": "Code",
+      "rightIcon": "Cpu",
+      "leftVisualText": "Parallel transforms",
+      "rightVisualText": "Fused pipeline"
+    },
+    {
+      "title": "4. CHUNKING & OUTPUT SHAPING",
+      "leftTitle": "Webpack-like chunking",
+      "rightDesc": "Turbopack produces outputs aligned with Next.js’s runtime needs: route-based chunks, server/client splits, and metadata for React rendering. It orchestrates chunking around the framework’s execution model, not generic bundling heuristics.",
+      "leftDesc": "Rspack’s output behavior is designed to mirror webpack concepts like entrypoints, module IDs, and chunk splitting. That compatibility helps teams reuse webpack-oriented tuning (splitChunks-style strategies, caching primitives, and plugin expectations).",
+      "leftIcon": "Box",
+      "rightIcon": "Server",
+      "leftVisualText": "Split chunks",
+      "rightVisualText": "Route chunks"
+    },
+    {
+      "title": "5. DEVSERVER FEEDBACK LOOP",
+      "leftTitle": "General dev tooling",
+      "rightTitle": "Hot reload integration",
+      "leftDesc": "Rspack works with standard bundler tooling patterns to power fast dev servers, leveraging watch mode and incremental compilation. It’s commonly used with ecosystem tooling that expects webpack-like APIs and plugin hooks for middleware and HMR.",
+      "rightDesc": "Turbopack’s dev loop is engineered for Next.js: it coordinates HMR with page/app router behavior, manages server rendering compilation, and keeps state consistent across server/client boundaries. This reduces visible reload churn during edits.",
+      "leftIcon": "Terminal",
+      "rightIcon": "Zap",
+      "leftVisualText": "Watch+HMR",
+      "rightVisualText": "Edit→render"
+    },
+    {
+      "title": "6. ECOSYSTEM COMPATIBILITY",
+      "leftTitle": "Webpack compatibility",
+      "rightTitle": "Next.js-specific",
+      "leftDesc": "Rspack emphasizes webpack compatibility: many configuration patterns and plugins can be reused, and behavior is intentionally closer to webpack than to bespoke bundlers. Teams can migrate with less rewiring of build logic and plugin codepaths.",
+      "rightDesc": "Turbopack is primarily intended for Next.js projects and exposes integration points through Next.js configuration. While it can handle many app asset types, the surface area and assumptions differ from generic bundlers, reducing cross-framework portability.",
+      "leftIcon": "GitBranch",
+      "rightIcon": "Globe",
+      "leftVisualText": "Webpack-ish",
+      "rightVisualText": "Next ecosystem"
+    },
+    {
+      "title": "7. PRODUCTION OPTIMIZATION GOALS",
+      "leftTitle": "Speed + caching",
+      "rightTitle": "Framework-driven optimizations",
+      "leftDesc": "Rspack focuses on fast production compilation through Rust performance and caching-aware compilation stages. It’s designed to make repeated builds cheap, using stable module graph reuse and emission strategies that align with CI and local rebuild workflows.",
+      "rightDesc": "Turbopack targets Next.js production characteristics: optimizing route segments, server/client boundaries, and manifest outputs required for rendering and deployment. It trades generic bundling flexibility for framework-specific correctness and performance wins.",
       "leftIcon": "Shield",
       "rightIcon": "Lock",
-      "leftVisualText": "VM-grade",
-      "rightVisualText": "Kernel-shared"
-    },
-    {
-      "title": "2. ATTACK SURFACE",
-      "leftTitle": "Smaller blast radius",
-      "rightTitle": "Host kernel exposure",
-      "leftDesc": "Because untrusted code runs against the guest kernel, kernel exploit attempts generally need to cross the VM boundary. This can significantly limit lateral movement even when a container process is compromised.",
-      "rightDesc": "If an attacker gains control inside a Docker container, they still execute in the context of the host kernel. Kernel memory corruption or privilege-escalation bugs can translate directly into host compromise.",
-      "leftIcon": "Key",
-      "rightIcon": "Shield",
-      "leftVisualText": "Reduced risk",
-      "rightVisualText": "Higher risk"
-    },
-    {
-      "title": "3. BOOT & COLD START",
-      "leftTitle": "VM bring-up cost",
-      "rightTitle": "Process start fast",
-      "leftDesc": "Kata must initialize a guest VM (kernel, init, agents) before the workload starts. Implementations reduce overhead with lightweight images, but cold-start is still typically higher than pure container process creation.",
-      "rightDesc": "Docker starts containers by creating namespaces and cgroups, then executing the image entrypoint. This avoids VM boot, so startup is usually faster and more predictable for scaling and CI workloads.",
-      "leftIcon": "FastForward",
-      "rightIcon": "Activity",
-      "leftVisualText": "Slower cold-start",
-      "rightVisualText": "Faster spin-up"
-    },
-    {
-      "title": "4. FILESYSTEM & DEVICES",
-      "leftTitle": "Guest-mediated mounts",
-      "rightTitle": "Direct mounts",
-      "leftDesc": "Kata commonly uses a VM with shared/virtio-based integration for files and devices. Mounts and device access are mediated between host and guest, enabling additional control planes and compatibility layers.",
-      "rightDesc": "Docker mounts image layers via the storage driver (e.g., overlay2) and exposes host devices through cgroups and device whitelists. It can be very efficient, but device access and filesystem semantics depend heavily on host configuration.",
-      "leftIcon": "HardDrive",
-      "rightIcon": "Layers",
-      "leftVisualText": "Mediated IO",
-      "rightVisualText": "Direct IO"
-    },
-    {
-      "title": "5. NETWORKING PATH",
-      "leftTitle": "Host-to-guest bridging",
-      "rightTitle": "Namespace networking",
-      "leftDesc": "Kata’s network path includes VM boundary components, so traffic often traverses host networking plus guest networking interfaces. Configuration uses the same container tooling concepts but with extra hop and translation layers.",
-      "rightDesc": "Docker networking typically uses bridge or overlay networks with veth pairs and iptables/nftables rules. Network policy enforcement is applied at namespace level and host firewall configuration, without a VM layer.",
-      "leftIcon": "Network",
-      "rightIcon": "Globe",
-      "leftVisualText": "Extra hop",
-      "rightVisualText": "Namespace only"
-    },
-    {
-      "title": "6. RESOURCE CONTROL",
-      "leftTitle": "cgroups for VM + guest",
-      "rightTitle": "cgroups for processes",
-      "leftDesc": "Kata maps container resource limits to the VM, then the guest kernel applies its own scheduling and accounting. This can complicate performance tuning but enables consistent isolation boundaries aligned to per-workload caps.",
-      "rightDesc": "Docker’s resource limits are enforced via host cgroups directly for container processes. CPU, memory, and IO throttling are applied without a guest kernel intermediary, simplifying observability and tuning.",
-      "leftIcon": "Cpu",
-      "rightIcon": "Database",
-      "leftVisualText": "Two-level",
-      "rightVisualText": "Single-level"
-    },
-    {
-      "title": "7. OPERATIONAL TRADEOFFS",
-      "leftTitle": "Security-first posture",
-      "rightTitle": "Ecosystem simplicity",
-      "leftDesc": "Kata can integrate into Kubernetes runtime classes to provide stronger multi-tenant isolation, aligning with strict compliance requirements. Operators trade some complexity and overhead for improved containment against kernel escape risk.",
-      "rightDesc": "Docker is widely adopted with straightforward tooling, image build/push workflows, and minimal runtime overhead. It maximizes ecosystem compatibility, but security depends on hardening and kernel trust assumptions.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Terminal",
-      "leftVisualText": "Compliance fit",
-      "rightVisualText": "Ecosystem king"
+      "leftVisualText": "Build caching",
+      "rightVisualText": "Deploy-ready"
     }
   ]
 }

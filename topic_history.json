@@ -171,5 +171,6 @@
   "Pinecone vs Vespa",
   "Wails vs Tauri",
   "Apache Kafka vs Amazon SQS",
-  "Kata Containers vs Docker"
+  "Kata Containers vs Docker",
+  "Rspack vs Turbopack"
 ]
