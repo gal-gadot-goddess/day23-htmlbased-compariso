@@ -170,5 +170,6 @@
   "esbuild vs Rollup",
   "Pinecone vs Vespa",
   "Wails vs Tauri",
-  "Apache Kafka vs Amazon SQS"
+  "Apache Kafka vs Amazon SQS",
+  "Kata Containers vs Docker"
 ]

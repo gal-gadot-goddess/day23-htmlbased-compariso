@@ -1,91 +1,92 @@
 {
-  "topLabel": "EVENT-DRIVEN ARCHITECTURES",
+  "topLabel": "CONTAINERIZATION & MICROVMS",
   "mainTitle": {
-    "left": "Apache Kafka",
-    "right": "Amazon SQS",
+    "left": "Kata Containers",
+    "right": "Docker",
     "vs": "vs"
   },
-  "leftSub": "Durable log + stream processing",
-  "rightSub": "Managed queues at scale",
-  "leftColor": "#f59e0b",
-  "rightColor": "#3b82f6",
+  "leftSub": "MicroVM isolation",
+  "rightSub": "Shared-kernel containers",
+  "leftColor": "#38bdf8",
+  "rightColor": "#fb7185",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. DELIVERY MODEL",
-      "leftTitle": "Append-only log",
-      "rightTitle": "Queue with visibility",
-      "leftDesc": "Kafka models events as an ordered, durable commit log per partition. Consumers track progress via offsets, enabling replay and multiple independent consumer groups without duplicating the producer’s write path.",
-      "rightDesc": "Amazon SQS models messages in a queue. Retrieval is request/response with a visibility timeout: after ReceiveMessage, the item becomes hidden until it’s deleted or the timeout elapses for redelivery.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Activity",
-      "leftVisualText": "Replay",
-      "rightVisualText": "Visibility"
-    },
-    {
-      "title": "2. CONSUMER COORDINATION",
-      "leftTitle": "Offset tracking",
-      "rightTitle": "Ack via delete",
-      "leftDesc": "In Kafka, consumer state is stored as committed offsets (often in Kafka itself via the consumer group coordinator). If consumers fail, partitions are reassigned and consumption resumes from the last committed offset.",
-      "rightDesc": "In SQS, success is signaled by DeleteMessage. Until deletion, the message remains eligible for redelivery after the visibility timeout, making idempotency and deduplication essential at the consumer level.",
-      "leftIcon": "GitBranch",
-      "rightIcon": "CheckCircle",
-      "leftVisualText": "Offsets",
-      "rightVisualText": "Ack"
-    },
-    {
-      "title": "3. SCALING MECHANICS",
-      "leftTitle": "Partition parallelism",
-      "rightTitle": "Queue throughput",
-      "leftDesc": "Kafka horizontal scaling comes from partitioning: each partition is processed by one consumer instance per group. Producers can write concurrently across partitions, balancing load while preserving order per partition.",
-      "rightDesc": "SQS scales as a managed service handling concurrent ReceiveMessage calls. Ordering is not guaranteed across messages; throughput is influenced by batch sizes, long polling, and the number of inflight messages per consumer.",
-      "leftIcon": "Cloud",
-      "rightIcon": "Cloud",
-      "leftVisualText": "Partitions",
-      "rightVisualText": "Inflight"
-    },
-    {
-      "title": "4. ORDERING GUARANTEES",
-      "leftTitle": "Per-partition order",
-      "rightTitle": "No global order",
-      "leftDesc": "Kafka guarantees ordering only within a partition. By choosing a key, producers route related events to the same partition, allowing deterministic ordering for that key while still enabling parallelism across keys.",
-      "rightDesc": "SQS does not provide total ordering. Even with FIFO queues, ordering is scoped to message group IDs; otherwise, concurrent consumers can observe messages in different orders due to distributed retrieval.",
-      "leftIcon": "Key",
-      "rightIcon": "Key",
-      "leftVisualText": "Partitioned",
-      "rightVisualText": "Grouped"
-    },
-    {
-      "title": "5. REPLAY & RETENTION",
-      "leftTitle": "Time-based retention",
-      "rightTitle": "Limited retention window",
-      "leftDesc": "Kafka stores events in the log according to retention policies (time/size/compaction). Consumers can reprocess historical data by resetting offsets, enabling backfills and multi-stage replay workflows.",
-      "rightDesc": "SQS retains messages for a configured duration. Once expired, they’re purged; reprocessing generally requires an external data store or replay mechanism, because queue history is not a long-lived event log.",
-      "leftIcon": "HardDrive",
-      "rightIcon": "HardDrive",
-      "leftVisualText": "Backfill",
-      "rightVisualText": "Expiry"
-    },
-    {
-      "title": "6. BACKPRESSURE STRATEGY",
-      "leftTitle": "Lag-based backpressure",
-      "rightDesc": "SQS backpressure is enforced through inflight limits and visibility timeouts. If consumers slow, messages repeatedly reappear after timeout, but queue depth and retry behavior can increase costs and duplication pressure.",
-      "leftDesc": "Kafka backpressure manifests as consumer lag: if consumers can’t keep up, offsets advance slower and partitions accumulate. Producers can also be tuned with retries and batching, while retention bounds storage growth.",
-      "leftIcon": "FastForward",
-      "rightIcon": "Radio",
-      "leftVisualText": "Lag",
-      "rightVisualText": "Timeout"
-    },
-    {
-      "title": "7. EXACTLY-ONCE/DEDUP REALITY",
-      "leftTitle": "Transactional semantics",
-      "rightTitle": "Best-effort de-dupe",
-      "leftDesc": "Kafka supports end-to-end processing patterns with transactions (e.g., Kafka Streams/producer transactions) to reduce duplicates under specific configurations, but correctness still requires careful idempotent sinks and state handling.",
-      "rightDesc": "SQS provides at-least-once delivery by default. FIFO queues add content-based or deduplication IDs, but duplicates can still occur; robust consumers must be idempotent and handle out-of-order arrivals.",
+      "title": "1. ISOLATION MODEL",
+      "leftTitle": "MicroVM boundary",
+      "rightTitle": "Linux namespaces",
+      "leftDesc": "Kata Containers runs each workload inside a lightweight VM, typically using a vCPU/memory constrained kernel. The guest kernel provides stronger separation than namespaces, reducing impact of kernel-level escapes across workloads.",
+      "rightDesc": "Docker primarily relies on Linux kernel isolation primitives: namespaces for process/network, cgroups for resource control, and seccomp/AppArmor for syscall filtering. All containers still share the host kernel, making kernel vulnerabilities a shared risk.",
       "leftIcon": "Shield",
+      "rightIcon": "Lock",
+      "leftVisualText": "VM-grade",
+      "rightVisualText": "Kernel-shared"
+    },
+    {
+      "title": "2. ATTACK SURFACE",
+      "leftTitle": "Smaller blast radius",
+      "rightTitle": "Host kernel exposure",
+      "leftDesc": "Because untrusted code runs against the guest kernel, kernel exploit attempts generally need to cross the VM boundary. This can significantly limit lateral movement even when a container process is compromised.",
+      "rightDesc": "If an attacker gains control inside a Docker container, they still execute in the context of the host kernel. Kernel memory corruption or privilege-escalation bugs can translate directly into host compromise.",
+      "leftIcon": "Key",
       "rightIcon": "Shield",
-      "leftVisualText": "Idempotent",
-      "rightVisualText": "Dedup"
+      "leftVisualText": "Reduced risk",
+      "rightVisualText": "Higher risk"
+    },
+    {
+      "title": "3. BOOT & COLD START",
+      "leftTitle": "VM bring-up cost",
+      "rightTitle": "Process start fast",
+      "leftDesc": "Kata must initialize a guest VM (kernel, init, agents) before the workload starts. Implementations reduce overhead with lightweight images, but cold-start is still typically higher than pure container process creation.",
+      "rightDesc": "Docker starts containers by creating namespaces and cgroups, then executing the image entrypoint. This avoids VM boot, so startup is usually faster and more predictable for scaling and CI workloads.",
+      "leftIcon": "FastForward",
+      "rightIcon": "Activity",
+      "leftVisualText": "Slower cold-start",
+      "rightVisualText": "Faster spin-up"
+    },
+    {
+      "title": "4. FILESYSTEM & DEVICES",
+      "leftTitle": "Guest-mediated mounts",
+      "rightTitle": "Direct mounts",
+      "leftDesc": "Kata commonly uses a VM with shared/virtio-based integration for files and devices. Mounts and device access are mediated between host and guest, enabling additional control planes and compatibility layers.",
+      "rightDesc": "Docker mounts image layers via the storage driver (e.g., overlay2) and exposes host devices through cgroups and device whitelists. It can be very efficient, but device access and filesystem semantics depend heavily on host configuration.",
+      "leftIcon": "HardDrive",
+      "rightIcon": "Layers",
+      "leftVisualText": "Mediated IO",
+      "rightVisualText": "Direct IO"
+    },
+    {
+      "title": "5. NETWORKING PATH",
+      "leftTitle": "Host-to-guest bridging",
+      "rightTitle": "Namespace networking",
+      "leftDesc": "Kata’s network path includes VM boundary components, so traffic often traverses host networking plus guest networking interfaces. Configuration uses the same container tooling concepts but with extra hop and translation layers.",
+      "rightDesc": "Docker networking typically uses bridge or overlay networks with veth pairs and iptables/nftables rules. Network policy enforcement is applied at namespace level and host firewall configuration, without a VM layer.",
+      "leftIcon": "Network",
+      "rightIcon": "Globe",
+      "leftVisualText": "Extra hop",
+      "rightVisualText": "Namespace only"
+    },
+    {
+      "title": "6. RESOURCE CONTROL",
+      "leftTitle": "cgroups for VM + guest",
+      "rightTitle": "cgroups for processes",
+      "leftDesc": "Kata maps container resource limits to the VM, then the guest kernel applies its own scheduling and accounting. This can complicate performance tuning but enables consistent isolation boundaries aligned to per-workload caps.",
+      "rightDesc": "Docker’s resource limits are enforced via host cgroups directly for container processes. CPU, memory, and IO throttling are applied without a guest kernel intermediary, simplifying observability and tuning.",
+      "leftIcon": "Cpu",
+      "rightIcon": "Database",
+      "leftVisualText": "Two-level",
+      "rightVisualText": "Single-level"
+    },
+    {
+      "title": "7. OPERATIONAL TRADEOFFS",
+      "leftTitle": "Security-first posture",
+      "rightTitle": "Ecosystem simplicity",
+      "leftDesc": "Kata can integrate into Kubernetes runtime classes to provide stronger multi-tenant isolation, aligning with strict compliance requirements. Operators trade some complexity and overhead for improved containment against kernel escape risk.",
+      "rightDesc": "Docker is widely adopted with straightforward tooling, image build/push workflows, and minimal runtime overhead. It maximizes ecosystem compatibility, but security depends on hardening and kernel trust assumptions.",
+      "leftIcon": "Workflow",
+      "rightIcon": "Terminal",
+      "leftVisualText": "Compliance fit",
+      "rightVisualText": "Ecosystem king"
     }
   ]
 }
