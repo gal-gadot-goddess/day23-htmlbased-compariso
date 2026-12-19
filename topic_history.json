@@ -172,5 +172,6 @@
   "Wails vs Tauri",
   "Apache Kafka vs Amazon SQS",
   "Kata Containers vs Docker",
-  "Rspack vs Turbopack"
+  "Rspack vs Turbopack",
+  "Apache Kafka vs Apache Flink"
 ]

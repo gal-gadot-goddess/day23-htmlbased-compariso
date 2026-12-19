@@ -1,91 +1,92 @@
 {
-  "topLabel": "BUILD TOOLS & COMPILERS",
+  "topLabel": "EVENT-DRIVEN ARCHITECTURES",
   "mainTitle": {
-    "left": "Rspack",
-    "right": "Turbopack",
+    "left": "Apache Kafka",
+    "right": "Apache Flink",
     "vs": "vs"
   },
-  "leftSub": "Rust-powered bundling",
-  "rightSub": "Next.js incremental build",
-  "leftColor": "#f97316",
-  "rightColor": "#0284c7",
+  "leftSub": "Event log backbone",
+  "rightSub": "Stream processing engine",
+  "leftColor": "#22c55e",
+  "rightColor": "#ef4444",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. PRIMARY DESIGN",
-      "leftTitle": "Plugin bundler",
-      "rightTitle": "Framework compiler",
-      "leftDesc": "Rspack is a webpack-compatible bundler implemented in Rust, optimized around fast module graph analysis, parallel transforms, and a rich plugin ecosystem. It targets general JS/TS bundling workflows beyond one framework.",
-      "rightDesc": "Turbopack is Next.js-focused, designed to compile React app code with tight integration to Next.js routing, server/client boundaries, and rendering pipelines. It prioritizes incremental rebuild latency inside the framework’s development experience.",
-      "leftIcon": "Layers",
+      "title": "1. CORE ROLE",
+      "leftTitle": "Append-only log",
+      "rightTitle": "Stateful processing",
+      "leftDesc": "Kafka is a durable event log: producers append records to partitions, consumers read via offsets. Kafka provides ordering guarantees per partition, retention, and scalable fan-out without transforming payloads.",
+      "rightDesc": "Flink is a computation engine for streaming: it consumes events, applies operators, and maintains derived state. It executes end-to-end pipelines with event-time semantics, windowing, and exactly-once checkpoints.",
+      "leftIcon": "Radio",
       "rightIcon": "Workflow",
-      "leftVisualText": "Plugin-first",
-      "rightVisualText": "Next-native"
+      "leftVisualText": "Log",
+      "rightVisualText": "Engine"
     },
     {
-      "title": "2. INCREMENTAL REBUILD MODEL",
-      "leftTitle": "Persistent module graph",
-      "rightTitle": "Route-aware invalidation",
-      "leftDesc": "Rspack maintains a module graph and uses scoped invalidation: when a file changes, only affected dependency subgraphs are re-evaluated, then new chunks are emitted. Its Rust core parallelizes rebuild stages to reduce tail latency.",
-      "rightDesc": "Turbopack’s incremental rebuild is tightly coupled to Next.js internals. It tracks dependencies across app routes, server actions, and React Server Components boundaries, invalidating only the minimal set of compilation outputs required by the changed module.",
-      "leftIcon": "Activity",
+      "title": "2. DATA MODEL",
+      "leftTitle": "Topics & partitions",
+      "rightTitle": "Operators & state",
+      "leftDesc": "Kafka organizes data in topics split into partitions. Each partition is an ordered sequence of bytes. Offsets track consumer progress, enabling independent scaling and independent replay windows.",
+      "rightDesc": "Flink builds a dataflow graph of operators (map, join, window, aggregate) connected by streams. Operators can hold keyed state, manage watermarks, and produce new streams/sinks with deterministic processing.",
+      "leftIcon": "Layers",
+      "rightIcon": "Box",
+      "leftVisualText": "Offsets",
+      "rightVisualText": "State"
+    },
+    {
+      "title": "3. PROCESSING SEMANTICS",
+      "leftTitle": "At-least once",
+      "rightTitle": "Exactly-once",
+      "leftDesc": "Kafka by itself is delivery-agnostic: consumers can implement at-least-once or at-most-once patterns. Idempotent producers and transactional APIs help, but transformation semantics live in the consumer.",
+      "rightDesc": "Flink’s checkpointing coordinates sources, state, and sinks so failures resume consistently. With transactional sinks and checkpoint barriers, Flink can achieve end-to-end exactly-once behavior for many connectors.",
+      "leftIcon": "Zap",
+      "rightIcon": "Shield",
+      "leftVisualText": "Delivery",
+      "rightVisualText": "Consistency"
+    },
+    {
+      "title": "4. TIME & WINDOWS",
+      "leftTitle": "Consumer-defined time",
+      "rightTitle": "Event-time first",
+      "leftDesc": "Kafka stores events but does not impose event-time or window semantics. Timestamping is metadata; windowing logic is implemented by downstream consumers and varies across libraries.",
+      "rightDesc": "Flink natively supports event-time processing: it tracks watermarks to handle out-of-order events and late arrivals. Windows close based on watermark progression, enabling deterministic aggregates over time.",
+      "leftIcon": "Compass",
+      "rightIcon": "Activity",
+      "leftVisualText": "Time metadata",
+      "rightVisualText": "Watermarks"
+    },
+    {
+      "title": "5. BACKPRESSURE BEHAVIOR",
+      "leftTitle": "Buffered by broker",
+      "rightTitle": "Backpressure-aware",
+      "leftDesc": "Kafka absorbs bursts using broker storage and consumer offsets. If consumers slow down, partitions retain data until retention limits, shifting pressure to lag growth and disk usage rather than immediate throttling.",
+      "rightDesc": "Flink propagates backpressure through the running pipeline when downstream operators or sinks can’t keep up. This stabilizes memory usage and latency by throttling upstream operator execution.",
+      "leftIcon": "HardDrive",
       "rightIcon": "FastForward",
-      "leftVisualText": "Scoped rebuild",
-      "rightVisualText": "RSC-aware"
+      "leftVisualText": "Lag buffer",
+      "rightVisualText": "Throttling"
     },
     {
-      "title": "3. TRANSFORM & MINIFY PIPELINE",
-      "leftTitle": "Rust-based transforms",
-      "rightTitle": "Integrated transforms",
-      "leftDesc": "Rspack uses a Rust-centric pipeline for parsing, bundling, and many common transforms, enabling consistent performance and reduced JS-side overhead. For minification, it can leverage fast Rust implementations via compatible optimization tooling.",
-      "rightDesc": "Turbopack integrates transforms into Next.js compilation, coordinating SWC/edge optimizations, asset handling, and output chunking. The goal is avoiding redundant work by fusing steps across compilation stages to speed dev and production builds.",
-      "leftIcon": "Code",
-      "rightIcon": "Cpu",
-      "leftVisualText": "Parallel transforms",
-      "rightVisualText": "Fused pipeline"
+      "title": "6. SCALING MECHANICS",
+      "leftTitle": "Partition parallelism",
+      "rightTitle": "Task & key parallelism",
+      "leftDesc": "Kafka scales by increasing partitions and broker capacity. Consumer parallelism maps to partition consumption, so throughput typically scales with partition count and balanced partition assignment.",
+      "rightDesc": "Flink scales by parallelism of tasks and keyed state. Rescaling triggers state redistribution while preserving keyed state consistency, often enabling faster elasticity for processing workloads than pure log partitioning.",
+      "leftIcon": "Server",
+      "rightIcon": "Cloud",
+      "leftVisualText": "Partitions",
+      "rightVisualText": "Parallelism"
     },
     {
-      "title": "4. CHUNKING & OUTPUT SHAPING",
-      "leftTitle": "Webpack-like chunking",
-      "rightDesc": "Turbopack produces outputs aligned with Next.js’s runtime needs: route-based chunks, server/client splits, and metadata for React rendering. It orchestrates chunking around the framework’s execution model, not generic bundling heuristics.",
-      "leftDesc": "Rspack’s output behavior is designed to mirror webpack concepts like entrypoints, module IDs, and chunk splitting. That compatibility helps teams reuse webpack-oriented tuning (splitChunks-style strategies, caching primitives, and plugin expectations).",
-      "leftIcon": "Box",
-      "rightIcon": "Server",
-      "leftVisualText": "Split chunks",
-      "rightVisualText": "Route chunks"
-    },
-    {
-      "title": "5. DEVSERVER FEEDBACK LOOP",
-      "leftTitle": "General dev tooling",
-      "rightTitle": "Hot reload integration",
-      "leftDesc": "Rspack works with standard bundler tooling patterns to power fast dev servers, leveraging watch mode and incremental compilation. It’s commonly used with ecosystem tooling that expects webpack-like APIs and plugin hooks for middleware and HMR.",
-      "rightDesc": "Turbopack’s dev loop is engineered for Next.js: it coordinates HMR with page/app router behavior, manages server rendering compilation, and keeps state consistent across server/client boundaries. This reduces visible reload churn during edits.",
+      "title": "7. CONNECTOR RESPONSIBILITY",
+      "leftTitle": "Integrations at edges",
+      "rightTitle": "End-to-end sinks/sources",
+      "leftDesc": "Kafka typically integrates via producers/consumers and Kafka Connect connectors for source/sink ingestion. Kafka Connect handles many ETL-ish movements, while event business logic remains in consuming apps.",
+      "rightDesc": "Flink connectors implement sources and sinks inside the streaming job. Flink coordinates connector reads with checkpoints and commits, aligning external effects (e.g., writes) with processing state.",
       "leftIcon": "Terminal",
-      "rightIcon": "Zap",
-      "leftVisualText": "Watch+HMR",
-      "rightVisualText": "Edit→render"
-    },
-    {
-      "title": "6. ECOSYSTEM COMPATIBILITY",
-      "leftTitle": "Webpack compatibility",
-      "rightTitle": "Next.js-specific",
-      "leftDesc": "Rspack emphasizes webpack compatibility: many configuration patterns and plugins can be reused, and behavior is intentionally closer to webpack than to bespoke bundlers. Teams can migrate with less rewiring of build logic and plugin codepaths.",
-      "rightDesc": "Turbopack is primarily intended for Next.js projects and exposes integration points through Next.js configuration. While it can handle many app asset types, the surface area and assumptions differ from generic bundlers, reducing cross-framework portability.",
-      "leftIcon": "GitBranch",
       "rightIcon": "Globe",
-      "leftVisualText": "Webpack-ish",
-      "rightVisualText": "Next ecosystem"
-    },
-    {
-      "title": "7. PRODUCTION OPTIMIZATION GOALS",
-      "leftTitle": "Speed + caching",
-      "rightTitle": "Framework-driven optimizations",
-      "leftDesc": "Rspack focuses on fast production compilation through Rust performance and caching-aware compilation stages. It’s designed to make repeated builds cheap, using stable module graph reuse and emission strategies that align with CI and local rebuild workflows.",
-      "rightDesc": "Turbopack targets Next.js production characteristics: optimizing route segments, server/client boundaries, and manifest outputs required for rendering and deployment. It trades generic bundling flexibility for framework-specific correctness and performance wins.",
-      "leftIcon": "Shield",
-      "rightIcon": "Lock",
-      "leftVisualText": "Build caching",
-      "rightVisualText": "Deploy-ready"
+      "leftVisualText": "Connect",
+      "rightVisualText": "Jobs"
     }
   ]
 }
