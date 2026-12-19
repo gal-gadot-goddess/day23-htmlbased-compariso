@@ -173,5 +173,6 @@
   "Apache Kafka vs Amazon SQS",
   "Kata Containers vs Docker",
   "Rspack vs Turbopack",
-  "Apache Kafka vs Apache Flink"
+  "Apache Kafka vs Apache Flink",
+  "gRPC vs ConnectRPC"
 ]
