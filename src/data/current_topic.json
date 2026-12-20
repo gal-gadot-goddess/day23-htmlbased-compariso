@@ -1,92 +1,92 @@
 {
   "topLabel": "LOCAL-FIRST & CLIENT SYNC",
   "mainTitle": {
-    "left": "PowerSync",
+    "left": "WatermelonDB",
     "right": "Yjs",
     "vs": "vs"
   },
   "leftSub": "Offline-first sync",
   "rightSub": "CRDT collaboration",
-  "leftColor": "#f97316",
-  "rightColor": "#0284c7",
+  "leftColor": "#a855f7",
+  "rightColor": "#eab308",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
       "title": "1. DATA MODEL",
-      "leftTitle": "SQL-first documents",
-      "rightTitle": "CRDT shared state",
-      "leftDesc": "PowerSync centers around syncing app-domain data mapped to relational-like documents and queries. It orchestrates incremental changes and reconciliation while preserving a consistent application view across replicas.",
-      "rightDesc": "Yjs represents shared state as CRDT structures (e.g., Y.Map, Y.Text) that encode mergeable intent. Concurrent edits can be applied in any order without conflicts, producing deterministic results.",
+      "leftTitle": "Local database + records",
+      "rightTitle": "Shared CRDT documents",
+      "leftDesc": "WatermelonDB centers around a local database with collections, records, and queries. Sync works by mapping remote changes into record-level mutations while preserving local query semantics and write batching rules.",
+      "rightDesc": "Yjs uses CRDTs (e.g., Y.Doc with Y.Map/Y.Text) where state is represented as convergent operations. The “source of truth” is the CRDT structure itself, not a relational record store.",
       "leftIcon": "Database",
       "rightIcon": "Layers",
-      "leftVisualText": "Queryable",
-      "rightVisualText": "Mergeable"
+      "leftVisualText": "Records",
+      "rightVisualText": "CRDT"
     },
     {
-      "title": "2. CONFLICT HANDLING",
-      "leftTitle": "Server-mediated merges",
-      "rightTitle": "Automerge on replicas",
-      "leftDesc": "PowerSync uses a sync protocol that coordinates updates with a backend to apply changes and validate ordering/visibility. Conflict resolution is achieved through versioning and deterministic change application rules.",
-      "rightDesc": "Yjs resolves conflicts structurally: concurrent operations are retained as CRDT updates. Merging is performed by exchanging state or updates, with causal ordering handled implicitly by the CRDT design.",
-      "leftIcon": "Shield",
-      "rightIcon": "CheckCircle",
-      "leftVisualText": "Deterministic",
-      "rightVisualText": "No conflicts"
-    },
-    {
-      "title": "3. NETWORK / TRANSPORT",
-      "leftTitle": "Sync sessions",
-      "rightTitle": "Update propagation",
-      "leftDesc": "PowerSync establishes client sync sessions that pull and push deltas relevant to local query state. It targets efficiency by transferring only necessary changes tied to the client’s subscriptions.",
-      "rightDesc": "Yjs is transport-agnostic: updates can move via WebRTC, WebSocket, or custom providers. Peers broadcast incremental CRDT updates so late joiners can catch up by applying missing update ranges.",
+      "title": "2. CHANGE TRANSPORT",
+      "leftTitle": "Replication pipeline",
+      "rightTitle": "Update messages",
+      "leftDesc": "WatermelonDB’s replication layer coordinates change capture and delivery to/from a backend. It transmits deltas as app-defined operations tied to record updates, typically integrating with REST/GraphQL/WebSocket transports.",
+      "rightDesc": "Yjs propagates binary “updates” that encode CRDT operations. Peers exchange incremental updates via provider adapters (WebRTC, WebSocket, etc.), and receivers merge them without central coordination.",
       "leftIcon": "Network",
       "rightIcon": "Radio",
-      "leftVisualText": "Delta sync",
-      "rightVisualText": "Live updates"
+      "leftVisualText": "Replicate",
+      "rightVisualText": "Broadcast"
     },
     {
-      "title": "4. LATENCY / FEEDBACK",
-      "leftTitle": "App-driven UX",
-      "rightTitle": "Immediate convergence",
-      "leftDesc": "PowerSync optimizes for offline correctness while keeping developer control over how local writes become query-visible. It supports fast local writes, then reconciles with server acknowledgements and propagation.",
-      "rightDesc": "Yjs is designed so edits apply immediately on the local replica. Convergence happens as updates arrive, enabling collaborative UIs (cursor/text updates) with minimal perceived latency and consistent merges.",
-      "leftIcon": "FastForward",
-      "rightIcon": "Activity",
-      "leftVisualText": "Optimistic",
-      "rightVisualText": "Realtime"
+      "title": "3. CONFLICT RESOLUTION",
+      "leftTitle": "App-level reconciliation",
+      "rightTitle": "Mathematical convergence",
+      "leftDesc": "WatermelonDB relies on deterministic write behavior plus backend or replication reconciliation to handle conflicts. Many deployments use versioning fields and server authority rules to decide final record states.",
+      "rightDesc": "Yjs guarantees eventual consistency via CRDT merge semantics. Concurrent edits on the same logical element are resolved automatically by the CRDT algorithm, producing convergence without explicit conflict policies.",
+      "leftIcon": "Activity",
+      "rightIcon": "Shield",
+      "leftVisualText": "Policy",
+      "rightVisualText": "Converge"
     },
     {
-      "title": "5. PARTIAL SUBSCRIPTIONS",
-      "leftTitle": "Query-scoped replication",
-      "rightTitle": "Shared doc replication",
-      "leftDesc": "PowerSync replicates only the data needed for a client’s active queries/subscriptions, reducing bandwidth for large datasets. This scoping lets mobile clients avoid syncing entire tables or documents.",
-      "rightDesc": "Yjs commonly replicates per-document state; clients typically join a Y.Doc and receive updates for that shared object. Selective syncing is possible but requires provider-level or app-level partitioning.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Box",
-      "leftVisualText": "Scoped",
-      "rightVisualText": "Doc-based"
+      "title": "4. OFFLINE-FIRST WORKFLOW",
+      "leftTitle": "Queued mutations",
+      "rightTitle": "Local CRDT edits",
+      "leftDesc": "With WatermelonDB, offline writes update local records immediately. Replication later observes the mutation stream, batches changes, and replays them to the server while ensuring local indexes/queries stay consistent.",
+      "rightDesc": "Yjs edits are applied locally to the CRDT and immediately reflected in views. While offline, operations accumulate as updates; reconnecting peers exchange missing updates to catch up safely.",
+      "leftIcon": "Smartphone",
+      "rightIcon": "Smartphone",
+      "leftVisualText": "Queue",
+      "rightVisualText": "Merge"
     },
     {
-      "title": "6. BACKEND ASSUMPTIONS",
-      "leftTitle": "Backend required",
-      "rightTitle": "Peer-capable",
-      "leftDesc": "PowerSync assumes a backend sync service to coordinate replication and provide authoritative timelines for clients. The server helps manage update ordering, auth/visibility, and incremental delivery.",
-      "rightDesc": "Yjs can operate peer-to-peer because CRDT updates are mergeable anywhere. A backend provider is optional for discovery, relay, or persistence, not for correctness of merges.",
-      "leftIcon": "Cloud",
+      "title": "5. GRANULARITY OF UPDATES",
+      "leftTitle": "Record-level deltas",
+      "rightTitle": "Element-level operations",
+      "leftDesc": "WatermelonDB typically syncs per-record changes, where the unit of correctness is a record mutation. That aligns well with CRUD apps and denormalized query layers, but may require custom mapping for complex documents.",
+      "rightDesc": "Yjs updates operate at the CRDT element level (e.g., inserting characters in Y.Text or keys in Y.Map). This provides fine-grained collaboration but may require schema design for non-document domains.",
+      "leftIcon": "GitBranch",
+      "rightIcon": "Code",
+      "leftVisualText": "CRUD",
+      "rightVisualText": "Edits"
+    },
+    {
+      "title": "6. SCHEMA & TYPES",
+      "leftTitle": "Relational-ish collections",
+      "rightTitle": "Schema-less CRDT types",
+      "leftDesc": "WatermelonDB encourages explicit model schemas: tables/collections, typed fields, and query patterns. You design indexes and constraints around the data you want to query locally for UI performance and correctness.",
+      "rightDesc": "Yjs is schema-less at the CRDT layer: you compose types like Y.Map and Y.Array and store values inside them. Application developers impose meaning, validation, and migrations on top of CRDT primitives.",
+      "leftIcon": "Key",
+      "rightIcon": "Workflow",
+      "leftVisualText": "Models",
+      "rightVisualText": "Primitives"
+    },
+    {
+      "title": "7. INTEGRATION SURFACE",
+      "leftTitle": "DB-driven UI sync",
+      "rightTitle": "Provider + awareness",
+      "leftDesc": "WatermelonDB integrates tightly with local queries and React/React Native patterns via model observables. Sync correctness is expressed as changes in local tables that automatically re-render based on indexed queries.",
+      "rightDesc": "Yjs integrates via providers for transport and optional “awareness” for presence. UI binding typically listens to Yjs document events and maps CRDT state into rendered components.",
+      "leftIcon": "Terminal",
       "rightIcon": "Globe",
-      "leftVisualText": "Server-sync",
-      "rightVisualText": "Peer sync"
-    },
-    {
-      "title": "7. SNAPSHOTS & CATCH-UP",
-      "leftTitle": "State + change windows",
-      "rightTitle": "Update vectors",
-      "leftDesc": "PowerSync uses checkpointing-like mechanisms to let clients resume after disconnects without re-sending full datasets. Clients compute what they need based on local checkpoints and server-provided deltas.",
-      "rightDesc": "Yjs uses state vectors and update encoding to compute missing updates between replicas. Catch-up can be done by exchanging updates or requesting diffs, enabling efficient synchronization for late joiners.",
-      "leftIcon": "HardDrive",
-      "rightIcon": "GitBranch",
-      "leftVisualText": "Resumable",
-      "rightVisualText": "Catch-up"
+      "leftVisualText": "Queries",
+      "rightVisualText": "Presence"
     }
   ]
 }

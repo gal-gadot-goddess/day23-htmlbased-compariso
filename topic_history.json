@@ -176,5 +176,6 @@
   "Apache Kafka vs Apache Flink",
   "gRPC vs ConnectRPC",
   "Gin vs Fiber",
-  "PowerSync vs Yjs"
+  "PowerSync vs Yjs",
+  "WatermelonDB vs Yjs"
 ]
