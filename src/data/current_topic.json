@@ -1,92 +1,92 @@
 {
-  "topLabel": "MODERN WEB FRAMEWORKS",
+  "topLabel": "LOCAL-FIRST & CLIENT SYNC",
   "mainTitle": {
-    "left": "Gin",
-    "right": "Fiber",
+    "left": "PowerSync",
+    "right": "Yjs",
     "vs": "vs"
   },
-  "leftSub": "Classic middleware patterns",
-  "rightSub": "Ultra-fast routing",
-  "leftColor": "#8b5cf6",
-  "rightColor": "#34d399",
+  "leftSub": "Offline-first sync",
+  "rightSub": "CRDT collaboration",
+  "leftColor": "#f97316",
+  "rightColor": "#0284c7",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. REQUEST PIPELINE",
-      "leftTitle": "net/http handlers",
-      "rightTitle": "custom fasthttp",
-      "leftDesc": "Gin builds on Go’s net/http abstractions: handlers, ResponseWriter, Request parsing, and middleware wrapping. This gives familiar integration points but often adds per-request allocations and heavier interface layers under load.",
-      "rightDesc": "Fiber is built atop fasthttp, using a custom request/response stack and byte-slice parsing. That reduces allocations and improves cache locality, especially for simple JSON APIs where middleware stays lightweight.",
-      "leftIcon": "Server",
-      "rightIcon": "Server",
-      "leftVisualText": "net/http",
-      "rightVisualText": "fasthttp"
+      "title": "1. DATA MODEL",
+      "leftTitle": "SQL-first documents",
+      "rightTitle": "CRDT shared state",
+      "leftDesc": "PowerSync centers around syncing app-domain data mapped to relational-like documents and queries. It orchestrates incremental changes and reconciliation while preserving a consistent application view across replicas.",
+      "rightDesc": "Yjs represents shared state as CRDT structures (e.g., Y.Map, Y.Text) that encode mergeable intent. Concurrent edits can be applied in any order without conflicts, producing deterministic results.",
+      "leftIcon": "Database",
+      "rightIcon": "Layers",
+      "leftVisualText": "Queryable",
+      "rightVisualText": "Mergeable"
     },
     {
-      "title": "2. ROUTING MECHANISM",
-      "leftTitle": "radix tree + params",
-      "rightTitle": "optimized trie",
-      "leftDesc": "Gin routing uses an internal radix tree strategy to match static segments and parameterized routes. It keeps route matching deterministic while supporting groups, method matching, and path parameter extraction.",
-      "rightDesc": "Fiber routes are handled by an optimized trie-like matcher tailored for fasthttp’s request objects. It emphasizes fast path traversal and low overhead parameter decoding for high RPS scenarios.",
-      "leftIcon": "Activity",
-      "rightIcon": "Activity",
-      "leftVisualText": "Radix",
-      "rightVisualText": "Trie"
-    },
-    {
-      "title": "3. MIDDLEWARE MODEL",
-      "leftTitle": "context flow",
-      "rightTitle": "Ctx + byte parsing",
-      "leftDesc": "Gin middleware receives a *gin.Context and calls Next() to continue the chain. It’s straightforward for auth/logging/metrics, but each step may touch interface-heavy fields from net/http conversions.",
-      "rightDesc": "Fiber middleware uses *fiber.Ctx with fast accessors over fasthttp data. The chain operates on pooled buffers and avoids net/http conversions, making middleware composition cheaper when you keep handlers IO-bound.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Workflow",
-      "leftVisualText": "Next() chain",
-      "rightVisualText": "pooled buffers"
-    },
-    {
-      "title": "4. JSON SERIALIZATION",
-      "leftTitle": "encoding/json options",
-      "rightTitle": "configurable JSON",
-      "leftDesc": "Gin typically relies on Go JSON tooling (often encoding/json via framework helpers). You can tune binding/decoding and validation, but the default serialization path may allocate more for large payloads.",
-      "rightDesc": "Fiber uses a configurable JSON encoder/decoder (commonly jsoniter-based in many setups). This can cut CPU and allocations for large responses by leveraging faster reflection paths or code generation.",
-      "leftIcon": "Code",
-      "rightIcon": "Code",
-      "leftVisualText": "encoding/json",
-      "rightVisualText": "tunable JSON"
-    },
-    {
-      "title": "5. BODY & FORM BINDING",
-      "leftTitle": "struct bindings",
-      "rightTitle": "zero-copy inputs",
-      "leftDesc": "Gin provides Bind/BindJSON style helpers that map request bodies into structs with validation hooks. It parses from net/http request bodies, which can add overhead for frequent small payloads.",
-      "rightDesc": "Fiber’s body access is optimized for fasthttp’s byte buffers. Bind-style decoding can operate with fewer intermediate copies, especially when handlers only extract specific fields or stream minimal data.",
-      "leftIcon": "Box",
-      "rightIcon": "Box",
-      "leftVisualText": "Bind() helpers",
-      "rightVisualText": "byte buffers"
-    },
-    {
-      "title": "6. PERFORMANCE TUNING SURFACE",
-      "leftTitle": "ecosystem-first",
-      "rightTitle": "throughput-first",
-      "leftDesc": "Gin exposes tuning via middleware choices, gin.Engine settings, and handler patterns that fit net/http. You generally optimize by reducing allocations and avoiding expensive middleware operations per request.",
-      "rightDesc": "Fiber exposes fewer “escape hatches” but pushes throughput defaults: pooled contexts, fasthttp readers/writers, and efficient response writing. Performance tuning often focuses on JSON implementation and middleware overhead.",
-      "leftIcon": "FastForward",
-      "rightIcon": "FastForward",
-      "leftVisualText": "net/http tuning",
-      "rightVisualText": "throughput defaults"
-    },
-    {
-      "title": "7. PRODUCTION INTEGRATION & DX",
-      "leftTitle": "mature middleware",
-      "rightTitle": "lean API ergonomics",
-      "leftDesc": "Gin’s maturity makes it easier to find middleware examples and patterns for auth, logging, and metrics that interoperate with net/http tooling. This reduces integration friction in existing Go services.",
-      "rightDesc": "Fiber offers a compact, expressive API for common web tasks (routing, params, middleware) while staying aligned with fasthttp constraints. You may need to adapt some net/http-centric libraries or write thin adapters.",
+      "title": "2. CONFLICT HANDLING",
+      "leftTitle": "Server-mediated merges",
+      "rightTitle": "Automerge on replicas",
+      "leftDesc": "PowerSync uses a sync protocol that coordinates updates with a backend to apply changes and validate ordering/visibility. Conflict resolution is achieved through versioning and deterministic change application rules.",
+      "rightDesc": "Yjs resolves conflicts structurally: concurrent operations are retained as CRDT updates. Merging is performed by exchanging state or updates, with causal ordering handled implicitly by the CRDT design.",
       "leftIcon": "Shield",
-      "rightIcon": "Shield",
-      "leftVisualText": "large ecosystem",
-      "rightVisualText": "adapter sometimes"
+      "rightIcon": "CheckCircle",
+      "leftVisualText": "Deterministic",
+      "rightVisualText": "No conflicts"
+    },
+    {
+      "title": "3. NETWORK / TRANSPORT",
+      "leftTitle": "Sync sessions",
+      "rightTitle": "Update propagation",
+      "leftDesc": "PowerSync establishes client sync sessions that pull and push deltas relevant to local query state. It targets efficiency by transferring only necessary changes tied to the client’s subscriptions.",
+      "rightDesc": "Yjs is transport-agnostic: updates can move via WebRTC, WebSocket, or custom providers. Peers broadcast incremental CRDT updates so late joiners can catch up by applying missing update ranges.",
+      "leftIcon": "Network",
+      "rightIcon": "Radio",
+      "leftVisualText": "Delta sync",
+      "rightVisualText": "Live updates"
+    },
+    {
+      "title": "4. LATENCY / FEEDBACK",
+      "leftTitle": "App-driven UX",
+      "rightTitle": "Immediate convergence",
+      "leftDesc": "PowerSync optimizes for offline correctness while keeping developer control over how local writes become query-visible. It supports fast local writes, then reconciles with server acknowledgements and propagation.",
+      "rightDesc": "Yjs is designed so edits apply immediately on the local replica. Convergence happens as updates arrive, enabling collaborative UIs (cursor/text updates) with minimal perceived latency and consistent merges.",
+      "leftIcon": "FastForward",
+      "rightIcon": "Activity",
+      "leftVisualText": "Optimistic",
+      "rightVisualText": "Realtime"
+    },
+    {
+      "title": "5. PARTIAL SUBSCRIPTIONS",
+      "leftTitle": "Query-scoped replication",
+      "rightTitle": "Shared doc replication",
+      "leftDesc": "PowerSync replicates only the data needed for a client’s active queries/subscriptions, reducing bandwidth for large datasets. This scoping lets mobile clients avoid syncing entire tables or documents.",
+      "rightDesc": "Yjs commonly replicates per-document state; clients typically join a Y.Doc and receive updates for that shared object. Selective syncing is possible but requires provider-level or app-level partitioning.",
+      "leftIcon": "Workflow",
+      "rightIcon": "Box",
+      "leftVisualText": "Scoped",
+      "rightVisualText": "Doc-based"
+    },
+    {
+      "title": "6. BACKEND ASSUMPTIONS",
+      "leftTitle": "Backend required",
+      "rightTitle": "Peer-capable",
+      "leftDesc": "PowerSync assumes a backend sync service to coordinate replication and provide authoritative timelines for clients. The server helps manage update ordering, auth/visibility, and incremental delivery.",
+      "rightDesc": "Yjs can operate peer-to-peer because CRDT updates are mergeable anywhere. A backend provider is optional for discovery, relay, or persistence, not for correctness of merges.",
+      "leftIcon": "Cloud",
+      "rightIcon": "Globe",
+      "leftVisualText": "Server-sync",
+      "rightVisualText": "Peer sync"
+    },
+    {
+      "title": "7. SNAPSHOTS & CATCH-UP",
+      "leftTitle": "State + change windows",
+      "rightTitle": "Update vectors",
+      "leftDesc": "PowerSync uses checkpointing-like mechanisms to let clients resume after disconnects without re-sending full datasets. Clients compute what they need based on local checkpoints and server-provided deltas.",
+      "rightDesc": "Yjs uses state vectors and update encoding to compute missing updates between replicas. Catch-up can be done by exchanging updates or requesting diffs, enabling efficient synchronization for late joiners.",
+      "leftIcon": "HardDrive",
+      "rightIcon": "GitBranch",
+      "leftVisualText": "Resumable",
+      "rightVisualText": "Catch-up"
     }
   ]
 }

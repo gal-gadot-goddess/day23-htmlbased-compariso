@@ -175,5 +175,6 @@
   "Rspack vs Turbopack",
   "Apache Kafka vs Apache Flink",
   "gRPC vs ConnectRPC",
-  "Gin vs Fiber"
+  "Gin vs Fiber",
+  "PowerSync vs Yjs"
 ]
