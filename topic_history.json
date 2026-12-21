@@ -177,5 +177,6 @@
   "gRPC vs ConnectRPC",
   "Gin vs Fiber",
   "PowerSync vs Yjs",
-  "WatermelonDB vs Yjs"
+  "WatermelonDB vs Yjs",
+  "vLLM vs Ollama"
 ]
