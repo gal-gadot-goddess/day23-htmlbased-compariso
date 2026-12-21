@@ -1,92 +1,92 @@
 {
-  "topLabel": "AI & LLM INFERENCE ENGINES",
+  "topLabel": "GRAPH DATABASES & KNOWLEDGE GRAPHS",
   "mainTitle": {
-    "left": "vLLM",
-    "right": "Ollama",
+    "left": "ArangoDB",
+    "right": "Amazon Neptune",
     "vs": "vs"
   },
-  "leftSub": "GPU-efficient batching",
-  "rightSub": "Local model runner",
-  "leftColor": "#38bdf8",
-  "rightColor": "#fb7185",
+  "leftSub": "Multi-model graph",
+  "rightSub": "Native property graph",
+  "leftColor": "#22c55e",
+  "rightColor": "#ef4444",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. SCHEDULING STRATEGY",
-      "leftTitle": "Paged attention",
-      "rightTitle": "Process-per-server",
-      "leftDesc": "vLLM uses a paged KV-cache to decouple attention memory from sequence length, enabling continuous batching across concurrent requests and reducing fragmentation. Scheduler favors prefill/decoding overlap for higher throughput under mixed prompts.",
-      "rightDesc": "Ollama typically runs models via its own serving process lifecycle and batches at a higher level depending on the backend runtime. It emphasizes a straightforward local request flow over aggressive KV-cache sharing across many interleaved sequences.",
-      "leftIcon": "Activity",
-      "rightIcon": "Server",
-      "leftVisualText": "KV-cache aware",
-      "rightVisualText": "Runtime driven"
+      "title": "1. STORAGE MODEL",
+      "leftTitle": "Multi-model collections",
+      "rightTitle": "Property graph",
+      "leftDesc": "ArangoDB stores graphs using separate collections for vertices and edges (plus indexes). It supports sharded DB servers and distributed queries, while remaining general-purpose for documents, graphs, and search workloads.",
+      "rightDesc": "Amazon Neptune implements a native graph data model (property graph and RDF) on managed storage. It organizes data as graph pages with internal indexes to accelerate adjacency traversals and pattern matching at scale.",
+      "leftIcon": "Layers",
+      "rightIcon": "Database",
+      "leftVisualText": "Vertices/Edges",
+      "rightVisualText": "Graph Pages"
     },
     {
-      "title": "2. KV-CACHE MEMORY",
-      "leftTitle": "Paged KV cache",
-      "rightTitle": "Model runtime KV",
-      "leftDesc": "With paged attention, vLLM allocates KV blocks on demand and reuses them across requests, keeping memory resident while supporting variable-length generation. This improves memory utilization and steadies latency as traffic fluctuates.",
-      "rightDesc": "Ollama’s KV-cache behavior is determined largely by the underlying inference backend it uses for the loaded model. KV memory is managed per runtime/model execution context, with fewer cross-request cache management optimizations.",
-      "leftIcon": "HardDrive",
-      "rightIcon": "Box",
-      "leftVisualText": "Block reuse",
-      "rightVisualText": "Per session"
-    },
-    {
-      "title": "3. MAX THROUGHPUT AT SCALE",
-      "leftTitle": "Continuous batching",
-      "rightTitle": "Local concurrency",
-      "leftDesc": "vLLM is designed for high request rates by continuously batching new tokens from different sequences in a single forward pass. This minimizes GPU idle time during decode, boosting tokens/sec for concurrent chat workloads.",
-      "rightDesc": "Ollama is optimized for developer-friendly local deployment, where concurrency is often limited by CPU/GPU availability and model execution threads. Throughput gains rely more on simple parallelism than token-level continuous batching.",
-      "leftIcon": "Zap",
-      "rightIcon": "Workflow",
-      "leftVisualText": "Tokens/sec",
-      "rightVisualText": "Developer local"
-    },
-    {
-      "title": "4. MODEL QUANTIZATION PIPELINE",
-      "leftTitle": "Multiple quant formats",
-      "rightTitle": "GGUF-first workflow",
-      "leftDesc": "vLLM supports common model weight formats and integrates well with quantization strategies used in production stacks, enabling serving of appropriately quantized checkpoints while keeping GPU execution efficient. It’s geared toward fast decoding on accelerators.",
-      "rightDesc": "Ollama’s workflow commonly centers on GGUF models for local inference, where quantization is baked into the model file. The runtime loads the quantized weights directly for CPU (and sometimes GPU) execution patterns.",
+      "title": "2. QUERY LANGUAGE",
+      "leftTitle": "AQL",
+      "rightTitle": "Gremlin/SPARQL",
+      "leftDesc": "ArangoDB Query Language (AQL) is built around explicit graph traversals and iterator-based execution. It can combine graph traversals with filter/projection logic in a single query plan.",
+      "rightDesc": "Neptune exposes Gremlin for property graphs and SPARQL for RDF. Each language maps patterns to engine-specific operator pipelines, using built-in traversal and join strategies tuned for graph workloads.",
       "leftIcon": "Code",
       "rightIcon": "Terminal",
-      "leftVisualText": "Quant aware",
-      "rightVisualText": "GGUF models"
+      "leftVisualText": "AQL",
+      "rightVisualText": "Gremlin/SPARQL"
     },
     {
-      "title": "5. DEPLOYMENT MODEL",
-      "leftTitle": "OpenAI-compatible server",
-      "rightTitle": "Single-node runner",
-      "leftDesc": "vLLM typically runs as a high-performance inference server with an HTTP/OpenAI-compatible API, targeting production GPU clusters. It supports tensor/pipeline parallel patterns in ways that align with multi-GPU inference deployments.",
-      "rightDesc": "Ollama typically runs as a local daemon/container with simplified lifecycle management and model downloading. It’s popular for single-node experimentation, edge-like deployments, and developer workstations rather than large multi-GPU routing.",
-      "leftIcon": "Cloud",
-      "rightIcon": "Globe",
-      "leftVisualText": "Prod server",
-      "rightVisualText": "Local daemon"
-    },
-    {
-      "title": "6. PERFORMANCE TUNING SURFACES",
-      "leftTitle": "GPU-centric knobs",
-      "rightTitle": "Simplicity defaults",
-      "leftDesc": "vLLM exposes tuning levers that map directly to inference efficiency: maximum tokens, batching behavior, parallelism configuration, and memory-related settings tied to KV cache paging. Engineers can shape latency/throughput tradeoffs precisely.",
-      "rightDesc": "Ollama focuses on easy setup with fewer low-level tuning knobs for batching and KV-cache internals. Performance tuning often comes from selecting different model sizes/quant levels and adjusting runtime constraints rather than scheduler internals.",
-      "leftIcon": "Key",
-      "rightIcon": "Tune",
-      "leftVisualText": "Fine-grained",
-      "rightVisualText": "Model choice"
-    },
-    {
-      "title": "7. OBSERVABILITY & OPERATIONS",
-      "leftTitle": "Server metrics oriented",
-      "rightTitle": "Developer-first logs",
-      "leftDesc": "vLLM server deployments integrate naturally into production observability stacks via standard HTTP endpoints and process-level metrics. Its architecture is shaped for monitoring latency distribution, batching effectiveness, and GPU utilization.",
-      "rightDesc": "Ollama provides pragmatic logs and straightforward operational behavior suitable for local debugging. For production-scale fleet monitoring, teams typically wrap it with external tooling since its primary design goal is developer convenience and quick iteration.",
-      "leftIcon": "Network",
+      "title": "3. DISTRIBUTED EXECUTION",
+      "leftTitle": "Cluster sharding",
+      "rightTitle": "Neptune engine",
+      "leftDesc": "In ArangoDB clusters, queries are planned across shards/participants. The coordinator pushes AQL execution to relevant shards, with routing based on key ranges and index usage to reduce cross-shard hops.",
+      "rightDesc": "Neptune’s managed distributed engine coordinates execution across its fleet, leveraging internal partitioning and caching. Traversals are executed in a way that minimizes network fan-out while respecting Gremlin/SPARQL semantics.",
+      "leftIcon": "Workflow",
       "rightIcon": "Activity",
-      "leftVisualText": "Prod-ready",
-      "rightVisualText": "Quick debug"
+      "leftVisualText": "Shard-aware",
+      "rightVisualText": "Managed engine"
+    },
+    {
+      "title": "4. INDEXING & PERFORMANCE",
+      "leftTitle": "Edge and hash",
+      "rightTitle": "Adjacency indexes",
+      "leftDesc": "ArangoDB lets you create edge/vertex indexes (e.g., hash, persistent) and leverages them in AQL plans. With proper indexes on traversal predicates, it prunes candidate neighborhoods early.",
+      "rightDesc": "Neptune relies on adjacency and property indexes to speed up neighbor expansion and predicate evaluation. Its optimizer chooses access paths and join orders to reduce intermediate result size during traversals.",
+      "leftIcon": "Key",
+      "rightIcon": "HardDrive",
+      "leftVisualText": "Index-driven",
+      "rightVisualText": "Adjacency-first"
+    },
+    {
+      "title": "5. DATA INGEST & CONSTRAINTS",
+      "leftTitle": "Application-driven",
+      "rightTitle": "Load-based bulk",
+      "leftDesc": "ArangoDB ingestion is typically handled by your application or bulk loader, writing directly to collections. You can enforce validation at the application layer and use collection schemas/validators for consistency.",
+      "rightDesc": "Neptune supports bulk loading (e.g., via AWS tooling) designed for RDF or property graph formats. It also performs managed consistency handling and snapshotting behavior during load/updates.",
+      "leftIcon": "Zap",
+      "rightIcon": "Cloud",
+      "leftVisualText": "Bulk via app",
+      "rightVisualText": "Managed load"
+    },
+    {
+      "title": "6. TRANSACTIONS & CONSISTENCY",
+      "leftTitle": "ACID within cluster",
+      "rightTitle": "Engine-managed",
+      "leftDesc": "ArangoDB provides ACID transactions for operations within the same cluster scope (and supports multi-document semantics across collections). It’s well-suited for updating edges/vertices atomically with AQL writes.",
+      "rightDesc": "Neptune provides transactional semantics consistent with its graph engines. Internally, update operations integrate with its storage/replication model to keep traversals consistent under concurrent reads/writes.",
+      "leftIcon": "Shield",
+      "rightIcon": "Lock",
+      "leftVisualText": "ACID writes",
+      "rightVisualText": "Consistent reads"
+    },
+    {
+      "title": "7. OPERATIONS & LOCK-IN",
+      "leftTitle": "Bring-your-stack",
+      "rightTitle": "AWS-managed",
+      "leftDesc": "ArangoDB can run self-managed (containers/VMs) or on managed offerings, giving you control over cluster sizing, versions, and underlying components. Portability comes from using AQL and REST APIs.",
+      "rightDesc": "Neptune is tightly integrated with AWS services (networking, IAM, backups, monitoring). Operational tasks like scaling, patching, and backups are managed, but portability is constrained by Gremlin/SPARQL tooling and AWS integration.",
+      "leftIcon": "Cloud",
+      "rightIcon": "Compass",
+      "leftVisualText": "Configurable",
+      "rightVisualText": "AWS-centric"
     }
   ]
 }

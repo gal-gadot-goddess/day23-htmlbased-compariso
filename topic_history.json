@@ -178,5 +178,6 @@
   "Gin vs Fiber",
   "PowerSync vs Yjs",
   "WatermelonDB vs Yjs",
-  "vLLM vs Ollama"
+  "vLLM vs Ollama",
+  "ArangoDB vs Amazon Neptune"
 ]
