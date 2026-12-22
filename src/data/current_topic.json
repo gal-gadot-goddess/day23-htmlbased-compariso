@@ -1,92 +1,92 @@
 {
-  "topLabel": "EVENT-DRIVEN ARCHITECTURES",
+  "topLabel": "API & SERIALIZATION PROTOCOLS",
   "mainTitle": {
-    "left": "Kafka Streams",
-    "right": "Apache Flink",
+    "left": "Cap'n Proto",
+    "right": "FlatBuffers",
     "vs": "vs"
   },
-  "leftSub": "in-cluster streaming apps",
-  "rightSub": "distributed stream processor",
-  "leftColor": "#a855f7",
-  "rightColor": "#eab308",
+  "leftSub": "Zero-copy RPC",
+  "rightSub": "Game-ready schema",
+  "leftColor": "#f43f5e",
+  "rightColor": "#38bdf8",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. EXECUTION MODEL",
-      "leftTitle": "Processor API",
-      "rightTitle": "DataStream API",
-      "leftDesc": "Kafka Streams runs processing logic co-located with Kafka partitions using task threads managed by the Streams runtime. It relies on Kafka’s group management and partition assignment to scale stateful operators safely.",
-      "rightDesc": "Apache Flink provides a more general distributed execution engine with the DataStream API. It builds a streaming job graph, performs operator chaining, manages parallelism per operator, and continuously checkpoints runtime state.",
+      "title": "1. WIRE FORMAT",
+      "leftTitle": "Pointer-based layout",
+      "rightTitle": "Offset tables",
+      "leftDesc": "Cap'n Proto encodes messages in a pointer-chasing layout where fields and lists reference locations via pointers/segments, enabling direct traversal and partial reading without building intermediate objects.",
+      "rightDesc": "FlatBuffers uses vtables and relative offsets to describe object graphs. Readers jump through the buffer using 32-bit offsets, avoiding parsing, while still supporting optional fields and schema evolution.",
+      "leftIcon": "Layers",
+      "rightIcon": "Layers",
+      "leftVisualText": "Segments",
+      "rightVisualText": "VTables"
+    },
+    {
+      "title": "2. DESERIALIZATION MODEL",
+      "leftTitle": "True zero-copy reads",
+      "rightTitle": "Mostly zero-copy reads",
+      "leftDesc": "Cap'n Proto provides accessor APIs that read primitives and follow pointers directly from the byte buffer. For many message shapes, the reader never allocates or copies—only dereferences and bounds-checks.",
+      "rightDesc": "FlatBuffers lets you access scalars and vectors in-place via generated accessors. Some paths (e.g., strings/vectors materialization in higher-level languages) may copy, but core traversal is offset-based.",
+      "leftIcon": "Code",
+      "rightIcon": "Code",
+      "leftVisualText": "No copies",
+      "rightVisualText": "In-buffer"
+    },
+    {
+      "title": "3. SCHEMA EVOLUTION",
+      "leftTitle": "Capability-compatible",
+      "rightTitle": "Optional field rules",
+      "leftDesc": "Cap'n Proto’s schema changes are guided by field placement and grouping semantics. Unknown fields can often be skipped while preserving alignment and traversal, with clear contracts for adding/removing fields.",
+      "rightDesc": "FlatBuffers supports schema evolution through vtable entries and optional fields. Adding fields typically keeps backward compatibility because older readers ignore missing vtable slots via generated accessors.",
       "leftIcon": "Workflow",
       "rightIcon": "Workflow",
-      "leftVisualText": "Partition-tied",
-      "rightVisualText": "Job-graph"
+      "leftVisualText": "Evolve safely",
+      "rightVisualText": "Ignore fields"
     },
     {
-      "title": "2. STATE MANAGEMENT",
-      "leftTitle": "RocksDB state stores",
-      "rightTitle": "Managed keyed state",
-      "leftDesc": "Kafka Streams uses state stores (often RocksDB) tied to specific key/partition tasks. Changelog topics enable fault tolerance by replaying state transitions, so task restarts rebuild store contents deterministically.",
-      "rightDesc": "Flink uses managed keyed state abstractions (ValueState, MapState, etc.) backed by incremental checkpoints. State is partitioned by key and recovered from snapshots, with efficient state backends and timers for event-time logic.",
+      "title": "4. BUILD TIME & CODEGEN",
+      "leftTitle": "Language-specific generators",
+      "rightTitle": "Schema compiler",
+      "leftDesc": "Cap'n Proto’s compiler generates language bindings plus runtime helpers. Message access is strongly typed, and the runtime handles segment/pointer plumbing efficiently across supported languages.",
+      "rightDesc": "FlatBuffers compiles .fbs schemas into language-specific code with accessors and builders. Builders require explicit construction order but produce compact buffers with minimal runtime overhead.",
+      "leftIcon": "GitBranch",
+      "rightIcon": "GitBranch",
+      "leftVisualText": "Codegen",
+      "rightVisualText": "Compiler"
+    },
+    {
+      "title": "5. MESSAGE BUILDING",
+      "leftTitle": "Backpatched allocation",
+      "rightTitle": "Reverse construction",
+      "leftDesc": "Cap'n Proto builders allocate and pack data into segments, using references and backpatching so nested structures can be constructed without fully knowing final sizes up front, improving flexibility for streaming-ish assembly.",
+      "rightDesc": "FlatBuffers builders typically construct objects in reverse (bottom-up). You serialize leaf nodes first, then add parents using offsets; this enables a single pass to produce a valid contiguous buffer.",
       "leftIcon": "HardDrive",
       "rightIcon": "HardDrive",
-      "leftVisualText": "Changelog recovery",
-      "rightVisualText": "Checkpointed state"
+      "leftVisualText": "Backpatch",
+      "rightVisualText": "Reverse build"
     },
     {
-      "title": "3. CONSISTENCY & CHECKPOINTING",
-      "leftTitle": "Exactly-once semantics",
-      "rightTitle": "End-to-end exactly-once",
-      "leftDesc": "Kafka Streams exactly-once semantics are implemented via transactional producers and idempotent writes plus internal commit coordination with Kafka. Output commits align with input offsets for consistent processing results.",
-      "rightDesc": "Flink’s exactly-once is achieved through the checkpoint algorithm integrated with its operators and state backend. It coordinates source offsets, state snapshots, and sinks, enabling end-to-end consistency across complex pipelines.",
-      "leftIcon": "CheckCircle",
-      "rightIcon": "CheckCircle",
-      "leftVisualText": "Transactional commits",
-      "rightVisualText": "Barrier checkpoints"
-    },
-    {
-      "title": "4. EVENT TIME & WATERMARKS",
-      "leftTitle": "Limited watermarking",
-      "rightTitle": "First-class event time",
-      "leftDesc": "Kafka Streams supports windowing with time semantics, but event-time processing is less expressive than Flink’s model. It uses stream-time vs wall-clock tradeoffs and relies on Kafka timestamps and window definitions for ordering.",
-      "rightDesc": "Flink treats event time as a core concept with Watermarks that progress independently of processing speed. It supports complex windowing, late events, and timers, enabling robust out-of-order handling across joins and aggregations.",
+      "title": "6. PERFORMANCE PROFILE",
+      "leftTitle": "Low-latency RPC friendly",
+      "rightTitle": "Predictable layout",
+      "leftDesc": "Cap'n Proto is designed for RPC-style usage: its layout supports efficient slicing across segments and direct accessor traversal, reducing CPU overhead in high-frequency request/response paths.",
+      "rightDesc": "FlatBuffers emphasizes constant-time offset lookups and compact vtables, yielding predictable access costs. It’s widely used where throughput and cache locality matter, especially in asset/game pipelines.",
       "leftIcon": "Activity",
       "rightIcon": "Activity",
-      "leftVisualText": "Windowed time",
-      "rightVisualText": "Watermarks"
+      "leftVisualText": "Fast access",
+      "rightVisualText": "Cache-friendly"
     },
     {
-      "title": "5. CONNECTIVITY & SOURCES/SINKS",
-      "leftTitle": "Kafka-centric connectors",
-      "rightTitle": "Broad connector ecosystem",
-      "leftDesc": "Kafka Streams is optimized for Kafka topics as its primary inputs/outputs. While it integrates with Kafka-compatible systems, many advanced source/sink behaviors require additional components beyond the core runtime.",
-      "rightDesc": "Flink offers a wide connector catalog (e.g., Kafka, Kinesis, JDBC, filesystem, cloud storage) with consistent semantics. It supports custom connectors, including transactional sinks and scalable source enumerations for large backfills.",
+      "title": "7. ECOSYSTEM & TRANSPORT",
+      "leftTitle": "Cap'n Proto RPC",
+      "rightTitle": "Library-first",
+      "leftDesc": "Cap'n Proto ships with an RPC framework conceptually integrated with the serialization format, supporting message framing, pipelining patterns, and capability-style services on top of the wire format.",
+      "rightDesc": "FlatBuffers is primarily a serialization format and codegen library; transport (HTTP/gRPC-like framing, websockets, custom TCP) is up to you, while many teams pair it with their own RPC layer.",
       "leftIcon": "Globe",
       "rightIcon": "Globe",
-      "leftVisualText": "Kafka-first",
-      "rightVisualText": "Multi-system"
-    },
-    {
-      "title": "6. RESOURCE SCALING & REBALANCING",
-      "leftTitle": "Rebalance via consumer groups",
-      "rightTitle": "Rescale with savepoints",
-      "leftDesc": "Kafka Streams scales by redistributing partitions across instances via Kafka consumer group rebalancing. Task migration depends on partition availability; state restoration occurs on new assignments using changelog topics.",
-      "rightDesc": "Flink scales jobs by changing parallelism and operator distribution, using savepoints for controlled upgrades. Rescaling can migrate state without full restarts, and the scheduler manages resource allocation across the cluster.",
-      "leftIcon": "Network",
-      "rightIcon": "Network",
-      "leftVisualText": "Partition rebalance",
-      "rightVisualText": "Savepoint upgrades"
-    },
-    {
-      "title": "7. OPERATIONS & DEBUGGING SURFACE",
-      "leftTitle": "Kafka Streams app metrics",
-      "rightTitle": "Web dashboard & lineage",
-      "leftDesc": "Kafka Streams exposes strong metrics via JMX and built-in monitoring hooks, but troubleshooting often revolves around task states, lag, and rebalance events tied to Kafka. Operational complexity grows with state/store sizing.",
-      "rightDesc": "Flink provides a rich JobManager/TaskManager UI with operator-level metrics, backpressure indicators, and checkpoint diagnostics. You can inspect event-time progression, watermarks, and state snapshots to pinpoint bottlenecks precisely.",
-      "leftIcon": "Terminal",
-      "rightIcon": "Terminal",
-      "leftVisualText": "Lag & tasks",
-      "rightVisualText": "Operator insight"
+      "leftVisualText": "RPC-ready",
+      "rightVisualText": "DIY transport"
     }
   ]
 }
