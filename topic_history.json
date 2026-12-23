@@ -183,5 +183,6 @@
   "Kafka Streams vs Apache Flink",
   "Cap'n Proto vs FlatBuffers",
   "Pingora vs NGINX",
-  "RxDB vs Yjs"
+  "RxDB vs Yjs",
+  "Apache Doris vs ClickHouse"
 ]
