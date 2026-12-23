@@ -181,5 +181,6 @@
   "vLLM vs Ollama",
   "ArangoDB vs Amazon Neptune",
   "Kafka Streams vs Apache Flink",
-  "Cap'n Proto vs FlatBuffers"
+  "Cap'n Proto vs FlatBuffers",
+  "Pingora vs NGINX"
 ]

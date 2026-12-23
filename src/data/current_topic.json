@@ -1,92 +1,92 @@
 {
-  "topLabel": "API & SERIALIZATION PROTOCOLS",
+  "topLabel": "WEB SERVERS & REVERSE PROXIES",
   "mainTitle": {
-    "left": "Cap'n Proto",
-    "right": "FlatBuffers",
+    "left": "Pingora",
+    "right": "NGINX",
     "vs": "vs"
   },
-  "leftSub": "Zero-copy RPC",
-  "rightSub": "Game-ready schema",
-  "leftColor": "#f43f5e",
-  "rightColor": "#38bdf8",
+  "leftSub": "Rust-native, extensible",
+  "rightSub": "Battle-tested, performant",
+  "leftColor": "#f97316",
+  "rightColor": "#0284c7",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. WIRE FORMAT",
-      "leftTitle": "Pointer-based layout",
-      "rightTitle": "Offset tables",
-      "leftDesc": "Cap'n Proto encodes messages in a pointer-chasing layout where fields and lists reference locations via pointers/segments, enabling direct traversal and partial reading without building intermediate objects.",
-      "rightDesc": "FlatBuffers uses vtables and relative offsets to describe object graphs. Readers jump through the buffer using 32-bit offsets, avoiding parsing, while still supporting optional fields and schema evolution.",
-      "leftIcon": "Layers",
-      "rightIcon": "Layers",
-      "leftVisualText": "Segments",
-      "rightVisualText": "VTables"
+      "title": "1. PERFORMANCE",
+      "leftTitle": "Asynchronous Rust",
+      "rightTitle": "Event-driven C",
+      "leftDesc": "Pingora leverages Rust's async/await and zero-cost abstractions for highly efficient, concurrent I/O operations, minimizing overhead.",
+      "rightDesc": "NGINX uses a highly optimized, non-blocking, event-driven architecture built in C for efficient handling of many concurrent connections.",
+      "leftIcon": "Cpu",
+      "rightIcon": "Cpu",
+      "leftVisualText": "Async Rust",
+      "rightVisualText": "Event Loop"
     },
     {
-      "title": "2. DESERIALIZATION MODEL",
-      "leftTitle": "True zero-copy reads",
-      "rightTitle": "Mostly zero-copy reads",
-      "leftDesc": "Cap'n Proto provides accessor APIs that read primitives and follow pointers directly from the byte buffer. For many message shapes, the reader never allocates or copies—only dereferences and bounds-checks.",
-      "rightDesc": "FlatBuffers lets you access scalars and vectors in-place via generated accessors. Some paths (e.g., strings/vectors materialization in higher-level languages) may copy, but core traversal is offset-based.",
+      "title": "2. EXTENSIBILITY",
+      "leftTitle": "Rust Modules",
+      "rightTitle": "C Modules",
+      "leftDesc": "Pingora's plugin system allows writing extensions in Rust, offering modern language features and strong safety guarantees for custom logic.",
+      "rightDesc": "NGINX supports custom modules written in C, providing deep integration but requiring careful memory management and C expertise.",
+      "leftIcon": "Box",
+      "rightIcon": "Box",
+      "leftVisualText": "Rust Plugins",
+      "rightVisualText": "C Modules"
+    },
+    {
+      "title": "3. MEMORY SAFETY",
+      "leftTitle": "Rust Guarantees",
+      "rightTitle": "Manual Management",
+      "leftDesc": "Pingora benefits from Rust's compiler-enforced memory safety, preventing common bugs like null pointer dereferences and buffer overflows.",
+      "rightDesc": "NGINX relies on C's manual memory management, which is performant but prone to memory leaks and segmentation faults.",
+      "leftIcon": "Shield",
+      "rightIcon": "Lock",
+      "leftVisualText": "Safe Memory",
+      "rightVisualText": "Manual Memory"
+    },
+    {
+      "title": "4. CONFIGURATION",
+      "leftTitle": "Programmatic/DSL",
+      "rightTitle": "Declarative DSL",
+      "leftDesc": "Pingora configuration can be written directly in Rust code, offering programmatic control and dynamic updates without external files.",
+      "rightDesc": "NGINX uses a declarative configuration file format, which is human-readable and widely understood but requires reloads for changes.",
       "leftIcon": "Code",
-      "rightIcon": "Code",
-      "leftVisualText": "No copies",
-      "rightVisualText": "In-buffer"
+      "rightIcon": "Terminal",
+      "leftVisualText": "Code Config",
+      "rightVisualText": "File Config"
     },
     {
-      "title": "3. SCHEMA EVOLUTION",
-      "leftTitle": "Capability-compatible",
-      "rightTitle": "Optional field rules",
-      "leftDesc": "Cap'n Proto’s schema changes are guided by field placement and grouping semantics. Unknown fields can often be skipped while preserving alignment and traversal, with clear contracts for adding/removing fields.",
-      "rightDesc": "FlatBuffers supports schema evolution through vtable entries and optional fields. Adding fields typically keeps backward compatibility because older readers ignore missing vtable slots via generated accessors.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Workflow",
-      "leftVisualText": "Evolve safely",
-      "rightVisualText": "Ignore fields"
-    },
-    {
-      "title": "4. BUILD TIME & CODEGEN",
-      "leftTitle": "Language-specific generators",
-      "rightTitle": "Schema compiler",
-      "leftDesc": "Cap'n Proto’s compiler generates language bindings plus runtime helpers. Message access is strongly typed, and the runtime handles segment/pointer plumbing efficiently across supported languages.",
-      "rightDesc": "FlatBuffers compiles .fbs schemas into language-specific code with accessors and builders. Builders require explicit construction order but produce compact buffers with minimal runtime overhead.",
+      "title": "5. DEVELOPMENT ECOSYSTEM",
+      "leftTitle": "Modern Rust",
+      "rightTitle": "Mature C",
+      "leftDesc": "Pingora taps into the rapidly growing Rust ecosystem, benefiting from Cargo, strong community support, and modern tooling.",
+      "rightDesc": "NGINX leverages decades of C development, with a vast installed base and extensive third-party module availability.",
       "leftIcon": "GitBranch",
-      "rightIcon": "GitBranch",
-      "leftVisualText": "Codegen",
-      "rightVisualText": "Compiler"
-    },
-    {
-      "title": "5. MESSAGE BUILDING",
-      "leftTitle": "Backpatched allocation",
-      "rightTitle": "Reverse construction",
-      "leftDesc": "Cap'n Proto builders allocate and pack data into segments, using references and backpatching so nested structures can be constructed without fully knowing final sizes up front, improving flexibility for streaming-ish assembly.",
-      "rightDesc": "FlatBuffers builders typically construct objects in reverse (bottom-up). You serialize leaf nodes first, then add parents using offsets; this enables a single pass to produce a valid contiguous buffer.",
-      "leftIcon": "HardDrive",
-      "rightIcon": "HardDrive",
-      "leftVisualText": "Backpatch",
-      "rightVisualText": "Reverse build"
-    },
-    {
-      "title": "6. PERFORMANCE PROFILE",
-      "leftTitle": "Low-latency RPC friendly",
-      "rightTitle": "Predictable layout",
-      "leftDesc": "Cap'n Proto is designed for RPC-style usage: its layout supports efficient slicing across segments and direct accessor traversal, reducing CPU overhead in high-frequency request/response paths.",
-      "rightDesc": "FlatBuffers emphasizes constant-time offset lookups and compact vtables, yielding predictable access costs. It’s widely used where throughput and cache locality matter, especially in asset/game pipelines.",
-      "leftIcon": "Activity",
-      "rightIcon": "Activity",
-      "leftVisualText": "Fast access",
-      "rightVisualText": "Cache-friendly"
-    },
-    {
-      "title": "7. ECOSYSTEM & TRANSPORT",
-      "leftTitle": "Cap'n Proto RPC",
-      "rightTitle": "Library-first",
-      "leftDesc": "Cap'n Proto ships with an RPC framework conceptually integrated with the serialization format, supporting message framing, pipelining patterns, and capability-style services on top of the wire format.",
-      "rightDesc": "FlatBuffers is primarily a serialization format and codegen library; transport (HTTP/gRPC-like framing, websockets, custom TCP) is up to you, while many teams pair it with their own RPC layer.",
-      "leftIcon": "Globe",
       "rightIcon": "Globe",
-      "leftVisualText": "RPC-ready",
-      "rightVisualText": "DIY transport"
+      "leftVisualText": "Rust Ecosystem",
+      "rightVisualText": "C Ecosystem"
+    },
+    {
+      "title": "6. HTTP/3 SUPPORT",
+      "leftTitle": "Native QUIC",
+      "rightTitle": "Module-based",
+      "leftDesc": "Pingora has built-in, first-class support for HTTP/3 and QUIC protocols, designed from the ground up for modern web traffic.",
+      "rightDesc": "NGINX's HTTP/3 support is typically provided via third-party modules (like `nginx-quic`) and requires more complex setup.",
+      "leftIcon": "Network",
+      "rightIcon": "Cloud",
+      "leftVisualText": "Built-in HTTP/3",
+      "rightVisualText": "Module HTTP/3"
+    },
+    {
+      "title": "7. COMMUNITY & ADOPTION",
+      "leftTitle": "Emerging",
+      "rightTitle": "Widespread",
+      "leftDesc": "Pingora is newer, gaining traction within specific communities, particularly those valuing Rust's safety and performance benefits.",
+      "rightDesc": "NGINX has immense global adoption, extensive documentation, a massive community, and is a de facto standard in many environments.",
+      "leftIcon": "Activity",
+      "rightIcon": "FastForward",
+      "leftVisualText": "Growing",
+      "rightVisualText": "Dominant"
     }
   ]
 }
