@@ -182,5 +182,6 @@
   "ArangoDB vs Amazon Neptune",
   "Kafka Streams vs Apache Flink",
   "Cap'n Proto vs FlatBuffers",
-  "Pingora vs NGINX"
+  "Pingora vs NGINX",
+  "RxDB vs Yjs"
 ]
