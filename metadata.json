@@ -1,8 +1,8 @@
 {
-  "title": "Apache Doris vs ClickHouse: Which One Actually Scales? ⚡",
-  "fb_caption": "Apache Doris vs ClickHouse: Which Architecture Actually Scales in Production? ⚡\n\n*   **Throughput:** Doris often excels in high-concurrency ingestion and complex queries, while ClickHouse is known for blazing-fast analytical queries on large datasets.\n*   **Latency:** ClickHouse typically offers lower query latency for single-node or smaller clusters, whereas Doris is optimized for distributed performance and lower latency under heavy load.\n*   **Consistency:** Doris provides stronger consistency guarantees (e.g., ACID compliance for certain operations), while ClickHouse prioritizes availability and performance, sometimes with eventual consistency.\n*   **Failure Modes:** Both are resilient, but Doris's architecture can offer more granular fault tolerance and easier recovery in large-scale distributed deployments.\n*   **Operational Overhead:** ClickHouse can be simpler to set up for pure analytics, but Doris's integrated features might reduce complexity for unified analytics and real-time scenarios.\n\n**Recommendation:** For production environments demanding high concurrency, reliable ingestion, and strong consistency alongside analytical performance, Apache Doris often presents a more robust and scalable solution. ClickHouse shines when raw query speed on historical data is the absolute priority.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "Apache Doris vs ClickHouse: Which distributed OLAP database architecture truly scales in production? 🤔 Dive into throughput, latency, consistency, and operational overhead. Get the full breakdown and decide for your stack! 👇\n\nVisit https://kreggscode.com for more system design insights!",
-  "yt_description": "Apache Doris vs ClickHouse: Which OLAP architecture scales best in production? We break down the core differences in throughput, latency, consistency, and operational overhead to help you choose.\n\nHigh-intent search hook: Apache Doris vs ClickHouse: Which Architecture Actually Scales in Production? ⚡\n\nKey comparison points:\n- Throughput: Ingestion & Query Performance\n- Latency: Real-time vs. Batch Analytics\n- Consistency Models: ACID vs. Eventual\n- Scalability & Fault Tolerance\n- Operational Complexity\n\nDiscover the optimal solution for your distributed database needs!\n\n#Shorts #SystemDesign #Database #OLAP #ApacheDoris #ClickHouse\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
+  "title": "Ansible vs AWS CDK: Which One Actually Scales? ⚡",
+  "fb_caption": "Ansible vs AWS CDK: Which Architecture Actually Scales in Production? ⚡\n\n- Throughput: CDK generally offers higher throughput for provisioning complex AWS resources due to its direct API integration. Ansible's agent-based or SSH approach can introduce latency.\n- Latency: Ansible's execution can be slower due to SSH overhead and sequential task execution. CDK synthesizes to CloudFormation, which is optimized for AWS.\n- Consistency: Both offer IaC, but CDK enforces AWS-native resource definitions, potentially leading to higher consistency within the AWS ecosystem. Ansible's flexibility can sometimes lead to drift if not managed carefully.\n- Failure Modes: Ansible failures can be harder to debug at scale due to distributed execution. CDK failures are often tied to CloudFormation, which provides detailed error reporting.\n- Operational Overhead: Ansible requires managing inventory and SSH access. CDK abstracts much of this by leveraging AWS services.\n\nFor production environments, especially those heavily invested in AWS, AWS CDK is often the superior choice for its scalability, consistency, and tighter integration. Ansible excels in multi-cloud or hybrid environments, or for configuration management post-provisioning.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "Ansible vs. AWS CDK: Which IaC tool actually scales in production? 🤔 Dive into the key differences in throughput, latency, and operational overhead. Get the full breakdown and recommendation at https://kreggscode.com! #iac #cloudcomputing #devops #ansible #awscdk",
+  "yt_description": "Ansible vs AWS CDK: Which Architecture Actually Scales in Production? ⚡️\n\nUnpack the critical differences between Ansible and AWS CDK for Infrastructure as Code. We analyze throughput, latency, consistency, failure modes, and operational overhead to help you choose the right tool for production-grade cloud architectures.\n\nIs your infrastructure ready for massive growth? Discover which tool provides the best scalability and reliability for your AWS deployments.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\n#Ansible #AWSCDK #InfrastructureAsCode #CloudArchitecture #DevOps #SystemDesign #Scalability #ProductionReady #kreggscode #Shorts",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -10,19 +10,13 @@
     "coding",
     "technology",
     "artificial intelligence",
-    "backend architecture",
-    "apache doris",
-    "clickhouse",
-    "olap",
-    "distributed databases",
-    "database performance",
-    "data engineering"
+    "backend architecture"
   ],
   "hashtags": [
     "#kreggscode",
-    "#systemdesign",
-    "#softwareengineering",
-    "#coding",
-    "#backend"
+    "#iac",
+    "#cloudcomputing",
+    "#devops",
+    "#aws"
   ]
 }

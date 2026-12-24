@@ -1,92 +1,92 @@
 {
-  "topLabel": "DISTRIBUTED DATABASES & OLAP",
+  "topLabel": "INFRASTRUCTURE AS CODE & CLOUD",
   "mainTitle": {
-    "left": "Apache Doris",
-    "right": "ClickHouse",
+    "left": "Ansible",
+    "right": "AWS CDK",
     "vs": "vs"
   },
-  "leftSub": "Vectorized MPP OLAP",
-  "rightSub": "Columnar OLAP engine",
-  "leftColor": "#10b981",
-  "rightColor": "#a855f7",
+  "leftSub": "Agentless automation",
+  "rightSub": "Cloud-native IaC",
+  "leftColor": "#f43f5e",
+  "rightColor": "#38bdf8",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. STORAGE & TABLE MODEL",
-      "leftTitle": "Modelled for MPP",
-      "rightTitle": "MergeTree family",
-      "leftDesc": "Apache Doris uses an MPP-oriented storage engine with tablets distributed across backends, plus columnar segments optimized for scan and aggregation. It supports frequent schema evolution patterns while keeping compaction and statistics tightly integrated.",
-      "rightDesc": "ClickHouse is built around a family of MergeTree table engines that store data in immutable parts and compact them during background merges. Columns are compressed and ordered by primary/sorting keys for fast range pruning and efficient aggregation.",
-      "leftIcon": "Database",
-      "rightIcon": "Database",
-      "leftVisualText": "Tablets & Segments",
-      "rightVisualText": "Parts & Merges"
-    },
-    {
-      "title": "2. QUERY EXECUTION PLANNING",
-      "leftTitle": "Cost-based distributed",
-      "rightTitle": "Volcano-style pipelines",
-      "leftDesc": "Doris leverages a distributed, cost-based optimizer that decomposes queries into fragments, pushing predicates and partial aggregations early. The execution graph schedules work across backends and coordinates exchange operators for joins and group-bys.",
-      "rightDesc": "ClickHouse builds pipelines using vectorized execution where operators process blocks of rows through multiple stages. Distributed queries rely on sharding, mergeable aggregation, and exchange steps to combine partial results with minimal data movement.",
+      "title": "1. PRIMARY MODEL",
+      "leftTitle": "Idempotent tasks",
+      "rightTitle": "Imperative constructs",
+      "leftDesc": "Ansible describes desired end state using YAML playbooks of tasks. Under the hood, modules run over SSH/WinRM, gather facts, and rely on idempotency checks to converge without you writing diff engines.",
+      "rightDesc": "AWS CDK lets you define cloud resources as code using real programming languages. Synthesizing a construct tree generates AWS CloudFormation templates, shifting “diff and deployment” responsibilities to CloudFormation change sets.",
       "leftIcon": "Workflow",
-      "rightIcon": "Workflow",
-      "leftVisualText": "Fragmented Plan",
-      "rightVisualText": "Vector Pipelines"
+      "rightIcon": "Code",
+      "leftVisualText": "Playbooks",
+      "rightVisualText": "Constructs"
     },
     {
-      "title": "3. AGGREGATION STRATEGIES",
-      "leftTitle": "Stateful partials",
-      "rightTitle": "Two-phase merges",
-      "leftDesc": "Doris focuses on pre-aggregation and mergeable partial states. For GROUP BY, it can perform partial aggregation on each shard/tablet, then merge states centrally or hierarchically, reducing shuffled rows and improving memory locality during aggregation.",
-      "rightDesc": "ClickHouse commonly uses a two-phase approach: local aggregation on each shard/part, followed by merging aggregates on the coordinator. Specialized aggregate functions and combinators reduce intermediate cardinality and support large-scale GROUP BY efficiently.",
-      "leftIcon": "Activity",
-      "rightIcon": "Activity",
-      "leftVisualText": "Partial Merge",
-      "rightVisualText": "Final Merge"
-    },
-    {
-      "title": "4. JOIN PERFORMANCE MECHANICS",
-      "leftTitle": "Hash join with control",
-      "rightTitle": "Join algorithms mix",
-      "leftDesc": "Doris employs join operators that can select between strategies based on estimated sizes, with hash join variants and broadcast-like behaviors for small tables. It attempts to push down filters and limit build-side memory via planner decisions and runtime stats.",
-      "rightDesc": "ClickHouse provides multiple join implementations (including hash joins) with optimizations like join table engines, join cache behavior, and selective loading. It benefits from sorted/partitioned data to enable more efficient join conditions and reduced scanning.",
-      "leftIcon": "Zap",
-      "rightIcon": "Zap",
-      "leftVisualText": "Smart Hash",
-      "rightVisualText": "Join Cache"
-    },
-    {
-      "title": "5. INGESTION & DATA MUTATIONS",
-      "leftTitle": "Streaming-friendly",
-      "rightTitle": "Batch + merges",
-      "leftDesc": "Doris is designed to ingest frequently with parallel load paths and background compaction, aiming for near-real-time analytics. It supports upserts via specific table capabilities, using mechanisms that track versions and propagate changes into storage efficiently.",
-      "rightDesc": "ClickHouse traditionally favors high-throughput batch ingestion with background merges to consolidate parts. Mutations (UPDATE/DELETE) are handled by creating new parts via mutation queues, later merging them into the main dataset—often best for append-heavy workloads.",
-      "leftIcon": "FastForward",
-      "rightIcon": "FastForward",
-      "leftVisualText": "Upsert Paths",
-      "rightVisualText": "Mutation Queue"
-    },
-    {
-      "title": "6. DISTRIBUTED SYSTEM COORDINATION",
-      "leftTitle": "Meta-driven routing",
-      "rightTitle": "Shard orchestration",
-      "leftDesc": "Doris coordinates distributed execution using its metadata and placement rules for tablets. The system routes fragments to the right backends, handles exchange of intermediate results, and maintains consistency across backends with transactional-like semantics at commit boundaries.",
-      "rightDesc": "ClickHouse uses shard/replica topology and table-level settings to coordinate distributed queries. The coordinator dispatches sub-queries to shards, each working on local parts, then merges results. Replication and deduplication depend on engine configuration.",
-      "leftIcon": "Cloud",
+      "title": "2. EXECUTION TARGETS",
+      "leftTitle": "Remote hosts",
+      "rightTitle": "AWS stacks",
+      "leftDesc": "Ansible primarily targets machines you manage: servers, VMs, or instances. It connects to hosts, runs module logic remotely, and can orchestrate rolling changes with inventory, connection variables, and per-host conditionals.",
+      "rightDesc": "AWS CDK targets AWS services by producing CloudFormation stacks. You typically don’t “run” against instances; instead you deploy templates that create and update AWS resources in-place with service-native semantics.",
+      "leftIcon": "Server",
       "rightIcon": "Cloud",
-      "leftVisualText": "Tablet Routing",
-      "rightVisualText": "Shard Dispatch"
+      "leftVisualText": "Inventory",
+      "rightVisualText": "Stacks"
     },
     {
-      "title": "7. ECOSYSTEM & OPERABILITY",
-      "leftTitle": "SQL + connectors",
-      "rightTitle": "Observability depth",
-      "leftDesc": "Doris commonly integrates with popular ETL/BI pipelines through SQL interfaces and connectors, and exposes operational hooks for load, compaction, and query monitoring. Its runtime focuses on predictable MPP scheduling under concurrency and heavy aggregation.",
-      "rightDesc": "ClickHouse has a mature ecosystem around SQL drivers, ingestion tools, and BI integrations. It provides rich system tables for monitoring parts, merges, locks, and query progress, enabling engineers to tune keys, compression, and resource limits precisely.",
-      "leftIcon": "Shield",
+      "title": "3. STATE DIFFING",
+      "leftTitle": "Module-driven checks",
+      "rightTitle": "CloudFormation diff",
+      "leftDesc": "Ansible doesn’t compute a global infrastructure plan from a state file. Each module implements idempotency behavior and returns changed/unchanged results, so convergence emerges from repeated executions over the same playbook.",
+      "rightDesc": "AWS CDK itself doesn’t “apply” resources directly; it synthesizes CloudFormation. CloudFormation compares the last deployed template to the new one, producing a change set and enforcing dependency ordering and rollback rules.",
+      "leftIcon": "Activity",
+      "rightIcon": "Layers",
+      "leftVisualText": "Converge",
+      "rightVisualText": "Change sets"
+    },
+    {
+      "title": "4. DEPLOYMENT WORKFLOW",
+      "leftTitle": "Push changes",
+      "rightTitle": "Provision via deploy",
+      "leftDesc": "Ansible commonly uses push-based operations from the control machine, with orchestration features like serial, handlers, and retries. You can control sequencing and pause points at the task level for safe migrations.",
+      "rightDesc": "CDK’s workflow is synth then deploy. The deployment packages synthesized templates and invokes CloudFormation operations, which manage resource creation/update and can block on stack events until stabilization.",
+      "leftIcon": "FastForward",
+      "rightIcon": "Rocket",
+      "leftVisualText": "Runbook",
+      "rightVisualText": "CI/CD"
+    },
+    {
+      "title": "5. COMMON USE SCOPE",
+      "leftTitle": "Config + ops",
+      "rightTitle": "Infrastructure provisioning",
+      "leftDesc": "Ansible excels at configuration management and operational tasks: package install, service config, file templating, and automation across heterogeneous systems using community modules and custom roles.",
+      "rightDesc": "AWS CDK is optimized for building AWS infrastructure: networking, IAM, compute, databases, and eventing. Its strength is expressing architectures in code while mapping to AWS constructs and CloudFormation resources.",
+      "leftIcon": "Box",
       "rightIcon": "Shield",
-      "leftVisualText": "MPP Ops",
-      "rightVisualText": "System Tables"
+      "leftVisualText": "Roles",
+      "rightVisualText": "Architectures"
+    },
+    {
+      "title": "6. DRY & REUSABILITY",
+      "leftTitle": "Roles and includes",
+      "rightTitle": "Abstractions in code",
+      "leftDesc": "Ansible achieves reuse through roles, task includes, variables, templates, and conditionals. You can parametrize behavior per environment with inventory groups and vault-managed secrets, keeping playbooks composable.",
+      "rightDesc": "CDK enables reuse through native programming abstractions: functions, classes, generics, and composition of constructs. Patterns can encapsulate defaults, validations, and cross-resource wiring, then synthesize consistently.",
+      "leftIcon": "GitBranch",
+      "rightIcon": "GitBranch",
+      "leftVisualText": "Roles",
+      "rightVisualText": "Patterns"
+    },
+    {
+      "title": "7. ECOSYSTEM & IDEATION",
+      "leftTitle": "Module marketplace",
+      "rightTitle": "AWS service coverage",
+      "leftDesc": "Ansible’s ecosystem centers on modules/plugins that encapsulate common operations across OSes and services. Many capabilities arrive as community collections, enabling rapid automation without writing low-level APIs.",
+      "rightDesc": "AWS CDK’s ecosystem centers on AWS-specific constructs and higher-level libraries that extend CloudFormation modeling. You benefit from strong alignment to AWS service feature sets, but changes ultimately follow CloudFormation’s capabilities.",
+      "leftIcon": "Globe",
+      "rightIcon": "Globe",
+      "leftVisualText": "Collections",
+      "rightVisualText": "Constructs"
     }
   ]
 }
