@@ -1,8 +1,8 @@
 {
-  "title": "Caddy vs Traefik: Which One Actually Scales? ⚡",
-  "fb_caption": "Caddy vs Traefik: Which Architecture Actually Scales in Production? ⚡\n\n- Throughput: Analyze raw request handling capabilities under load.\n- Latency: Compare response times for typical workloads.\n- Consistency: Evaluate stability and predictable performance.\n- Failure Modes: Understand how each handles outages and recovery.\n- Operational Overhead: Assess ease of setup, configuration, and maintenance.\n\nFor production environments prioritizing ease of use and automatic HTTPS, Caddy often offers a smoother entry. Traefik shines in highly dynamic Kubernetes environments where its advanced features are paramount.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "Caddy vs Traefik for production scaling? ⚡ A deep dive into throughput, latency, and operational overhead. Which reverse proxy wins? 🤔 Explore the architectures: https://kreggscode.com #SystemDesign #DevOps",
-  "yt_description": "Complete technical breakdown of Caddy vs Traefik (WEB SERVERS & REVERSE PROXIES).\n\nComparing architecture, scalability, complexity, and performance trade-offs to help you decide which tool fits your high-scale systems.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\n#Shorts #kreggscode #systemdesign #coding #softwareengineering #technology #artificialintelligence",
+  "title": "Dgraph vs ArangoDB: Which One Actually Scales? ⚡",
+  "fb_caption": "Dgraph vs ArangoDB: Which Architecture Actually Scales in Production? ⚡\n\n- Throughput: Dgraph excels with complex graph traversals, while ArangoDB offers broader multi-model performance.\n- Latency: Dgraph generally lower for deep graph queries; ArangoDB competitive for mixed workloads.\n- Consistency: Dgraph uses strong consistency (ACID); ArangoDB offers tunable consistency.\n- Failure Modes: Dgraph's distributed nature can offer resilience; ArangoDB's single-node or cluster setup impacts fault tolerance.\n- Operational Overhead: ArangoDB often considered simpler to set up initially; Dgraph requires more specialized knowledge.\n\nRecommendation: For pure graph workloads demanding extreme scale and complex traversals, Dgraph might edge out. For mixed data models and potentially simpler operations, ArangoDB is a strong contender.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "Dgraph vs. ArangoDB: Which graph database architecture truly scales in production? ⚡ Explore the debate and find out which fits your needs. Dive deeper at https://kreggscode.com",
+  "yt_description": "Dgraph vs. ArangoDB: We break down the architectural differences to see which graph database actually scales in production. Understand the trade-offs in throughput, latency, consistency, and operational overhead.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\n#Dgraph #ArangoDB #GraphDatabases #SystemDesign #DatabaseComparison #KreggsCode #Shorts",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -10,13 +10,16 @@
     "coding",
     "technology",
     "artificial intelligence",
-    "backend architecture"
+    "backend architecture",
+    "Dgraph",
+    "ArangoDB",
+    "graph databases"
   ],
   "hashtags": [
     "#kreggscode",
     "#systemdesign",
-    "#softwareengineering",
-    "#coding",
-    "#backend"
+    "#databases",
+    "#backend",
+    "#softwarearchitecture"
   ]
 }
