@@ -188,5 +188,6 @@
   "Ansible vs AWS CDK",
   "Caddy vs Traefik",
   "Dgraph vs ArangoDB",
-  "Protocol Buffers vs MessagePack"
+  "Protocol Buffers vs MessagePack",
+  "containerd vs CRI-O"
 ]
