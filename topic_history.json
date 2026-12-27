@@ -190,5 +190,6 @@
   "Dgraph vs ArangoDB",
   "Protocol Buffers vs MessagePack",
   "containerd vs CRI-O",
-  "Neo4j vs ArangoDB"
+  "Neo4j vs ArangoDB",
+  "ElectricSQL vs Yjs"
 ]

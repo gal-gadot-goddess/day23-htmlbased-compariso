@@ -1,8 +1,8 @@
 {
-  "title": "Neo4j vs ArangoDB: Which One Actually Scales? ⚡",
-  "fb_caption": "Neo4j vs ArangoDB: Which Architecture Actually Scales in Production? ⚡\n\n- Throughput: Neo4j excels in pure graph traversal; ArangoDB offers broader performance across document, key/value, and graph.\n- Latency: Both offer low latency for graph queries, with Neo4j often having a slight edge for complex traversals.\n- Consistency: Neo4j favors strong consistency; ArangoDB offers tunable consistency, balancing availability and consistency.\n- Failure Modes: Neo4j clustering can be complex; ArangoDB's architecture offers robust fault tolerance.\n- Operational Overhead: ArangoDB's multi-model approach can simplify infrastructure, while Neo4j requires specialized graph expertise.\n\nChoose ArangoDB for a scalable, multi-model production environment requiring operational flexibility. Neo4j is ideal for pure, high-performance graph workloads where specialized expertise is available.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "Neo4j vs ArangoDB: Which graph DB truly scales for production? ⚡ Dive into the debate and discover the best architecture for your needs at https://kreggscode.com",
-  "yt_description": "Neo4j vs ArangoDB: Which Architecture Actually Scales in Production? ⚡ Comparing two leading graph databases for system design and backend architecture. Understand throughput, latency, consistency, failure modes, and operational overhead to make the right choice.\n\n#Shorts #GraphDatabases #SystemDesign #Neo4j #ArangoDB\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
+  "title": "ElectricSQL vs Yjs: Which One Actually Scales? ⚡",
+  "fb_caption": "ElectricSQL vs Yjs: Which Architecture Actually Scales in Production? ⚡\n\n- Throughput: Yjs excels with high-volume CRDT operations, while ElectricSQL's approach may introduce bottlenecks with complex relational queries.\n- Latency: Yjs offers near real-time sync due to its decentralized nature. ElectricSQL's latency is influenced by its sync server and database round-trips.\n- Consistency: Yjs uses CRDTs for eventual consistency. ElectricSQL leverages a relational model with transactional guarantees, offering stronger consistency but potentially more complex conflict resolution.\n- Failure Modes: Yjs is highly resilient to network partitions. ElectricSQL's reliance on a central sync server can be a single point of failure if not architected for high availability.\n- Operational Overhead: Yjs typically has lower overhead for basic sync. ElectricSQL may require more complex infrastructure management for its sync server and database.\n\nRecommendation: For applications prioritizing real-time collaboration and extreme resilience to network issues, Yjs is a strong contender. For applications needing robust relational data integrity and stronger consistency guarantees, with a manageable sync server infrastructure, ElectricSQL is a compelling choice. Consider your specific application's tolerance for eventual vs. strong consistency and your operational capacity.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "ElectricSQL vs Yjs: Which LOCAL-FIRST architecture truly scales in production? ⚡ Debate your team! #SystemDesign #LocalFirst #DevOps\n\nExplore more: https://kreggscode.com",
+  "yt_description": "ElectricSQL vs Yjs: Which Local-First architecture actually scales in production? ⚡ Dive deep into the system design differences, throughput, latency, consistency, and failure modes of these popular client sync solutions.\n\nUnderstand the trade-offs for your next production application.\n\n#Shorts #SystemDesign #SoftwareEngineering #LocalFirst #ClientSync\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -10,13 +10,19 @@
     "coding",
     "technology",
     "artificial intelligence",
-    "backend architecture"
+    "backend architecture",
+    "ElectricSQL",
+    "Yjs",
+    "local-first",
+    "client sync",
+    "database",
+    "architecture comparison"
   ],
   "hashtags": [
     "#kreggscode",
-    "#graphdatabase",
     "#systemdesign",
-    "#neo4j",
-    "#arangodb"
+    "#softwareengineering",
+    "#coding",
+    "#backend"
   ]
 }
