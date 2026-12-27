@@ -1,92 +1,91 @@
 {
-  "topLabel": "DISTRIBUTED DATABASES & OLAP",
+  "topLabel": "MODERN WEB FRAMEWORKS",
   "mainTitle": {
-    "left": "ClickHouse",
-    "right": "Apache Pinot",
+    "left": "FastAPI",
+    "right": "Deno",
     "vs": "vs"
   },
-  "leftSub": "Columnar OLAP engine",
-  "rightSub": "Real-time analytics",
-  "leftColor": "#00d2ff",
-  "rightColor": "#ff5c00",
+  "leftSub": "Typed Python APIs",
+  "rightSub": "Secure TypeScript runtime",
+  "leftColor": "#e11d48",
+  "rightColor": "#2dd4bf",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. PRIMARY ARCHITECTURE",
-      "leftTitle": "Distributed column store",
-      "rightTitle": "Brokerless segments",
-      "leftDesc": "ClickHouse shards tables by partitioning keys and executes distributed queries by coordinating local reads. It maintains columnar parts per shard, merges them in the background, and pushes filters/projections down to minimize scanned data.",
-      "rightDesc": "Apache Pinot separates query serving (brokers) from real-time ingestion (minion servers) and offline ingestion. Each table uses immutable segment files; queries hit segments via broker fan-out, enabling fast predicate pruning and segment-level aggregation.",
-      "leftIcon": "Layers",
-      "rightIcon": "Layers",
-      "leftVisualText": "Columnar",
-      "rightVisualText": "Segments"
-    },
-    {
-      "title": "2. INGESTION MODELS",
-      "leftTitle": "Pull/insert + CDC",
-      "rightTitle": "Streaming + batch",
-      "leftDesc": "ClickHouse ingests via HTTP/native or Kafka engines, and can read from Kafka continuously while writing into MergeTree tables. Materialized views can transform data inline, and distributed tables forward inserts to shards.",
-      "rightDesc": "Pinot supports both real-time ingestion from Kafka (or other sources) and offline batch loading. Real-time ingestion uses streaming consumers that build new segments, while batch jobs generate segment sets for historical data with separate retention rules.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Workflow",
-      "leftVisualText": "Real-time",
-      "rightVisualText": "Batch+Stream"
-    },
-    {
-      "title": "3. JOIN & QUERY STRATEGY",
-      "leftTitle": "Vectorized joins",
-      "rightTitle": "Dictionary + star",
-      "leftDesc": "ClickHouse emphasizes vectorized execution and can perform distributed joins with settings that control join distribution and memory. For large joins, it often relies on right-side replication or join algorithms that reduce data motion.",
-      "rightDesc": "Pinot is optimized for OLAP over pre-modeled schemas. It uses segment dictionaries, star-tree indexes, and pre-aggregation patterns to accelerate joins-like access patterns (e.g., dimension lookups) without heavy general-purpose join execution.",
-      "leftIcon": "Code",
-      "rightIcon": "Box",
-      "leftVisualText": "Join-heavy",
-      "rightVisualText": "Star-tree"
-    },
-    {
-      "title": "4. INDEXING & DATA PRUNING",
-      "leftTitle": "Sparse primary index",
-      "rightTitle": "Star-tree indexing",
-      "leftDesc": "ClickHouse uses a primary key and partition key with per-granule min/max metadata, allowing it to skip data blocks (parts and granules). Secondary indexes and sampling can further reduce work during scans and aggregations.",
-      "rightDesc": "Pinot relies on indexing strategies such as inverted indexes for selective predicates and star-tree indexes for fast group-bys on common dimensions. Segment-level metadata enables early elimination of entire segments or row groups.",
-      "leftIcon": "Key",
-      "rightIcon": "Key",
-      "leftVisualText": "Pruning",
-      "rightVisualText": "Star-tree"
-    },
-    {
-      "title": "5. AGGREGATION PIPELINE",
-      "leftTitle": "Two-phase aggregation",
-      "rightTitle": "Segment aggregations",
-      "leftDesc": "ClickHouse performs aggregation locally on each shard using vectorized operators, then merges partial states in the coordinator. It supports advanced aggregate functions (and mergeable states) to keep network payload small.",
-      "rightDesc": "Pinot executes aggregations within each segment using precomputed structures when available (e.g., star-tree). Brokers combine partial results from segment servers, balancing CPU work with data locality to keep latency low.",
+      "title": "1. EXECUTION MODEL",
+      "leftTitle": "ASGI request loop",
+      "rightTitle": "V8 isolate runtime",
+      "leftDesc": "FastAPI runs on an ASGI stack (typically Uvicorn/Hypercorn). Each request becomes an async coroutine inside a Python event loop, with concurrency managed via async/await and non-blocking I/O primitives.",
+      "rightDesc": "Deno executes JavaScript/TypeScript on the V8 engine with a single-process event loop. Concurrency relies on promises plus async I/O, while the runtime manages permissions and standard library fetch/file/network access.",
       "leftIcon": "Activity",
-      "rightIcon": "Activity",
-      "leftVisualText": "Merge states",
-      "rightVisualText": "Partial results"
+      "rightIcon": "Flame",
+      "leftVisualText": "Async Python",
+      "rightVisualText": "V8 TypeScript"
     },
     {
-      "title": "6. CONSISTENCY & DISTRIBUTED WRITES",
-      "leftTitle": "Eventual merges",
-      "rightTitle": "Segment immutability",
-      "leftDesc": "ClickHouse distributed writes replicate inserts to shards; consistency is primarily at insert visibility time, while background merges eventually compact parts. Replicated tables coordinate via ZooKeeper/RAFT-like mechanisms to keep replicas aligned.",
-      "rightDesc": "Pinot’s ingestion creates new immutable segments, so queries observe segment availability rather than in-place mutations. Consistency is achieved by publishing completed segments to the controller; retention and rebalancing manage lifecycle across servers.",
+      "title": "2. TYPE-SAFE CONTRACTS",
+      "leftTitle": "Pydantic validation",
+      "rightTitle": "TypeScript types",
+      "leftDesc": "FastAPI uses Pydantic models to validate and parse request bodies, query params, and headers. The type hints drive schema generation and runtime validation with informative error responses and coercion rules.",
+      "rightDesc": "Deno’s TypeScript types are compiled ahead-of-time via the TypeScript type checker and enforced at development time. At runtime, Deno does not automatically validate shapes, so libraries or manual guards handle schema correctness.",
       "leftIcon": "Shield",
-      "rightIcon": "Shield",
-      "leftVisualText": "Immutable segments",
-      "rightVisualText": "Merges later"
+      "rightIcon": "Code",
+      "leftVisualText": "Runtime validation",
+      "rightVisualText": "Compile-time"
     },
     {
-      "title": "7. OPERATIONAL TUNING",
-      "leftTitle": "Table engines/parts",
-      "rightTitle": "Controller + schema",
-      "leftDesc": "ClickHouse tuning revolves around MergeTree configuration (partitioning, granularity, TTL), background merge schedules, compression codecs, and distributed settings controlling query fan-out. Operators often optimize for scan efficiency and merge throughput separately.",
-      "rightDesc": "Pinot tuning centers on schema and indexing configurations (inverted index, star-tree enablement), segment size/time units, and controller-driven rebalancing. Latency is managed by segment granularity, memory limits, and broker/router routing policies.",
-      "leftIcon": "HardDrive",
+      "title": "3. ROUTING & OPENAPI",
+      "leftTitle": "Automatic OpenAPI",
+      "rightTitle": "Framework-driven spec",
+      "leftDesc": "FastAPI reflects endpoint signatures to build an OpenAPI document automatically, including parameter metadata, request/response schemas, and dependency injection wiring. This enables instant Swagger UI and client generation.",
+      "rightDesc": "Deno provides the runtime, so OpenAPI generation depends on the HTTP framework used (e.g., Oak, Fresh). Type information may be leveraged, but spec generation is not inherently tied to the core runtime.",
+      "leftIcon": "Workflow",
+      "rightIcon": "Globe",
+      "leftVisualText": "Built-in spec",
+      "rightVisualText": "Pluggable"
+    },
+    {
+      "title": "4. DEPENDENCY INJECTION",
+      "leftTitle": "FastAPI Depends",
+      "rightTitle": "App-level composition",
+      "leftDesc": "FastAPI’s Depends supports hierarchical dependency graphs, scoping, and lifecycle management for resources like database sessions. It resolves dependencies per request, enabling clean wiring without manual boilerplate.",
+      "rightDesc": "Deno applications typically compose dependencies via explicit imports, factory functions, and middleware patterns. Lifecycle control is usually implemented by the chosen framework or custom code rather than a standardized injection primitive.",
+      "leftIcon": "Layers",
+      "rightIcon": "GitBranch",
+      "leftVisualText": "Dependency graph",
+      "rightVisualText": "Manual wiring"
+    },
+    {
+      "title": "5. CONCURRENCY BACKPRESSURE",
+      "leftTitle": "Async + await",
+      "rightDesc": "Deno supports async networking primitives and streaming I/O. Backpressure is handled via stream consumption rates and the runtime’s async scheduling, with middleware able to pipe data through transforms safely.",
+      "leftDesc": "FastAPI’s async endpoints propagate backpressure through awaitable I/O calls. When upstream clients send data, request handling pauses at awaits, preventing thread blocking and reducing contention under load.",
+      "leftIcon": "Network",
+      "rightIcon": "Box",
+      "leftVisualText": "Await backpressure",
+      "rightVisualText": "Stream control"
+    },
+    {
+      "title": "6. PERFORMANCE CHARACTERISTICS",
+      "leftTitle": "Python overhead",
+      "rightTitle": "Near-native JS JIT",
+      "leftDesc": "FastAPI performs strongly for I/O-bound workloads, but Python-level serialization/validation can add CPU overhead. Pydantic validation depth and JSON encoding strategy significantly affect throughput and tail latency.",
+      "rightDesc": "Deno benefits from V8’s JIT compilation, often improving CPU-bound request handling versus Python. Still, performance depends on library choices, serialization costs, and avoiding unnecessary copies in request/response streams.",
+      "leftIcon": "Cpu",
       "rightIcon": "HardDrive",
-      "leftVisualText": "Merge tuning",
-      "rightVisualText": "Segment sizing"
+      "leftVisualText": "I/O-bound fast",
+      "rightVisualText": "JIT throughput"
+    },
+    {
+      "title": "7. SECURITY BY DEFAULT",
+      "leftTitle": "Framework optional",
+      "rightTitle": "Permissioned runtime",
+      "leftDesc": "FastAPI relies on the Python process model and your deployment configuration. Security defaults like request size limits, CORS, and auth are typically enforced via middleware and app code rather than the framework runtime.",
+      "rightDesc": "Deno’s permission model (e.g., --allow-net, --allow-read) restricts filesystem and network access at runtime. This reduces blast radius for compromised dependencies and makes least-privilege easier to enforce consistently.",
+      "leftIcon": "Lock",
+      "rightIcon": "Shield",
+      "leftVisualText": "App-level",
+      "rightVisualText": "Runtime sandbox"
     }
   ]
 }

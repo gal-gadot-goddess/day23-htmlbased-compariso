@@ -192,5 +192,6 @@
   "containerd vs CRI-O",
   "Neo4j vs ArangoDB",
   "ElectricSQL vs Yjs",
-  "ClickHouse vs Apache Pinot"
+  "ClickHouse vs Apache Pinot",
+  "FastAPI vs Deno"
 ]
