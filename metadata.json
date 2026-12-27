@@ -1,8 +1,8 @@
 {
-  "title": "ElectricSQL vs Yjs: Which One Actually Scales? ⚡",
-  "fb_caption": "ElectricSQL vs Yjs: Which Architecture Actually Scales in Production? ⚡\n\n- Throughput: Yjs excels with high-volume CRDT operations, while ElectricSQL's approach may introduce bottlenecks with complex relational queries.\n- Latency: Yjs offers near real-time sync due to its decentralized nature. ElectricSQL's latency is influenced by its sync server and database round-trips.\n- Consistency: Yjs uses CRDTs for eventual consistency. ElectricSQL leverages a relational model with transactional guarantees, offering stronger consistency but potentially more complex conflict resolution.\n- Failure Modes: Yjs is highly resilient to network partitions. ElectricSQL's reliance on a central sync server can be a single point of failure if not architected for high availability.\n- Operational Overhead: Yjs typically has lower overhead for basic sync. ElectricSQL may require more complex infrastructure management for its sync server and database.\n\nRecommendation: For applications prioritizing real-time collaboration and extreme resilience to network issues, Yjs is a strong contender. For applications needing robust relational data integrity and stronger consistency guarantees, with a manageable sync server infrastructure, ElectricSQL is a compelling choice. Consider your specific application's tolerance for eventual vs. strong consistency and your operational capacity.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "ElectricSQL vs Yjs: Which LOCAL-FIRST architecture truly scales in production? ⚡ Debate your team! #SystemDesign #LocalFirst #DevOps\n\nExplore more: https://kreggscode.com",
-  "yt_description": "ElectricSQL vs Yjs: Which Local-First architecture actually scales in production? ⚡ Dive deep into the system design differences, throughput, latency, consistency, and failure modes of these popular client sync solutions.\n\nUnderstand the trade-offs for your next production application.\n\n#Shorts #SystemDesign #SoftwareEngineering #LocalFirst #ClientSync\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
+  "title": "ClickHouse vs Pinot: Which Scales Better? ⚡",
+  "fb_caption": "ClickHouse vs Apache Pinot: Which Architecture Actually Scales in Production? ⚡\n\n- Throughput: ClickHouse excels at high-volume ingestion and complex analytical queries, while Pinot is optimized for low-latency, real-time serving of analytical queries.\n- Latency: Pinot generally offers lower query latency for real-time dashboards and interactive analytics due to its indexing strategies.\n- Consistency: ClickHouse offers strong consistency, whereas Pinot provides eventual consistency, suitable for many real-time use cases.\n- Failure Modes: Both are distributed systems with fault tolerance, but operational complexity and recovery strategies differ.\n- Operational Overhead: ClickHouse can be more complex to manage at scale, while Pinot's architecture is often cited as more straightforward for real-time OLAP.\n\nRecommendation: For real-time, low-latency analytics and dashboards, Apache Pinot often has an edge. For raw analytical power and batch processing, ClickHouse shines. Choose based on your primary use case.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "ClickHouse vs. Apache Pinot: Which distributed OLAP database truly scales in production? Deep dive into throughput, latency, and operational overhead. Get the full breakdown at https://kreggscode.com",
+  "yt_description": "ClickHouse vs Apache Pinot: Which Architecture Actually Scales in Production? ⚡\n\nChoosing between ClickHouse and Apache Pinot for your distributed OLAP needs? This comparison breaks down key architectural differences, performance metrics, and operational considerations to help you make the right choice for production environments.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\n#Shorts #ClickHouse #ApachePinot #SystemDesign #Database #OLAP #BigData",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -10,13 +10,7 @@
     "coding",
     "technology",
     "artificial intelligence",
-    "backend architecture",
-    "ElectricSQL",
-    "Yjs",
-    "local-first",
-    "client sync",
-    "database",
-    "architecture comparison"
+    "backend architecture"
   ],
   "hashtags": [
     "#kreggscode",

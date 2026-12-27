@@ -191,5 +191,6 @@
   "Protocol Buffers vs MessagePack",
   "containerd vs CRI-O",
   "Neo4j vs ArangoDB",
-  "ElectricSQL vs Yjs"
+  "ElectricSQL vs Yjs",
+  "ClickHouse vs Apache Pinot"
 ]

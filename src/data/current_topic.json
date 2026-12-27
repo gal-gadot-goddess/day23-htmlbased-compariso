@@ -1,92 +1,92 @@
 {
-  "topLabel": "LOCAL-FIRST & CLIENT SYNC",
+  "topLabel": "DISTRIBUTED DATABASES & OLAP",
   "mainTitle": {
-    "left": "ElectricSQL",
-    "right": "Yjs",
+    "left": "ClickHouse",
+    "right": "Apache Pinot",
     "vs": "vs"
   },
-  "leftSub": "SQL-first sync",
-  "rightSub": "CRDT collaboration",
-  "leftColor": "#a855f7",
-  "rightColor": "#eab308",
+  "leftSub": "Columnar OLAP engine",
+  "rightSub": "Real-time analytics",
+  "leftColor": "#00d2ff",
+  "rightColor": "#ff5c00",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. MODEL OF TRUTH",
-      "leftTitle": "SQL state",
-      "rightTitle": "CRDT state",
-      "leftDesc": "ElectricSQL treats your client as a local database whose queries run against SQL tables. Sync propagates changes as database updates, keeping the app’s mental model firmly “relational + queryable.”",
-      "rightDesc": "Yjs uses CRDT documents where state is represented as mergeable data structures. The “truth” is the CRDT doc state, not relational tables, enabling conflict-free merging across replicas.",
-      "leftIcon": "Database",
+      "title": "1. PRIMARY ARCHITECTURE",
+      "leftTitle": "Distributed column store",
+      "rightTitle": "Brokerless segments",
+      "leftDesc": "ClickHouse shards tables by partitioning keys and executes distributed queries by coordinating local reads. It maintains columnar parts per shard, merges them in the background, and pushes filters/projections down to minimize scanned data.",
+      "rightDesc": "Apache Pinot separates query serving (brokers) from real-time ingestion (minion servers) and offline ingestion. Each table uses immutable segment files; queries hit segments via broker fan-out, enabling fast predicate pruning and segment-level aggregation.",
+      "leftIcon": "Layers",
       "rightIcon": "Layers",
-      "leftVisualText": "Queryable",
-      "rightVisualText": "Mergeable"
+      "leftVisualText": "Columnar",
+      "rightVisualText": "Segments"
     },
     {
-      "title": "2. CHANGE REPRESENTATION",
-      "leftTitle": "Row changes",
-      "rightTitle": "Updates/ops",
-      "leftDesc": "ElectricSQL captures local mutations (inserts/updates/deletes) at the database layer and ships them as sync messages that can be applied deterministically on other replicas, preserving semantics of relational constraints.",
-      "rightDesc": "Yjs represents edits as CRDT updates derived from operations on shared types (arrays, maps, text). These binary updates can be applied in any order and still converge deterministically.",
-      "leftIcon": "Activity",
-      "rightIcon": "GitBranch",
-      "leftVisualText": "Relational",
-      "rightVisualText": "CRDT Ops"
-    },
-    {
-      "title": "3. CONFLICT RESOLUTION",
-      "leftTitle": "Server rebase",
-      "rightTitle": "Automatic merge",
-      "leftDesc": "ElectricSQL relies on applying replicated database mutations through a sync protocol that effectively “reconciles” the relational state. Conflicts are handled by re-evaluating consistency under the same database semantics.",
-      "rightDesc": "Yjs resolves conflicts structurally at the CRDT level: concurrent edits produce updates that merge without requiring application-specific conflict handlers, converging to one consistent document state.",
-      "leftIcon": "Shield",
-      "rightIcon": "CheckCircle",
-      "leftVisualText": "Deterministic",
-      "rightVisualText": "Convergent"
-    },
-    {
-      "title": "4. DATA ACCESS PATTERNS",
-      "leftTitle": "Live SQL queries",
-      "rightTitle": "Doc observers",
-      "leftDesc": "ElectricSQL is designed around reactive SQL access: client code can subscribe to query results backed by local tables, so UI stays consistent as replication updates those tables.",
-      "rightDesc": "Yjs encourages observing CRDT types and deriving application state from the document. Developers typically build view models by reacting to changes emitted from the Yjs doc and types.",
+      "title": "2. INGESTION MODELS",
+      "leftTitle": "Pull/insert + CDC",
+      "rightTitle": "Streaming + batch",
+      "leftDesc": "ClickHouse ingests via HTTP/native or Kafka engines, and can read from Kafka continuously while writing into MergeTree tables. Materialized views can transform data inline, and distributed tables forward inserts to shards.",
+      "rightDesc": "Pinot supports both real-time ingestion from Kafka (or other sources) and offline batch loading. Real-time ingestion uses streaming consumers that build new segments, while batch jobs generate segment sets for historical data with separate retention rules.",
       "leftIcon": "Workflow",
-      "rightIcon": "Terminal",
-      "leftVisualText": "Query-driven",
-      "rightVisualText": "Observer-driven"
+      "rightIcon": "Workflow",
+      "leftVisualText": "Real-time",
+      "rightVisualText": "Batch+Stream"
     },
     {
-      "title": "5. SYNC TRANSPORTS & TOPOLOGY",
-      "leftTitle": "Sync engine",
-      "rightTitle": "Providers",
-      "leftDesc": "ElectricSQL uses a client/server synchronization engine with hooks for routing updates through your backend. It’s oriented toward database replication semantics, not just peer-to-peer document sharing.",
-      "rightDesc": "Yjs sync depends on transport “providers” (e.g., WebSocket, WebRTC, custom signaling). The CRDT updates are broadcast/relayed until peers receive and apply them.",
-      "leftIcon": "Network",
-      "rightIcon": "Globe",
-      "leftVisualText": "Backend-leaning",
-      "rightVisualText": "Peer-ready"
-    },
-    {
-      "title": "6. PERFORMANCE CHARACTERISTICS",
-      "leftTitle": "Index-friendly diffs",
-      "rightTitle": "Update compaction",
-      "leftDesc": "Because ElectricSQL updates concrete SQL rows, downstream work like indexing, joins, and query plans can be efficient. Replication can be constrained to relevant rows and predicates by query subscriptions.",
-      "rightDesc": "Yjs updates are incremental but can accumulate; it supports state vectors and update encoding/merging strategies. For large docs, developers rely on periodic compaction and efficient encoding.",
-      "leftIcon": "FastForward",
-      "rightIcon": "HardDrive",
-      "leftVisualText": "SQL-optimized",
-      "rightVisualText": "CRDT-encoded"
-    },
-    {
-      "title": "7. INTEGRATION SURFACE",
-      "leftTitle": "Database integration",
-      "rightTitle": "App-level data model",
-      "leftDesc": "ElectricSQL integrates as a database-centric layer, letting teams reuse existing SQL schema, migrations, and query logic. Replication concerns live in the sync layer while the app remains SQL-native.",
-      "rightDesc": "Yjs integrates via shared Yjs types and document lifecycle. You model your domain into CRDT structures, then translate between the Yjs doc and your app’s domain objects.",
+      "title": "3. JOIN & QUERY STRATEGY",
+      "leftTitle": "Vectorized joins",
+      "rightTitle": "Dictionary + star",
+      "leftDesc": "ClickHouse emphasizes vectorized execution and can perform distributed joins with settings that control join distribution and memory. For large joins, it often relies on right-side replication or join algorithms that reduce data motion.",
+      "rightDesc": "Pinot is optimized for OLAP over pre-modeled schemas. It uses segment dictionaries, star-tree indexes, and pre-aggregation patterns to accelerate joins-like access patterns (e.g., dimension lookups) without heavy general-purpose join execution.",
       "leftIcon": "Code",
       "rightIcon": "Box",
-      "leftVisualText": "SQL schema",
-      "rightVisualText": "Doc types"
+      "leftVisualText": "Join-heavy",
+      "rightVisualText": "Star-tree"
+    },
+    {
+      "title": "4. INDEXING & DATA PRUNING",
+      "leftTitle": "Sparse primary index",
+      "rightTitle": "Star-tree indexing",
+      "leftDesc": "ClickHouse uses a primary key and partition key with per-granule min/max metadata, allowing it to skip data blocks (parts and granules). Secondary indexes and sampling can further reduce work during scans and aggregations.",
+      "rightDesc": "Pinot relies on indexing strategies such as inverted indexes for selective predicates and star-tree indexes for fast group-bys on common dimensions. Segment-level metadata enables early elimination of entire segments or row groups.",
+      "leftIcon": "Key",
+      "rightIcon": "Key",
+      "leftVisualText": "Pruning",
+      "rightVisualText": "Star-tree"
+    },
+    {
+      "title": "5. AGGREGATION PIPELINE",
+      "leftTitle": "Two-phase aggregation",
+      "rightTitle": "Segment aggregations",
+      "leftDesc": "ClickHouse performs aggregation locally on each shard using vectorized operators, then merges partial states in the coordinator. It supports advanced aggregate functions (and mergeable states) to keep network payload small.",
+      "rightDesc": "Pinot executes aggregations within each segment using precomputed structures when available (e.g., star-tree). Brokers combine partial results from segment servers, balancing CPU work with data locality to keep latency low.",
+      "leftIcon": "Activity",
+      "rightIcon": "Activity",
+      "leftVisualText": "Merge states",
+      "rightVisualText": "Partial results"
+    },
+    {
+      "title": "6. CONSISTENCY & DISTRIBUTED WRITES",
+      "leftTitle": "Eventual merges",
+      "rightTitle": "Segment immutability",
+      "leftDesc": "ClickHouse distributed writes replicate inserts to shards; consistency is primarily at insert visibility time, while background merges eventually compact parts. Replicated tables coordinate via ZooKeeper/RAFT-like mechanisms to keep replicas aligned.",
+      "rightDesc": "Pinot’s ingestion creates new immutable segments, so queries observe segment availability rather than in-place mutations. Consistency is achieved by publishing completed segments to the controller; retention and rebalancing manage lifecycle across servers.",
+      "leftIcon": "Shield",
+      "rightIcon": "Shield",
+      "leftVisualText": "Immutable segments",
+      "rightVisualText": "Merges later"
+    },
+    {
+      "title": "7. OPERATIONAL TUNING",
+      "leftTitle": "Table engines/parts",
+      "rightTitle": "Controller + schema",
+      "leftDesc": "ClickHouse tuning revolves around MergeTree configuration (partitioning, granularity, TTL), background merge schedules, compression codecs, and distributed settings controlling query fan-out. Operators often optimize for scan efficiency and merge throughput separately.",
+      "rightDesc": "Pinot tuning centers on schema and indexing configurations (inverted index, star-tree enablement), segment size/time units, and controller-driven rebalancing. Latency is managed by segment granularity, memory limits, and broker/router routing policies.",
+      "leftIcon": "HardDrive",
+      "rightIcon": "HardDrive",
+      "leftVisualText": "Merge tuning",
+      "rightVisualText": "Segment sizing"
     }
   ]
 }
