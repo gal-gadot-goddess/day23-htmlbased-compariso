@@ -1,91 +1,85 @@
 {
-  "topLabel": "MODERN WEB FRAMEWORKS",
+  "topLabel": "AI & LLM INFERENCE ENGINES",
   "mainTitle": {
-    "left": "FastAPI",
-    "right": "Deno",
+    "left": "TensorRT-LLM",
+    "right": "Text Generation Inference (TGI)",
     "vs": "vs"
   },
-  "leftSub": "Typed Python APIs",
-  "rightSub": "Secure TypeScript runtime",
-  "leftColor": "#e11d48",
-  "rightColor": "#2dd4bf",
+  "leftSub": "GPU graph optimization",
+  "rightSub": "Hugging Face serving",
+  "leftColor": "#3b82f6",
+  "rightColor": "#f97316",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. EXECUTION MODEL",
-      "leftTitle": "ASGI request loop",
-      "rightTitle": "V8 isolate runtime",
-      "leftDesc": "FastAPI runs on an ASGI stack (typically Uvicorn/Hypercorn). Each request becomes an async coroutine inside a Python event loop, with concurrency managed via async/await and non-blocking I/O primitives.",
-      "rightDesc": "Deno executes JavaScript/TypeScript on the V8 engine with a single-process event loop. Concurrency relies on promises plus async I/O, while the runtime manages permissions and standard library fetch/file/network access.",
-      "leftIcon": "Activity",
-      "rightIcon": "Flame",
-      "leftVisualText": "Async Python",
-      "rightVisualText": "V8 TypeScript"
-    },
-    {
-      "title": "2. TYPE-SAFE CONTRACTS",
-      "leftTitle": "Pydantic validation",
-      "rightTitle": "TypeScript types",
-      "leftDesc": "FastAPI uses Pydantic models to validate and parse request bodies, query params, and headers. The type hints drive schema generation and runtime validation with informative error responses and coercion rules.",
-      "rightDesc": "Deno’s TypeScript types are compiled ahead-of-time via the TypeScript type checker and enforced at development time. At runtime, Deno does not automatically validate shapes, so libraries or manual guards handle schema correctness.",
-      "leftIcon": "Shield",
-      "rightIcon": "Code",
-      "leftVisualText": "Runtime validation",
-      "rightVisualText": "Compile-time"
-    },
-    {
-      "title": "3. ROUTING & OPENAPI",
-      "leftTitle": "Automatic OpenAPI",
-      "rightTitle": "Framework-driven spec",
-      "leftDesc": "FastAPI reflects endpoint signatures to build an OpenAPI document automatically, including parameter metadata, request/response schemas, and dependency injection wiring. This enables instant Swagger UI and client generation.",
-      "rightDesc": "Deno provides the runtime, so OpenAPI generation depends on the HTTP framework used (e.g., Oak, Fresh). Type information may be leveraged, but spec generation is not inherently tied to the core runtime.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Globe",
-      "leftVisualText": "Built-in spec",
-      "rightVisualText": "Pluggable"
-    },
-    {
-      "title": "4. DEPENDENCY INJECTION",
-      "leftTitle": "FastAPI Depends",
-      "rightTitle": "App-level composition",
-      "leftDesc": "FastAPI’s Depends supports hierarchical dependency graphs, scoping, and lifecycle management for resources like database sessions. It resolves dependencies per request, enabling clean wiring without manual boilerplate.",
-      "rightDesc": "Deno applications typically compose dependencies via explicit imports, factory functions, and middleware patterns. Lifecycle control is usually implemented by the chosen framework or custom code rather than a standardized injection primitive.",
-      "leftIcon": "Layers",
-      "rightIcon": "GitBranch",
-      "leftVisualText": "Dependency graph",
-      "rightVisualText": "Manual wiring"
-    },
-    {
-      "title": "5. CONCURRENCY BACKPRESSURE",
-      "leftTitle": "Async + await",
-      "rightDesc": "Deno supports async networking primitives and streaming I/O. Backpressure is handled via stream consumption rates and the runtime’s async scheduling, with middleware able to pipe data through transforms safely.",
-      "leftDesc": "FastAPI’s async endpoints propagate backpressure through awaitable I/O calls. When upstream clients send data, request handling pauses at awaits, preventing thread blocking and reducing contention under load.",
-      "leftIcon": "Network",
-      "rightIcon": "Box",
-      "leftVisualText": "Await backpressure",
-      "rightVisualText": "Stream control"
-    },
-    {
-      "title": "6. PERFORMANCE CHARACTERISTICS",
-      "leftTitle": "Python overhead",
-      "rightTitle": "Near-native JS JIT",
-      "leftDesc": "FastAPI performs strongly for I/O-bound workloads, but Python-level serialization/validation can add CPU overhead. Pydantic validation depth and JSON encoding strategy significantly affect throughput and tail latency.",
-      "rightDesc": "Deno benefits from V8’s JIT compilation, often improving CPU-bound request handling versus Python. Still, performance depends on library choices, serialization costs, and avoiding unnecessary copies in request/response streams.",
+      "title": "1. COMPUTE PIPELINE",
+      "leftTitle": "TensorRT engines",
+      "rightTitle": "PyTorch kernels",
+      "leftDesc": "TensorRT-LLM compiles model components into highly optimized GPU execution graphs (often including fused GEMMs, attention kernels, and quantization-aware paths) for reduced kernel launches and better scheduling on NVIDIA GPUs.",
+      "rightDesc": "TGI runs inference primarily via optimized PyTorch/Transformers stack components and custom CUDA kernels, coordinating decoding across batches; performance depends on runtime batching, kernel implementations, and GPU memory management choices.",
       "leftIcon": "Cpu",
-      "rightIcon": "HardDrive",
-      "leftVisualText": "I/O-bound fast",
-      "rightVisualText": "JIT throughput"
+      "rightIcon": "Code",
+      "leftVisualText": "Compiled"
     },
     {
-      "title": "7. SECURITY BY DEFAULT",
-      "leftTitle": "Framework optional",
-      "rightTitle": "Permissioned runtime",
-      "leftDesc": "FastAPI relies on the Python process model and your deployment configuration. Security defaults like request size limits, CORS, and auth are typically enforced via middleware and app code rather than the framework runtime.",
-      "rightDesc": "Deno’s permission model (e.g., --allow-net, --allow-read) restricts filesystem and network access at runtime. This reduces blast radius for compromised dependencies and makes least-privilege easier to enforce consistently.",
-      "leftIcon": "Lock",
-      "rightIcon": "Shield",
-      "leftVisualText": "App-level",
-      "rightVisualText": "Runtime sandbox"
+      "title": "2. KERNEL FUSION & PERFORMANCE",
+      "leftTitle": "Aggressive fusion",
+      "rightTitle": "Pragmatic kernels",
+      "leftDesc": "TensorRT-LLM focuses on fusing attention projections, rearranging memory layouts, and using Tensor Core-friendly paths to minimize intermediate tensors, typically improving throughput for long sequences and batch decoding on supported architectures.",
+      "rightDesc": "TGI emphasizes production serving features while relying on upstream optimized layers; kernel fusion exists where implemented, but end-to-end fusion depth varies with model architecture and upstream support in the runtime.",
+      "leftIcon": "Flame",
+      "rightIcon": "Activity",
+      "rightVisualText": "Throughput"
+    },
+    {
+      "title": "3. QUANTIZATION WORKFLOW",
+      "leftTitle": "Build-time quant",
+      "rightTitle": "Runtime quant",
+      "leftDesc": "TensorRT-LLM commonly quantizes during engine build (e.g., INT8/FP8-style flows depending on version/tooling), generating specialized kernels and scales baked into the engine for consistent performance and lower overhead at request time.",
+      "rightDesc": "TGI supports quantization modes in ways that may load quantized model weights and execute corresponding kernel paths during runtime; overhead and supported combos depend on the Transformers/quantization integration.",
+      "leftIcon": "Shield",
+      "rightIcon": "HardDrive",
+      "leftVisualText": "Precision"
+    },
+    {
+      "title": "4. BATCHING STRATEGY",
+      "leftTitle": "Paged decoding",
+      "rightTitle": "Token batching",
+      "leftDesc": "TensorRT-LLM implementations commonly use paged KV-cache and decoding-aware scheduling within the engine context, enabling higher utilization when mixing sequence lengths by reusing allocated memory blocks.",
+      "rightDesc": "TGI implements continuous batching/token-level scheduling to interleave requests efficiently; it manages KV-cache growth and truncation policies while keeping GPUs busy across varying prompt lengths and generation speeds.",
+      "leftIcon": "Layers",
+      "rightIcon": "Network",
+      "leftVisualText": "KV-cache"
+    },
+    {
+      "title": "5. SERVING ARCHITECTURE & API",
+      "leftTitle": "Engine-centric",
+      "rightTitle": "HTTP+gRPC",
+      "leftDesc": "TensorRT-LLM is typically integrated behind custom inference servers that load prebuilt engines; the engine becomes the performance core, while the serving layer handles routing, batching, and streaming responses.",
+      "rightDesc": "TGI provides a ready-to-deploy server (commonly HTTP with streaming) designed around the Hugging Face ecosystem, exposing a stable generation API, metrics hooks, and container-friendly defaults for autoscaling.",
+      "leftIcon": "Server",
+      "rightIcon": "Globe",
+      "leftVisualText": "API-ready"
+    },
+    {
+      "title": "6. MULTI-GPU & DISTRIBUTION",
+      "leftTitle": "Tensor/Pipeline parallel",
+      "rightTitle": "Shard per rank",
+      "leftDesc": "TensorRT-LLM supports multi-GPU execution by generating engines aligned with tensor/pipeline parallelism, so collective communication and partitioning are accounted for during engine build and execution planning.",
+      "rightDesc": "TGI supports tensor parallelism and multi-GPU serving by spawning workers per rank and coordinating sharded model execution; scaling characteristics depend on the Transformers parallelization setup and cache layout.",
+      "leftIcon": "Cloud",
+      "rightIcon": "GitBranch",
+      "leftVisualText": "Scales"
+    },
+    {
+      "title": "7. DEPLOYMENT & OPERATIONS",
+      "leftTitle": "Build artifacts",
+      "rightTitle": "Model weights",
+      "leftDesc": "TensorRT-LLM deployments often require an explicit build step to produce version- and hardware-specific engine artifacts, increasing CI complexity but reducing runtime variability through fixed optimized execution graphs.",
+      "rightDesc": "TGI deployments commonly focus on loading model weights and configuration at startup, with fewer offline build artifacts; tuning is done via runtime flags, environment variables, and batching/cache parameters.",
+      "leftIcon": "Workflow",
+      "rightIcon": "Terminal",
+      "leftVisualText": "Operational"
     }
   ]
 }

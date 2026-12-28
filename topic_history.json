@@ -193,5 +193,6 @@
   "Neo4j vs ArangoDB",
   "ElectricSQL vs Yjs",
   "ClickHouse vs Apache Pinot",
-  "FastAPI vs Deno"
+  "FastAPI vs Deno",
+  "TensorRT-LLM vs Text Generation Inference (TGI)"
 ]
