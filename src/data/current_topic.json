@@ -1,85 +1,92 @@
 {
-  "topLabel": "AI & LLM INFERENCE ENGINES",
+  "topLabel": "CONTAINERIZATION & MICROVMS",
   "mainTitle": {
-    "left": "TensorRT-LLM",
-    "right": "Text Generation Inference (TGI)",
+    "left": "Podman",
+    "right": "Docker",
     "vs": "vs"
   },
-  "leftSub": "GPU graph optimization",
-  "rightSub": "Hugging Face serving",
-  "leftColor": "#3b82f6",
-  "rightColor": "#f97316",
+  "leftSub": "Daemonless Container Engine",
+  "rightSub": "Industry Standard Runtime",
+  "leftColor": "#eab308",
+  "rightColor": "#6366f1",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. COMPUTE PIPELINE",
-      "leftTitle": "TensorRT engines",
-      "rightTitle": "PyTorch kernels",
-      "leftDesc": "TensorRT-LLM compiles model components into highly optimized GPU execution graphs (often including fused GEMMs, attention kernels, and quantization-aware paths) for reduced kernel launches and better scheduling on NVIDIA GPUs.",
-      "rightDesc": "TGI runs inference primarily via optimized PyTorch/Transformers stack components and custom CUDA kernels, coordinating decoding across batches; performance depends on runtime batching, kernel implementations, and GPU memory management choices.",
-      "leftIcon": "Cpu",
-      "rightIcon": "Code",
-      "leftVisualText": "Compiled"
-    },
-    {
-      "title": "2. KERNEL FUSION & PERFORMANCE",
-      "leftTitle": "Aggressive fusion",
-      "rightTitle": "Pragmatic kernels",
-      "leftDesc": "TensorRT-LLM focuses on fusing attention projections, rearranging memory layouts, and using Tensor Core-friendly paths to minimize intermediate tensors, typically improving throughput for long sequences and batch decoding on supported architectures.",
-      "rightDesc": "TGI emphasizes production serving features while relying on upstream optimized layers; kernel fusion exists where implemented, but end-to-end fusion depth varies with model architecture and upstream support in the runtime.",
-      "leftIcon": "Flame",
-      "rightIcon": "Activity",
-      "rightVisualText": "Throughput"
-    },
-    {
-      "title": "3. QUANTIZATION WORKFLOW",
-      "leftTitle": "Build-time quant",
-      "rightTitle": "Runtime quant",
-      "leftDesc": "TensorRT-LLM commonly quantizes during engine build (e.g., INT8/FP8-style flows depending on version/tooling), generating specialized kernels and scales baked into the engine for consistent performance and lower overhead at request time.",
-      "rightDesc": "TGI supports quantization modes in ways that may load quantized model weights and execute corresponding kernel paths during runtime; overhead and supported combos depend on the Transformers/quantization integration.",
-      "leftIcon": "Shield",
-      "rightIcon": "HardDrive",
-      "leftVisualText": "Precision"
-    },
-    {
-      "title": "4. BATCHING STRATEGY",
-      "leftTitle": "Paged decoding",
-      "rightTitle": "Token batching",
-      "leftDesc": "TensorRT-LLM implementations commonly use paged KV-cache and decoding-aware scheduling within the engine context, enabling higher utilization when mixing sequence lengths by reusing allocated memory blocks.",
-      "rightDesc": "TGI implements continuous batching/token-level scheduling to interleave requests efficiently; it manages KV-cache growth and truncation policies while keeping GPUs busy across varying prompt lengths and generation speeds.",
-      "leftIcon": "Layers",
-      "rightIcon": "Network",
-      "leftVisualText": "KV-cache"
-    },
-    {
-      "title": "5. SERVING ARCHITECTURE & API",
-      "leftTitle": "Engine-centric",
-      "rightTitle": "HTTP+gRPC",
-      "leftDesc": "TensorRT-LLM is typically integrated behind custom inference servers that load prebuilt engines; the engine becomes the performance core, while the serving layer handles routing, batching, and streaming responses.",
-      "rightDesc": "TGI provides a ready-to-deploy server (commonly HTTP with streaming) designed around the Hugging Face ecosystem, exposing a stable generation API, metrics hooks, and container-friendly defaults for autoscaling.",
+      "title": "1. Daemon Architecture",
+      "leftTitle": "Daemonless Design",
+      "rightTitle": "Client-Server Daemon",
+      "leftDesc": "Podman runs containers as child processes of the user's login session, eliminating the need for a central daemon and enhancing security by default.",
+      "rightDesc": "Docker utilizes a long-running daemon (dockerd) that manages images, containers, and networks, introducing a potential single point of failure and security concern.",
       "leftIcon": "Server",
-      "rightIcon": "Globe",
-      "leftVisualText": "API-ready"
+      "rightIcon": "Server",
+      "leftVisualText": "Daemonless",
+      "rightVisualText": "Daemonized"
     },
     {
-      "title": "6. MULTI-GPU & DISTRIBUTION",
-      "leftTitle": "Tensor/Pipeline parallel",
-      "rightTitle": "Shard per rank",
-      "leftDesc": "TensorRT-LLM supports multi-GPU execution by generating engines aligned with tensor/pipeline parallelism, so collective communication and partitioning are accounted for during engine build and execution planning.",
-      "rightDesc": "TGI supports tensor parallelism and multi-GPU serving by spawning workers per rank and coordinating sharded model execution; scaling characteristics depend on the Transformers parallelization setup and cache layout.",
-      "leftIcon": "Cloud",
+      "title": "2. Rootless Containers",
+      "leftTitle": "Rootless by Default",
+      "rightTitle": "Rootful by Default",
+      "leftDesc": "Podman's architecture inherently supports running containers as a non-root user, significantly reducing the attack surface and improving security in multi-user environments.",
+      "rightDesc": "Docker typically requires root privileges to run its daemon, although rootless mode exists, it's not the primary or default operational mode for most users.",
+      "leftIcon": "Shield",
+      "rightIcon": "Shield",
+      "leftVisualText": "Secure",
+      "rightVisualText": "Less Secure"
+    },
+    {
+      "title": "3. OCI Compliance",
+      "leftTitle": "Full OCI Support",
+      "rightTitle": "Full OCI Support",
+      "leftDesc": "Podman adheres strictly to Open Container Initiative (OCI) standards for image format and runtime, ensuring compatibility with other OCI-compliant tools and registries.",
+      "rightDesc": "Docker also fully supports OCI standards, allowing it to build and run images compatible with the broader container ecosystem.",
+      "leftIcon": "Box",
+      "rightIcon": "Box",
+      "leftVisualText": "Compliant",
+      "rightVisualText": "Compliant"
+    },
+    {
+      "title": "4. Pod Management",
+      "leftTitle": "Built-in Pods",
+      "rightTitle": "External Orchestration",
+      "leftDesc": "Podman directly supports managing Kubernetes-like pods, allowing multiple containers to share network and storage namespaces for co-located application components.",
+      "rightDesc": "Docker itself doesn't natively manage pods; this functionality is typically handled by orchestrators like Kubernetes or Docker Swarm.",
+      "leftIcon": "Layers",
+      "rightIcon": "Layers",
+      "leftVisualText": "Native Pods",
+      "rightVisualText": "Orchestrated"
+    },
+    {
+      "title": "5. Build Tools",
+      "leftTitle": "Buildah Integration",
+      "rightTitle": "Docker Build",
+      "leftDesc": "Podman leverages Buildah for building OCI images, offering fine-grained control over image layers and reducing the need for a daemon during builds.",
+      "rightDesc": "Docker uses its own `docker build` command, which relies on the Docker daemon to create images, providing a streamlined but daemon-dependent build process.",
+      "leftIcon": "Code",
+      "rightIcon": "Code",
+      "leftVisualText": "Buildah",
+      "rightVisualText": "Docker Build"
+    },
+    {
+      "title": "6. System Integration",
+      "leftTitle": "Systemd Integration",
+      "rightTitle": "Daemon Management",
+      "leftDesc": "Podman integrates seamlessly with systemd for managing container lifecycles as services, enabling robust system-level container deployment and management.",
+      "rightDesc": "Docker daemon is typically managed by systemd, but container management is abstracted away by the daemon itself, not directly exposed to systemd.",
+      "leftIcon": "GitBranch",
       "rightIcon": "GitBranch",
-      "leftVisualText": "Scales"
+      "leftVisualText": "Systemd",
+      "rightVisualText": "Daemon"
     },
     {
-      "title": "7. DEPLOYMENT & OPERATIONS",
-      "leftTitle": "Build artifacts",
-      "rightTitle": "Model weights",
-      "leftDesc": "TensorRT-LLM deployments often require an explicit build step to produce version- and hardware-specific engine artifacts, increasing CI complexity but reducing runtime variability through fixed optimized execution graphs.",
-      "rightDesc": "TGI deployments commonly focus on loading model weights and configuration at startup, with fewer offline build artifacts; tuning is done via runtime flags, environment variables, and batching/cache parameters.",
-      "leftIcon": "Workflow",
+      "title": "7. User Experience",
+      "leftTitle": "CLI Compatibility",
+      "rightTitle": "Widely Adopted CLI",
+      "leftDesc": "Podman's CLI commands are largely aliased to Docker commands, making the transition from Docker to Podman smooth for most users with minimal retraining.",
+      "rightDesc": "Docker's CLI is the de facto standard, familiar to a vast majority of developers, offering a well-established and intuitive command-line interface.",
+      "leftIcon": "Terminal",
       "rightIcon": "Terminal",
-      "leftVisualText": "Operational"
+      "leftVisualText": "Familiar CLI",
+      "rightVisualText": "Standard CLI"
     }
   ]
 }
