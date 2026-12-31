@@ -195,5 +195,6 @@
   "ClickHouse vs Apache Pinot",
   "FastAPI vs Deno",
   "TensorRT-LLM vs Text Generation Inference (TGI)",
-  "Podman vs Docker"
+  "Podman vs Docker",
+  "Typesense vs Algolia"
 ]

@@ -1,8 +1,8 @@
 {
-  "title": "Podman vs Docker: Architectural Trade-offs & Production Scaling ⚡",
-  "fb_caption": "Deep-Dive Architecture Breakdown: Podman vs Docker: Which Architecture Actually Scales in Production? ⚡\n\nEvery software engineering team faces architectural trade-offs when selecting their toolset for CONTAINERIZATION & MICROVMS. Today we examine the fundamental differences in deployment, performance, and scaling between these two approaches.\n\n• Scalability & Throughput: How each handles concurrent traffic and data volume under production load.\n• Operational Overhead: Maintenance, observability, fault tolerance, and cluster management.\n• Key Takeaway: Choose based on latency requirements, consistency contracts, and team ergonomics.\n\nWhich architecture do you rely on in production? Drop your perspective in the comments! 👇\n\n⚡ Looking for more software architecture breakdowns and animated visualizers?\n📸 Follow our official Instagram: https://instagram.com/kreggscode (@kreggscode)\n🌐 Explore interactive developer tools: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "Podman vs Docker: Choosing between them comes down to scalability, development velocity, and system requirements. Which one do you prefer? https://kreggscode.com | Follow @kreggscode",
-  "yt_description": "Complete technical breakdown of Podman vs Docker (CONTAINERIZATION & MICROVMS).\n\nComparing architecture, scalability, complexity, and performance trade-offs to help you decide which tool fits your high-scale systems.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\n#Shorts #kreggscode #systemdesign #coding #softwareengineering #technology #artificialintelligence",
+  "title": "Typesense vs Algolia: Which One Actually Scales? ⚡",
+  "fb_caption": "Typesense vs Algolia: Which Architecture Actually Scales in Production? ⚡\n\n* Throughput: Typesense generally offers higher throughput for read-heavy workloads with its in-memory architecture, while Algolia excels in complex query processing.\n* Latency: Both offer sub-50ms latency, but Typesense's architecture can provide more predictable low latency.\n* Consistency: Algolia offers strong consistency guarantees, whereas Typesense leans towards eventual consistency for faster indexing.\n* Failure Modes: Typesense's distributed nature can offer better fault tolerance, while Algolia's managed service abstracts away much of the infrastructure complexity.\n* Operational Overhead: Typesense requires more self-management if self-hosted, while Algolia is a fully managed SaaS.\n\nRecommendation: For predictable performance and control, especially with read-heavy use cases, Typesense is a strong contender. For ease of use and robust feature sets out-of-the-box, Algolia is excellent.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "Typesense vs Algolia: Which search architecture truly scales in production? 🤔 Dive into the trade-offs! @kreggscode\n\nExplore more system design insights: https://kreggscode.com",
+  "yt_description": "Typesense vs Algolia: Which search engine architecture actually scales in production? ⚡ We break down the critical differences in throughput, latency, consistency, failure modes, and operational overhead to help you choose the right one for your application.\n\nGain a deeper understanding of modern search technologies and make informed architectural decisions.\n\n#Shorts #SystemDesign #TechComparison\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -16,7 +16,7 @@
     "#kreggscode",
     "#systemdesign",
     "#softwareengineering",
-    "#coding",
-    "#backend"
+    "#backend",
+    "#search"
   ]
 }
