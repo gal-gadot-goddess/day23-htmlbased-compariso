@@ -1,92 +1,92 @@
 {
-  "topLabel": "SEARCH ENGINES & RETRIEVAL",
+  "topLabel": "TESTING FRAMEWORKS & AUTOMATION",
   "mainTitle": {
-    "left": "Typesense",
-    "right": "Algolia",
+    "left": "K6",
+    "right": "Locust",
     "vs": "vs"
   },
-  "leftSub": "Fast, simple full-text",
-  "rightSub": "Managed hosted search",
+  "leftSub": "Modern Load Testing",
+  "rightSub": "Python-based Load Testing",
   "leftColor": "#4f46e5",
   "rightColor": "#fbbf24",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. DEPLOYMENT MODEL",
-      "leftTitle": "Self-host or Cloud",
-      "rightTitle": "SaaS only",
-      "leftDesc": "Typesense runs as your own cluster (Docker/Kubernetes), so you control hardware, indexing pipelines, and retention policies. It still offers managed options, but the core design expects direct operational ownership.",
-      "rightDesc": "Algolia is a fully managed SaaS. You configure settings and send records, while Algolia handles scaling, indexing, and query serving infrastructure. This reduces ops, but limits low-level tuning and topology control.",
-      "leftIcon": "Cloud",
-      "rightIcon": "Globe",
-      "leftVisualText": "Own infra",
-      "rightVisualText": "Hosted"
-    },
-    {
-      "title": "2. INDEXING & UPDATE FLOW",
-      "leftTitle": "Immediate indexing",
-      "rightTitle": "Near real-time",
-      "leftDesc": "Typesense ingests documents and updates indexes quickly, exposing collection-level operations and deterministic schema. It supports batched imports and collection settings that affect tokenization, typo tolerance, and ranking.",
-      "rightDesc": "Algolia indexes records through their ingestion APIs, building multiple replicas for search. Updates propagate quickly and queries see changes with near real-time behavior, governed by Algolia’s processing and replication pipeline.",
-      "leftIcon": "Workflow",
-      "rightIcon": "Activity",
-      "leftVisualText": "Fast ingest",
-      "rightVisualText": "Replicated"
-    },
-    {
-      "title": "3. SCORING & RELEVANCE",
-      "leftTitle": "Configurable ranking",
-      "rightTitle": "Ranking rules",
-      "leftDesc": "Typesense uses a ranking system driven by searchable fields, typo tolerance, and explicit sorting/relevance controls. You can tune weights per field and rely on lexical scoring tuned for short, user-facing queries.",
-      "rightDesc": "Algolia provides configurable ranking parameters and ranking rules, including attribute weighting and custom ranking logic via “ranking” settings. It also supports advanced relevance tuning through relevance tuning workflows and dashboards.",
-      "leftIcon": "Key",
-      "rightIcon": "Tune",
-      "leftVisualText": "Field weights",
-      "rightVisualText": "Relevance rules"
-    },
-    {
-      "title": "4. TYPO-TOLERANCE MECHANICS",
-      "leftTitle": "Built-in misspellings",
-      "rightTitle": "Advanced typo handling",
-      "leftDesc": "Typesense applies typo tolerance by using fuzzy matching strategies at query time and leveraging index-time tokenization options. Settings like max typos and min prefix lengths influence candidate generation and latency.",
-      "rightDesc": "Algolia performs typo-tolerant matching using its internal ranking and search settings, balancing recall and precision. Query-time configuration determines how aggressively it expands candidates for partial or misspelled terms.",
-      "leftIcon": "CheckCircle",
-      "rightIcon": "Search",
-      "leftVisualText": "Fuzzy matches",
-      "rightVisualText": "Fuzzy ranking"
-    },
-    {
-      "title": "5. FACETS & FILTERING",
-      "leftTitle": "Filter-heavy querying",
-      "rightTitle": "Facet-first UX",
-      "leftDesc": "Typesense supports faceting and filtering with a straightforward model: define filterable and facet fields, then query using filter expressions. It builds efficient structures per collection to keep filtering fast.",
-      "rightDesc": "Algolia is strong for facet-driven experiences, with filterable attributes, hierarchical facets, and faceting features. Server-side filtering is integrated into the query pipeline so results and facets remain consistent under ranking.",
-      "leftIcon": "Layers",
-      "rightIcon": "Box",
-      "leftVisualText": "Facets",
-      "rightVisualText": "Filters"
-    },
-    {
-      "title": "6. SCHEMA CONTROL & VALIDATION",
-      "leftTitle": "Strict collection schema",
-      "rightTitle": "Flexible records",
-      "leftDesc": "Typesense collections define a clear schema, and field settings (e.g., sortable, facet, num of tokens) directly shape index behavior. This encourages early validation and predictable query semantics as data evolves.",
-      "rightDesc": "Algolia allows flexible record ingestion, while search-relevant behavior is controlled via configured attributes and settings. You must map business fields carefully to Algolia attribute configurations for stable filtering and ranking.",
-      "leftIcon": "Shield",
+      "title": "1. LANGUAGE & SYNTAX",
+      "leftTitle": "JavaScript/Go based",
+      "rightTitle": "Python based",
+      "leftDesc": "K6 utilizes JavaScript (ES6+) for defining tests, offering familiar syntax for web developers. Performance-critical parts can be written in Go.",
+      "rightDesc": "Locust tests are written in Python, leveraging its readability and extensive ecosystem, making it accessible to a broad developer audience.",
+      "leftIcon": "Code",
       "rightIcon": "Code",
-      "leftVisualText": "Schema-driven",
-      "rightVisualText": "Config mapping"
+      "leftVisualText": "JS/Go",
+      "rightVisualText": "Python"
     },
     {
-      "title": "7. COST & PERFORMANCE TUNING",
-      "leftTitle": "Predictable self-control",
-      "rightTitle": "Usage-based pricing",
-      "leftDesc": "With Typesense self-hosted, costs are dominated by your cluster size, indexing overhead, and query concurrency. You tune performance by adjusting replicas, collection settings, and operational scaling patterns.",
-      "rightDesc": "Algolia uses a SaaS pricing model tied to usage/plan, so performance tuning often focuses on relevance settings, index configuration, and payload size. You trade deeper control for simpler scaling handled by Algolia.",
-      "leftIcon": "HardDrive",
-      "rightIcon": "Zap",
-      "leftVisualText": "Tunable ops",
-      "rightVisualText": "Plan-based"
+      "title": "2. SCALING APPROACH",
+      "leftTitle": "Built-in Distributed",
+      "rightTitle": "Master/Worker Model",
+      "leftDesc": "K6 supports distributed testing natively, orchestrating workers via its CLI or cloud service. It simplifies scaling to large loads.",
+      "rightDesc": "Locust uses a master-worker architecture. A master node coordinates workers, which generate load. Scaling involves launching more worker instances.",
+      "leftIcon": "Server",
+      "rightIcon": "GitBranch",
+      "leftVisualText": "Native Scale",
+      "rightVisualText": "Master-Worker"
+    },
+    {
+      "title": "3. TEST DEFINITION",
+      "leftTitle": "Scripting API",
+      "rightTitle": "Code-based Scenarios",
+      "leftDesc": "K6 defines tests as JavaScript modules using a rich API for HTTP requests, assertions, and lifecycle hooks.",
+      "rightDesc": "Locust defines user behavior as Python classes inheriting from `User`. Scenarios are defined by tasks distributed among users.",
+      "leftIcon": "Terminal",
+      "rightIcon": "Terminal",
+      "leftVisualText": "JS Modules",
+      "rightVisualText": "Python Classes"
+    },
+    {
+      "title": "4. REAL-TIME METRICS",
+      "leftTitle": "Integrated GUI/API",
+      "rightTitle": "Web UI Dashboard",
+      "leftDesc": "K6 offers a real-time dashboard and an extensive metrics API, providing granular performance insights during test execution.",
+      "rightDesc": "Locust provides a web UI to monitor test progress, response times, and request rates in real-time.",
+      "leftIcon": "Activity",
+      "rightIcon": "Activity",
+      "leftVisualText": "Metrics API",
+      "rightVisualText": "Web UI"
+    },
+    {
+      "title": "5. PERFORMANCE",
+      "leftTitle": "High Concurrency",
+      "rightTitle": "CPU Bound",
+      "leftDesc": "Built on Go's goroutines, K6 achieves very high concurrency with low overhead, making it efficient for massive scale tests.",
+      "rightDesc": "Locust's performance can be CPU-bound due to Python's GIL, though asynchronous I/O helps. Scaling often requires more machines.",
+      "leftIcon": "Zap",
+      "rightIcon": "Cpu",
+      "leftVisualText": "Efficient",
+      "rightVisualText": "Python GIL"
+    },
+    {
+      "title": "6. INTEGRATIONS",
+      "leftTitle": "Cloud & Datadog",
+      "rightTitle": "Extensible Ecosystem",
+      "leftDesc": "K6 integrates seamlessly with K6 Cloud for execution and collaboration, and offers built-in support for tools like Datadog.",
+      "rightDesc": "Locust benefits from Python's vast library ecosystem. Custom integrations and plugins can be developed using Python.",
+      "leftIcon": "Cloud",
+      "rightIcon": "Box",
+      "leftVisualText": "Cloud Native",
+      "rightVisualText": "Python Libs"
+    },
+    {
+      "title": "7. WRITER EXPERIENCE",
+      "leftTitle": "Developer Focused",
+      "rightTitle": "QA & Dev Friendly",
+      "leftDesc": "K6's JavaScript API and clear CLI output are designed for developers who want to integrate performance testing into their CI/CD.",
+      "rightDesc": "Locust's Python syntax and straightforward web UI make it accessible for QA engineers and developers alike.",
+      "leftIcon": "Smartphone",
+      "rightIcon": "Shield",
+      "leftVisualText": "Dev-Centric",
+      "rightVisualText": "Accessible"
     }
   ]
 }

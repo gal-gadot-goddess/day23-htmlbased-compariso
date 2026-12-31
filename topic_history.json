@@ -196,5 +196,6 @@
   "FastAPI vs Deno",
   "TensorRT-LLM vs Text Generation Inference (TGI)",
   "Podman vs Docker",
-  "Typesense vs Algolia"
+  "Typesense vs Algolia",
+  "K6 vs Locust"
 ]
