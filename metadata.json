@@ -1,8 +1,8 @@
 {
-  "title": "K6 vs Locust: Which One Actually Scales? ⚡",
-  "fb_caption": "K6 vs Locust: Which Architecture Actually Scales in Production? ⚡\n\n- Throughput: K6 uses Go-based VUs for deterministic high throughput; Locust uses Python async, better for complex user behavior simulation.\n- Latency: K6 measures at the protocol level with precise metrics; Locust adds Python overhead, slightly higher latency under load.\n- Consistency: K6 offers built-in test repetition and statistical analysis; Locust relies on custom scripts, requiring more engineering for consistent reporting.\n- Failure Modes: K6 fails fast with clear error codes; Locust continues execution on errors, needing manual handling for accurate failure tracking.\n- Operational Overhead: K6 integrates natively with Grafana Cloud and CI/CD; Locust requires self-hosting or managed instances, higher ops overhead.\n\n💡 Recommendation: Choose K6 for load testing critical production paths requiring precise metrics and low overhead. Choose Locust for simulating complex user journeys and browsing-style interactions.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "K6 or Locust for production load testing? 🤔 Which one actually scales without killing your CI/CD? https://kreggscode.com",
-  "yt_description": "🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\nK6 vs Locust: Which Architecture Actually Scales in Production? ⚡\n\nIn this Short, we break down the architectural differences between K6 and Locust—throughput, latency, consistency, failure modes, and operational overhead. Discover which framework actually scales in real production environments and why the choice matters for your system design. Perfect for backend architects and DevOps engineers looking to optimize their load testing strategy.\n\n#K6 #Locust #LoadTesting #SystemDesign #BackendEngineering #SoftwareEngineering #Technology #ArtificialIntelligence",
+  "title": "Dragonfly vs Aerospike: Which One Actually Scales? ⚡",
+  "fb_caption": "Dragonfly vs Aerospike: Which Architecture Actually Scales in Production? ⚡\n\n• Throughput: Dragonfly boasts higher throughput due to its single-threaded, event-loop design, while Aerospike uses multi-threading for potentially higher aggregate throughput but with more overhead.\n• Latency: Both offer low latency, but Dragonfly's single-threaded model can provide more predictable, lower tail latencies under heavy load.\n• Consistency: Aerospike offers tunable consistency (e.g., SCW, SCW+), while Dragonfly prioritizes availability and performance, often leaning towards eventual consistency in distributed scenarios.\n• Failure Modes: Aerospike has mature distributed consensus mechanisms; Dragonfly's simpler architecture might have different failure characteristics, focusing on resilience through replication and fast restarts.\n• Operational Overhead: Dragonfly aims for simplicity and lower operational overhead, leveraging a familiar API and memory model. Aerospike can be more complex to tune and manage at scale.\n\nRecommendation: For applications prioritizing extreme low latency, predictable performance, and simpler operations, Dragonfly is often the superior choice. Aerospike remains a robust option for very high-throughput, complex distributed systems where tunable consistency is paramount.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "Dragonfly vs Aerospike: Which in-memory store truly scales in production? 🤔 Dive into the architectural battle for ultimate performance and reliability. ⚡ Discover the differences at https://kreggscode.com",
+  "yt_description": "Dragonfly vs Aerospike: Which Architecture Actually Scales in Production? ⚡\n\nUnlock the secrets behind high-performance in-memory databases! This short breaks down the core architectural differences between Dragonfly and Aerospike, helping you choose the right solution for your production needs.\n\nKey Comparison Points:\n- Throughput Strategies\n- Latency Characteristics\n- Consistency Models\n- Failure Handling\n- Operational Complexity\n\nFind out which database architecture reigns supreme for scalability! #Shorts\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -10,13 +10,18 @@
     "coding",
     "technology",
     "artificial intelligence",
-    "backend architecture"
+    "backend architecture",
+    "DragonflyDB",
+    "Aerospike",
+    "in-memory database",
+    "database comparison",
+    "scalability"
   ],
   "hashtags": [
     "#kreggscode",
     "#systemdesign",
     "#softwareengineering",
-    "#coding",
-    "#backend"
+    "#backend",
+    "#databases"
   ]
 }
