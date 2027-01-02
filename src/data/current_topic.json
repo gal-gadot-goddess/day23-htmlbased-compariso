@@ -1,92 +1,92 @@
 {
-  "topLabel": "IN-MEMORY STORES & CACHES",
+  "topLabel": "OBSERVABILITY & MONITORING",
   "mainTitle": {
-    "left": "Dragonfly",
-    "right": "Aerospike",
+    "left": "Grafana Loki",
+    "right": "Datadog",
     "vs": "vs"
   },
-  "leftSub": "Redis-compatible cache",
-  "rightSub": "High-performance KV",
-  "leftColor": "#4f46e5",
-  "rightColor": "#fbbf24",
+  "leftSub": "Logs-first, label-indexed",
+  "rightSub": "All-in-one hosted observability",
+  "leftColor": "#0ea5e9",
+  "rightColor": "#f59e0b",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
       "title": "1. DATA MODEL",
-      "leftTitle": "Redis-like commands",
-      "rightTitle": "Record-centric KV",
-      "leftDesc": "Dragonfly implements a Redis-compatible keyspace with string/sets/hashes/zsets-style operations and expiration semantics. Internally it optimizes common cache workloads around fast lookups and simple in-memory structures.",
-      "rightDesc": "Aerospike organizes data as records within namespaces and sets, accessed via a primary key. Bins hold typed fields, enabling partial updates and flexible schemas without rewriting entire values.",
-      "leftIcon": "Code",
-      "rightIcon": "Database",
-      "leftVisualText": "Redis API",
-      "rightVisualText": "Bins"
-    },
-    {
-      "title": "2. SHARDING & OWNERSHIP",
-      "leftTitle": "Actor-based routing",
-      "rightTitle": "Consistent partitioning",
-      "leftDesc": "Dragonfly uses cluster-style sharding where each key maps to a specific shard/instance. Requests are routed to the owning shard, allowing per-shard memory locality and reducing cross-node coordination for hot keys.",
-      "rightDesc": "Aerospike uses partitioning with consistent hashing so each node owns a subset of the keyspace. Writes and reads go to the partition owner, while replication targets additional nodes for fault tolerance.",
+      "leftTitle": "Log streams",
+      "rightTitle": "Time-series + logs",
+      "leftDesc": "Loki stores log entries in streams keyed by labels. Queries translate label selectors into stream ranges, then scan compressed chunks. This makes high-cardinality labels feasible when labels are chosen carefully.",
+      "rightDesc": "Datadog ingests logs, metrics, and traces into a unified platform. Metrics use high-resolution time series; logs are indexed for search and facets; correlation across signals is handled by its internal data plane and query APIs.",
       "leftIcon": "Layers",
-      "rightIcon": "Compass",
-      "leftVisualText": "Key-to-shard",
-      "rightVisualText": "Partition owner"
-    },
-    {
-      "title": "3. REPLICATION & DURABILITY",
-      "leftTitle": "Primarily cache mode",
-      "rightTitle": "Replication-first",
-      "leftDesc": "Dragonfly is tuned for high-throughput caching and can run with modes that prioritize speed over full persistence guarantees. Its design reduces coordination overhead so replication-like concerns don’t dominate latency in cache workloads.",
-      "rightDesc": "Aerospike supports configurable replication (e.g., RF) and persistence via write-ahead logs and background mechanisms, enabling strong operational controls. It balances speed with durability targets for mission-critical KV services.",
-      "leftIcon": "Shield",
-      "rightIcon": "Lock",
-      "leftVisualText": "Cache tuned",
-      "rightVisualText": "WAL + RF"
-    },
-    {
-      "title": "4. MEMORY EFFICIENCY",
-      "leftTitle": "Eviction strategies",
-      "rightTitle": "Size-aware storage",
-      "leftDesc": "Dragonfly provides cache eviction policies (e.g., LRU/LFU-like behavior depending on configuration) and manages memory pressure to keep tail latency low. It focuses on keeping frequently accessed keys resident.",
-      "rightDesc": "Aerospike’s memory/disk tiers and storage layout aim for efficient utilization of space and predictable performance. Its record/bins model supports partial updates, reducing churn versus rewriting large monolithic values.",
-      "leftIcon": "Activity",
-      "rightIcon": "HardDrive",
-      "leftVisualText": "Evict intelligently",
-      "rightVisualText": "Record bins"
-    },
-    {
-      "title": "5. CONCURRENCY MODEL",
-      "leftTitle": "Pipeline-friendly threads",
-      "rightTitle": "Multi-threaded request handling",
-      "leftDesc": "Dragonfly’s request processing is optimized for massive parallelism with minimal locking around hot paths. Shard ownership keeps many operations local, enabling high core utilization with low contention.",
-      "rightDesc": "Aerospike uses a concurrency architecture with worker threads and partition-affinity handling, designed to keep per-partition operations coordinated. This reduces cross-thread synchronization for common get/put/update flows.",
-      "leftIcon": "Cpu",
-      "rightIcon": "Workflow",
-      "leftVisualText": "Locality wins",
-      "rightVisualText": "Partition affinity"
-    },
-    {
-      "title": "6. EXPIRATION & TTL COSTS",
-      "leftTitle": "Fast TTL semantics",
-      "rightTitle": "TTL + background processing",
-      "leftDesc": "Dragonfly supports TTL/expiration in a Redis-compatible way. Hot-key TTL checks and deletion patterns are optimized so expired entries don’t impose heavy scanning overhead during steady-state traffic.",
-      "rightDesc": "Aerospike handles TTL with metadata and uses background mechanisms to manage expiration at scale. This helps prevent expensive synchronous scans, while still keeping memory usage and query behavior consistent.",
-      "leftIcon": "Zap",
-      "rightIcon": "Flame",
-      "leftVisualText": "Low TTL overhead",
-      "rightVisualText": "Async expirer"
-    },
-    {
-      "title": "7. OPERATIONS & ECOSYSTEM FIT",
-      "leftTitle": "Drop-in Redis replacement",
-      "rightTitle": "KV platform ops",
-      "leftDesc": "Because Dragonfly is Redis-compatible, teams can migrate cache-heavy applications with fewer code changes and reuse existing clients, command patterns, and operational expectations around key/value workflows.",
-      "rightDesc": "Aerospike is typically adopted as a dedicated KV platform with its own client libraries, configuration model, and operational playbooks. It’s well-suited when you need SLAs, replication policies, and predictable performance.",
-      "leftIcon": "Terminal",
       "rightIcon": "Globe",
-      "leftVisualText": "Redis clients",
-      "rightVisualText": "KV platform"
+      "leftVisualText": "Label index",
+      "rightVisualText": "Unified signals"
+    },
+    {
+      "title": "2. QUERY EXECUTION",
+      "leftTitle": "Chunk + index",
+      "rightTitle": "Managed search",
+      "leftDesc": "A LogQL query starts with label-based stream selection, then uses a query frontend to split work, fetching relevant chunks from storage. It can run in parallel and caches intermediate results for repeated dashboard loads.",
+      "rightDesc": "Datadog executes queries on managed backends that perform log search and aggregations. Query planning handles facets and time windows, returning ranked results or aggregated metrics with built-in optimizations for dashboard responsiveness.",
+      "leftIcon": "Activity",
+      "rightIcon": "Terminal",
+      "leftVisualText": "LogQL plan",
+      "rightVisualText": "Fast dashboards"
+    },
+    {
+      "title": "3. RETENTION & COST CONTROLS",
+      "leftTitle": "Pluggable storage",
+      "rightTitle": "Usage-based plans",
+      "leftDesc": "Loki lets you tune retention via compactor and table-manager settings and choose object storage backends. Compression and chunking reduce storage; query-time costs depend on chunk sizes and index density.",
+      "rightDesc": "Datadog retention and ingestion are constrained by subscription tiers and usage metrics (e.g., log volume and indexing). Cost control typically means sampling, selective indexing, and retention policies managed in the SaaS account.",
+      "leftIcon": "HardDrive",
+      "rightIcon": "Shield",
+      "leftVisualText": "Retention knobs",
+      "rightVisualText": "Plan-based cost"
+    },
+    {
+      "title": "4. SCALING MECHANISM",
+      "leftTitle": "Horizontally sharded",
+      "rightTitle": "Platform scaling",
+      "leftDesc": "Loki scales via separate components (distributor, ingester, querier, query-frontend). Sharding and fan-out control parallelism, while consistent hashing distributes streams. Operators can add nodes per role to match ingest vs query demand.",
+      "rightDesc": "Datadog scales the underlying ingestion and query layers transparently. You scale by increasing agent coverage, configuring pipelines, and adjusting ingestion settings; the managed service handles elasticity without managing per-role components.",
+      "leftIcon": "Network",
+      "rightIcon": "Cloud",
+      "leftVisualText": "Component scaling",
+      "rightVisualText": "Managed elasticity"
+    },
+    {
+      "title": "5. INGESTION PIPELINES",
+      "leftTitle": "Promtail/Grafana Agent",
+      "rightTitle": "Agent integrations",
+      "leftDesc": "Loki commonly uses Promtail or Grafana Agent to tail files, enrich entries, and push batches to the distributor. Relabeling rules define which fields become labels, directly affecting indexing cardinality and query cost.",
+      "rightDesc": "Datadog uses its agent and integration catalog to collect logs and metadata from hosts, containers, and cloud services. Pipelines can parse logs (pipelines/processors) before indexing, enabling consistent attributes for search and correlation.",
+      "leftIcon": "Workflow",
+      "rightIcon": "Workflow",
+      "leftVisualText": "Relabel for labels",
+      "rightVisualText": "Pipelines + facets"
+    },
+    {
+      "title": "6. ALERTING WORKFLOW",
+      "leftTitle": "Rule evaluations",
+      "rightTitle": "Monitor-centric alerts",
+      "leftDesc": "Loki alerting uses LogQL-based rules evaluated on schedules. Alerts depend on query determinism and aggregation behavior (e.g., count_over_time). You can route alerts via Alertmanager and build SLOs from log-derived signals.",
+      "rightDesc": "Datadog alerts are configured as Monitors with built-in thresholds, anomaly detection, and event-driven triggers across logs, metrics, and traces. Correlation supports workflow actions like automated ticketing and incident routing.",
+      "leftIcon": "Zap",
+      "rightIcon": "CheckCircle",
+      "leftVisualText": "Log-derived alerts",
+      "rightVisualText": "Multi-signal monitors"
+    },
+    {
+      "title": "7. ECOSYSTEM & DEPLOYMENT",
+      "leftTitle": "Open, self-hostable",
+      "rightTitle": "SaaS + opinionated",
+      "leftDesc": "Loki is typically deployed alongside Grafana using open components and can run on Kubernetes or VMs. You control authentication, storage layout, and scaling topology, enabling strict compliance and data residency.",
+      "rightDesc": "Datadog is an externally hosted service that you integrate with via agents and APIs. You trade infrastructure control for faster time-to-value, managed upgrades, and a broad prebuilt ecosystem for dashboards, correlations, and anomaly features.",
+      "leftIcon": "Globe",
+      "rightIcon": "Box",
+      "leftVisualText": "Own the stack",
+      "rightVisualText": "Go managed"
     }
   ]
 }
