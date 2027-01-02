@@ -199,5 +199,6 @@
   "Typesense vs Algolia",
   "K6 vs Locust",
   "Dragonfly vs Aerospike",
-  "Grafana Loki vs Datadog"
+  "Grafana Loki vs Datadog",
+  "OpenTofu vs AWS Cloud Development Kit (AWS CDK)"
 ]

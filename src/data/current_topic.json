@@ -1,92 +1,92 @@
 {
-  "topLabel": "OBSERVABILITY & MONITORING",
+  "topLabel": "INFRASTRUCTURE AS CODE & CLOUD",
   "mainTitle": {
-    "left": "Grafana Loki",
-    "right": "Datadog",
+    "left": "OpenTofu",
+    "right": "AWS Cloud Development Kit (AWS CDK)",
     "vs": "vs"
   },
-  "leftSub": "Logs-first, label-indexed",
-  "rightSub": "All-in-one hosted observability",
-  "leftColor": "#0ea5e9",
-  "rightColor": "#f59e0b",
+  "leftSub": "Human-readable plans",
+  "rightSub": "Type-safe cloud apps",
+  "leftColor": "#a855f7",
+  "rightColor": "#eab308",
   "badge": "THE 7 CORE DIFFERENCES",
   "differences": [
     {
-      "title": "1. DATA MODEL",
-      "leftTitle": "Log streams",
-      "rightTitle": "Time-series + logs",
-      "leftDesc": "Loki stores log entries in streams keyed by labels. Queries translate label selectors into stream ranges, then scan compressed chunks. This makes high-cardinality labels feasible when labels are chosen carefully.",
-      "rightDesc": "Datadog ingests logs, metrics, and traces into a unified platform. Metrics use high-resolution time series; logs are indexed for search and facets; correlation across signals is handled by its internal data plane and query APIs.",
-      "leftIcon": "Layers",
-      "rightIcon": "Globe",
-      "leftVisualText": "Label index",
-      "rightVisualText": "Unified signals"
-    },
-    {
-      "title": "2. QUERY EXECUTION",
-      "leftTitle": "Chunk + index",
-      "rightTitle": "Managed search",
-      "leftDesc": "A LogQL query starts with label-based stream selection, then uses a query frontend to split work, fetching relevant chunks from storage. It can run in parallel and caches intermediate results for repeated dashboard loads.",
-      "rightDesc": "Datadog executes queries on managed backends that perform log search and aggregations. Query planning handles facets and time windows, returning ranked results or aggregated metrics with built-in optimizations for dashboard responsiveness.",
-      "leftIcon": "Activity",
-      "rightIcon": "Terminal",
-      "leftVisualText": "LogQL plan",
-      "rightVisualText": "Fast dashboards"
-    },
-    {
-      "title": "3. RETENTION & COST CONTROLS",
-      "leftTitle": "Pluggable storage",
-      "rightTitle": "Usage-based plans",
-      "leftDesc": "Loki lets you tune retention via compactor and table-manager settings and choose object storage backends. Compression and chunking reduce storage; query-time costs depend on chunk sizes and index density.",
-      "rightDesc": "Datadog retention and ingestion are constrained by subscription tiers and usage metrics (e.g., log volume and indexing). Cost control typically means sampling, selective indexing, and retention policies managed in the SaaS account.",
-      "leftIcon": "HardDrive",
-      "rightIcon": "Shield",
-      "leftVisualText": "Retention knobs",
-      "rightVisualText": "Plan-based cost"
-    },
-    {
-      "title": "4. SCALING MECHANISM",
-      "leftTitle": "Horizontally sharded",
-      "rightTitle": "Platform scaling",
-      "leftDesc": "Loki scales via separate components (distributor, ingester, querier, query-frontend). Sharding and fan-out control parallelism, while consistent hashing distributes streams. Operators can add nodes per role to match ingest vs query demand.",
-      "rightDesc": "Datadog scales the underlying ingestion and query layers transparently. You scale by increasing agent coverage, configuring pipelines, and adjusting ingestion settings; the managed service handles elasticity without managing per-role components.",
-      "leftIcon": "Network",
-      "rightIcon": "Cloud",
-      "leftVisualText": "Component scaling",
-      "rightVisualText": "Managed elasticity"
-    },
-    {
-      "title": "5. INGESTION PIPELINES",
-      "leftTitle": "Promtail/Grafana Agent",
-      "rightTitle": "Agent integrations",
-      "leftDesc": "Loki commonly uses Promtail or Grafana Agent to tail files, enrich entries, and push batches to the distributor. Relabeling rules define which fields become labels, directly affecting indexing cardinality and query cost.",
-      "rightDesc": "Datadog uses its agent and integration catalog to collect logs and metadata from hosts, containers, and cloud services. Pipelines can parse logs (pipelines/processors) before indexing, enabling consistent attributes for search and correlation.",
+      "title": "1. DECLARATIVE MODEL",
+      "leftTitle": "Plan-first IaC",
+      "rightTitle": "Code-first IaC",
+      "leftDesc": "OpenTofu uses a declarative HCL configuration that compiles to a dependency graph, then produces an execution plan showing concrete resource changes before applying them. This deterministic planning is central to change control.",
+      "rightDesc": "AWS CDK lets you model infrastructure using general-purpose languages (TypeScript, Python, Java, etc.). During synth, it converts constructs into a CloudFormation template, shifting the “real” execution model to CloudFormation.",
       "leftIcon": "Workflow",
-      "rightIcon": "Workflow",
-      "leftVisualText": "Relabel for labels",
-      "rightVisualText": "Pipelines + facets"
+      "rightIcon": "Code",
+      "leftVisualText": "Plan",
+      "rightVisualText": "Synth"
     },
     {
-      "title": "6. ALERTING WORKFLOW",
-      "leftTitle": "Rule evaluations",
-      "rightTitle": "Monitor-centric alerts",
-      "leftDesc": "Loki alerting uses LogQL-based rules evaluated on schedules. Alerts depend on query determinism and aggregation behavior (e.g., count_over_time). You can route alerts via Alertmanager and build SLOs from log-derived signals.",
-      "rightDesc": "Datadog alerts are configured as Monitors with built-in thresholds, anomaly detection, and event-driven triggers across logs, metrics, and traces. Correlation supports workflow actions like automated ticketing and incident routing.",
-      "leftIcon": "Zap",
-      "rightIcon": "CheckCircle",
-      "leftVisualText": "Log-derived alerts",
-      "rightVisualText": "Multi-signal monitors"
+      "title": "2. STATE & DRIFT",
+      "leftTitle": "State lock + refresh",
+      "rightTitle": "Template diffing",
+      "leftDesc": "OpenTofu tracks real-world infrastructure in its state file and can refresh it from providers to detect drift. It supports locking (e.g., S3+DynamoDB patterns) to prevent concurrent applies corrupting state.",
+      "rightDesc": "AWS CDK ultimately delegates state awareness to CloudFormation stacks. CloudFormation compares the synthesized template to the current stack template, and drift is managed via CloudFormation drift detection capabilities rather than a Terraform-style state graph.",
+      "leftIcon": "Lock",
+      "rightIcon": "Activity",
+      "leftVisualText": "Drift-aware",
+      "rightVisualText": "Stack-aware"
     },
     {
-      "title": "7. ECOSYSTEM & DEPLOYMENT",
-      "leftTitle": "Open, self-hostable",
-      "rightTitle": "SaaS + opinionated",
-      "leftDesc": "Loki is typically deployed alongside Grafana using open components and can run on Kubernetes or VMs. You control authentication, storage layout, and scaling topology, enabling strict compliance and data residency.",
-      "rightDesc": "Datadog is an externally hosted service that you integrate with via agents and APIs. You trade infrastructure control for faster time-to-value, managed upgrades, and a broad prebuilt ecosystem for dashboards, correlations, and anomaly features.",
-      "leftIcon": "Globe",
+      "title": "3. PROVISIONING ENGINE",
+      "leftTitle": "Graph-based apply",
+      "rightTitle": "CloudFormation orchestration",
+      "leftDesc": "OpenTofu builds an execution graph from resource dependencies and evaluates expressions to derive desired attributes. During apply, it executes providers in topological order with parallelism where dependencies allow.",
+      "rightDesc": "AWS CDK does not directly orchestrate resource creation; it synthesizes CloudFormation. CloudFormation then orchestrates create/update actions using its own dependency handling, waiters, and rollback semantics across AWS resource types.",
+      "leftIcon": "Layers",
+      "rightIcon": "Server",
+      "leftVisualText": "Graph",
+      "rightVisualText": "Orchestrator"
+    },
+    {
+      "title": "4. MODULARITY & REUSE",
+      "leftTitle": "Reusable modules",
+      "rightTitle": "Construct libraries",
+      "leftDesc": "OpenTofu modules are packaged units with explicit inputs/outputs, making interface contracts clear. Teams can share modules through registries or versioned repositories and upgrade safely by pinning versions.",
+      "rightDesc": "AWS CDK uses higher-level constructs that encapsulate patterns (security groups, IAM roles, networking) and can be distributed as libraries. Because constructs are code, reuse often involves composition and inheritance patterns.",
+      "leftIcon": "GitBranch",
       "rightIcon": "Box",
-      "leftVisualText": "Own the stack",
-      "rightVisualText": "Go managed"
+      "leftVisualText": "Modules",
+      "rightVisualText": "Constructs"
+    },
+    {
+      "title": "5. CUSTOMIZATION EXTENSIBILITY",
+      "leftTitle": "Providers + functions",
+      "rightTitle": "Aspects + overrides",
+      "leftDesc": "OpenTofu extends via provider plugins (for AWS and others) and can implement custom behaviors through provider capabilities plus HCL expressions. Providers manage API interactions, schema, and diff logic.",
+      "rightDesc": "AWS CDK customizes via CDK constructs, “aspects” for cross-cutting transformations, and CloudFormation-level escape hatches (like low-level L1 resources). It’s common to mix abstractions with template overrides when needed.",
+      "leftIcon": "Shield",
+      "rightIcon": "Tune",
+      "leftVisualText": "Providers",
+      "rightVisualText": "Aspects"
+    },
+    {
+      "title": "6. CHANGE REVIEW WORKFLOW",
+      "leftTitle": "Human diffs",
+      "rightTitle": "Template + stack events",
+      "leftDesc": "OpenTofu’s plan output is designed for review: it enumerates adds/changes/destroys with computed values where possible. CI can fail on unexpected diffs, and plans can be saved and applied later.",
+      "rightDesc": "With AWS CDK, review typically happens on the synthesized CloudFormation template and then via CloudFormation change sets and stack events. The feedback loop is often “synthesize → review template → deploy and observe stack events.”",
+      "leftIcon": "Terminal",
+      "rightIcon": "Activity",
+      "leftVisualText": "Plan gates",
+      "rightVisualText": "Change sets"
+    },
+    {
+      "title": "7. ECOSYSTEM & PORTABILITY",
+      "leftTitle": "Multi-cloud IaC",
+      "rightTitle": "AWS-native pipeline",
+      "leftDesc": "OpenTofu can target many providers (AWS, Azure, GCP, Kubernetes, random managed services) using the same core workflow and state mechanics. This encourages consistent IaC patterns across clouds and on-prem environments.",
+      "rightDesc": "AWS CDK is tightly integrated with AWS services and language tooling, and it always deploys via CloudFormation. Portability exists at the code/pattern level, but the deployment artifact is inherently CloudFormation-focused on AWS.",
+      "leftIcon": "Globe",
+      "rightIcon": "Cloud",
+      "leftVisualText": "Portable",
+      "rightVisualText": "AWS-first"
     }
   ]
 }

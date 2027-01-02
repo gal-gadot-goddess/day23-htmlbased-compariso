@@ -1,8 +1,8 @@
 {
-  "title": "Grafana Loki vs Datadog: Which One Actually Scales? ⚡",
-  "fb_caption": "Grafana Loki vs Datadog: Which Architecture Actually Scales in Production? ⚡\n\n- Throughput: Loki excels with object storage, Datadog with its proprietary ingest pipeline.\n- Latency: Datadog generally offers lower query latency for hot data; Loki scales well for cold data.\n- Consistency: Datadog provides strong consistency; Loki offers eventual consistency.\n- Failure Modes: Loki's decoupled design can be more resilient; Datadog's monolithic nature can be a single point of failure.\n- Operational Overhead: Loki requires more self-management; Datadog is fully managed.\n\nRecommendation: For cost-effective, scalable log aggregation with self-management comfort, Loki is a strong contender. For a fully managed, feature-rich observability platform with lower operational overhead, Datadog is often preferred.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
-  "threads_caption": "Grafana Loki vs Datadog: Which observability architecture truly scales in production? 🤔 Dive into the debate on throughput, latency, and operational overhead. https://kreggscode.com",
-  "yt_description": "Grafana Loki vs Datadog: Which Architecture Actually Scales in Production? ⚡ Explore the core differences in throughput, latency, consistency, failure modes, and operational overhead between these two observability giants. Make an informed decision for your production environment.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\n#Shorts #SystemDesign #Observability #Grafana #Datadog #LogManagement",
+  "title": "OpenTofu vs AWS CDK: Which Scales Better? ⚡",
+  "fb_caption": "OpenTofu vs AWS Cloud Development Kit (AWS CDK): Which Architecture Actually Scales in Production? ⚡\n\n• Throughput: OpenTofu offers broad provider support for diverse scaling needs, while CDK abstracts AWS services for rapid deployment.\n• Latency: Both are generally low latency for state management and deployment, but direct API calls can differ.\n• Consistency: OpenTofu's declarative state provides strong consistency. CDK's programmatic approach requires careful error handling for consistency.\n• Failure Modes: OpenTofu failures often relate to state drift or provider issues. CDK failures can stem from programming errors or AWS service limits.\n• Operational Overhead: OpenTofu has a learning curve for state management. CDK's overhead is tied to AWS ecosystem knowledge and tooling.\n\nFor production environments prioritizing flexibility across clouds and robust state management, OpenTofu is often preferred. For AWS-native, rapid development cycles, CDK excels.\n\n⚡ Follow our official Instagram for daily animated system architecture reels: https://instagram.com/kreggscode (@kreggscode)\n🌐 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/",
+  "threads_caption": "OpenTofu vs. AWS CDK: Which Infrastructure as Code tool truly scales in production? Developer debate time! 🤔 See full breakdowns at https://kreggscode.com",
+  "yt_description": "OpenTofu vs. AWS Cloud Development Kit (AWS CDK): A deep dive into which Infrastructure as Code solution truly scales in production. We analyze throughput, latency, consistency, failure modes, and operational overhead to help you choose the right architecture.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Platform & Guides: https://kreggscode.com\n📱 iOS & AI Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\n#OpenTofu #AWSCDK #InfrastructureAsCode #CloudComputing #DevOps #SystemDesign #KreggsCode #Shorts",
   "yt_tags": [
     "kreggscode",
     "system design",
@@ -10,7 +10,11 @@
     "coding",
     "technology",
     "artificial intelligence",
-    "backend architecture"
+    "backend architecture",
+    "OpenTofu",
+    "AWS CDK",
+    "Infrastructure as Code",
+    "DevOps"
   ],
   "hashtags": [
     "#kreggscode",
